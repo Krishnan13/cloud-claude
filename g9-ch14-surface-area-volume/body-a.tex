@@ -1,0 +1,535 @@
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Surface Area and Volume}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 1: Cuboids and Cubes}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims.} Students find the volume of a cuboid by counting unit cubes in layers. They find the total surface area from the net, and the area of the four walls (lateral surface area). They use the special case of a cube, the diagonal of a cuboid, and change units of volume and capacity.\par\smallskip
+\textbf{Before the class.} Students should know the area of a rectangle, square numbers and cube numbers, and Pythagoras theorem.\par\smallskip
+\textbf{Materials.} Plain or squared paper, ruler and pencil for every student.\par\smallskip
+\textbf{How the class works.} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par}
+\smallskip}}
+\else
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook. Keep squared paper, a ruler and a pencil ready.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. Boxes for 24 sweets}
+
+A sweet shop in Madurai sells square milk sweets shaped like small cubes. Each sweet is a cube of edge 1 unit. The shop wants a closed cardboard box that holds exactly 24 sweets, packed with no gaps.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (2.8,1.4);
+  \filldraw[fill=black!16,draw=black] (0,1.4) -- (2.8,1.4) -- (3.85,2.15) -- (1.05,2.15) -- cycle;
+  \filldraw[fill=black!12,draw=black] (2.8,0) -- (2.8,1.4) -- (3.85,2.15) -- (3.85,0.75) -- cycle;
+  \foreach \k in {1,2,3}{\draw[thin] ({0.7*\k},0) -- ({0.7*\k},1.4) -- ({0.7*\k+1.05},2.15);}
+  \draw[thin] (0,0.7) -- (2.8,0.7) -- (3.85,1.45);
+  \foreach \j in {1,2}{\draw[thin] ({0.35*\j},{1.4+0.25*\j}) -- ({2.8+0.35*\j},{1.4+0.25*\j}) -- ({2.8+0.35*\j},{0.25*\j});}
+  \node[below=3pt] at (1.4,0) {4};
+  \node[left=3pt] at (0,0.7) {2};
+  \node[below right=1pt] at (3.325,0.375) {3};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item One box can hold the sweets in 2 layers, each layer 4 sweets long and 3 sweets wide. Check that it holds 24 sweets.
+\item Find all the other boxes (length, breadth, height in whole units) that hold exactly 24 sweets. List them in a table. (Treat 4 by 3 by 2 and 2 by 3 by 4 as the same box.)
+\item On squared paper, draw the net of the 4 by 3 by 2 box. Count the unit squares to find how much cardboard it needs.
+\item Find the cardboard needed for every box in your table.
+\item All the boxes hold 24 sweets. Which box needs the least cardboard? Which needs the most? What do you notice about the shape of the box that needs the least?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Each layer has $4\times3=12$ sweets. Two layers hold $12\times2=24$ sweets.
+
+\ans{(b)} The boxes (turning a box round does not count as a new box) are:
+\begin{center}
+{\small
+\begin{tabular}{ccc}
+\toprule
+$l\times b\times h$ & sweets & cardboard (square units)\\
+\midrule
+$24\times1\times1$ & 24 & 98\\
+$12\times2\times1$ & 24 & 76\\
+$8\times3\times1$ & 24 & 70\\
+$6\times4\times1$ & 24 & 68\\
+$6\times2\times2$ & 24 & 56\\
+$4\times3\times2$ & 24 & 52\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\ans{(c)} The 4 by 3 by 2 box has two $4\times3$ faces, two $4\times2$ faces and two $3\times2$ faces:
+\[ 2(12)+2(8)+2(6)=24+16+12=52\ \text{square units}. \]
+
+\ans{(d)} The cardboard for each box is the last column of the table.
+
+\ans{(e)} Least: the $4\times3\times2$ box ($52$). Most: the $24\times1\times1$ box ($98$). The box closest to a cube needs the least cardboard.
+\end{answerblock}
+
+\facilitatornote{Let students find the boxes by trial first. Many miss $6\times2\times2$. The point: the same volume can need very different amounts of cardboard.}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  \filldraw[fill=black!25,draw=black] (-1,0) rectangle (0,1.4);
+  \filldraw[fill=black!25,draw=black] (2,0) rectangle (3,1.4);
+  \filldraw[fill=black!10,draw=black] (3,0) rectangle (5,1.4);
+  \filldraw[fill=black!10,draw=black] (0,0) rectangle (2,1.4);
+  \filldraw[fill=black!18,draw=black] (0,1.4) rectangle (2,2.4);
+  \filldraw[fill=black!18,draw=black] (0,-1) rectangle (2,0);
+  \node at (1,0.7) {$l\times h$};
+  \node at (4,0.7) {$l\times h$};
+  \node at (-0.5,0.7) {$b\times h$};
+  \node at (2.5,0.7) {$b\times h$};
+  \node at (1,1.9) {$l\times b$};
+  \node at (1,-0.5) {$l\times b$};
+\end{tikzpicture}
+\end{center}
+
+The number of unit cubes that fill a solid is its \textbf{volume}. The sweets fill the box in layers: each layer has $l\times b$ cubes and there are $h$ layers.
+
+\begin{definition}
+For a cuboid of length $l$, breadth $b$ and height $h$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Volume $=l\times b\times h=$ area of base $\times$ height.
+\item Total surface area $=2(lb+bh+hl)$, from the three pairs of equal faces.
+\end{itemize}
+Units: volume in cm$^3$, m$^3$; area in cm$^2$, m$^2$.
+\end{definition}
+
+\begin{example}
+Two solid blocks are made of the same wood. Block A is a cube of side 6 cm. Block B is a cuboid of $9$ cm $\times$ $6$ cm $\times$ $4$ cm. Find the volume and the total surface area of each block. Which block needs more paint to cover it?
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt,scale=1.4]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (0.96,0.96);
+  \filldraw[fill=black!16,draw=black] (0,0.96) -- (0.96,0.96) -- (1.44,1.30) -- (0.48,1.30) -- cycle;
+  \filldraw[fill=black!12,draw=black] (0.96,0) -- (0.96,0.96) -- (1.44,1.30) -- (1.44,0.34) -- cycle;
+  \draw[dashed,thin] (0.48,0.34) -- (1.44,0.34);
+  \draw[dashed,thin] (0.48,0.34) -- (0.48,1.30);
+  \draw[dashed,thin] (0,0) -- (0.48,0.34);
+  \node[below=2pt] at (0.48,0) {$6$ cm};
+  \node[left=2pt] at (0,0.48) {$6$ cm};
+  \node[below right=0pt] at (1.200,0.170) {$6$ cm};
+
+\begin{scope}[xshift=1cm]
+  \filldraw[fill=black!8,draw=black] (2.4,0) rectangle (3.84,0.64);
+  \filldraw[fill=black!16,draw=black] (2.4,0.64) -- (3.84,0.64) -- (4.32,0.98) -- (2.88,0.98) -- cycle;
+  \filldraw[fill=black!12,draw=black] (3.84,0) -- (3.84,0.64) -- (4.32,0.98) -- (4.32,0.34) -- cycle;
+  \draw[dashed,thin] (2.88,0.34) -- (4.32,0.34);
+  \draw[dashed,thin] (2.88,0.34) -- (2.88,0.98);
+  \draw[dashed,thin] (2.4,0) -- (2.88,0.34);
+  \node[below=2pt] at (3.12,0) {$9$ cm};
+  \node[left=3pt] at (2.4,0.32) {$4$ cm};
+  \node[below right=0pt] at (4.080,0.170) {$6$ cm};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\given Block A: cube of side $6$ cm. Block B: cuboid $9$ cm $\times$ $6$ cm $\times$ $4$ cm.
+\tofind the volume and total surface area of each block, and which needs more paint.
+
+Cube:
+\[ V=6\times6\times6=216\ \text{cm}^3, \qquad \text{TSA}=6\times(6\times6)=216\ \text{cm}^2. \]
+
+Cuboid:
+\[ V=9\times6\times4=216\ \text{cm}^3, \]
+\[ \text{TSA}=2(9\times6+6\times4+4\times9)=2(54+24+36)=2\times114=228\ \text{cm}^2. \]
+
+\answer Both have volume $216$ cm$^3$. The cube has surface area $216$ cm$^2$ and the cuboid $228$ cm$^2$, so block B needs more paint.
+\end{example}
+
+This is why boxes for packing are made close to a cube: less material for the same space.
+
+\section*{2. Painting the four walls}
+
+Ravi's family is painting their room in Kochi. The room is 5 m long, 4 m wide and 3 m high. They will paint only the four walls, not the floor or the ceiling.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  \filldraw[fill=black!14,draw=black] (0,0) rectangle (2.4,1.4);
+  \filldraw[fill=black!14,draw=black] (2.4,0) -- (2.4,1.4) -- (3.2,1.95) -- (3.2,0.55) -- cycle;
+  \filldraw[fill=white,draw=black] (0,1.4) -- (2.4,1.4) -- (3.2,1.95) -- (0.8,1.95) -- cycle;
+  \draw[dashed,thin] (0.8,0.55) -- (3.2,0.55);
+  \draw[dashed,thin] (0.8,0.55) -- (0.8,1.95);
+  \draw[dashed,thin] (0,0) -- (0.8,0.55);
+  \node[below=3pt] at (1.2,0) {$5$ m};
+  \node[left=3pt] at (0,0.7) {$3$ m};
+  \node[below right=0pt] at (2.800,0.275) {$4$ m};
+\end{tikzpicture}
+\hspace{0.8cm}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  \filldraw[fill=black!14,draw=black] (0,0) rectangle (1.4,0.84);
+  \filldraw[fill=black!8,draw=black] (1.4,0) rectangle (2.52,0.84);
+  \filldraw[fill=black!14,draw=black] (2.52,0) rectangle (3.92,0.84);
+  \filldraw[fill=black!8,draw=black] (3.92,0) rectangle (5.04,0.84);
+  \node[above=1pt] at (0.7,0.84) {$5$};
+  \node[above=1pt] at (1.96,0.84) {$4$};
+  \node[above=1pt] at (3.22,0.84) {$5$};
+  \node[above=1pt] at (4.48,0.84) {$4$};
+  \node[left=2pt] at (0,0.42) {$3$};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (0,-0.16) -- (5.04,-0.16) node[midway,below=7pt] {$18$ m};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the area of each wall and add them.
+\item Imagine the four walls opened out into one long strip, as in the figure. How long is the strip? How is this length related to the floor?
+\item Find the area of the strip. Compare with (a).
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Two walls are $5\times3=15$ m$^2$ each and two are $4\times3=12$ m$^2$ each:
+\[ 2\times15+2\times12=30+24=54\ \text{m}^2. \]
+
+\ans{(b)} The strip is $5+4+5+4=18$ m long, which is the perimeter of the floor.
+
+\ans{(c)} The strip has area $18\times3=54$ m$^2$, the same as in (a).
+\end{answerblock}
+
+\begin{definition}
+The area of the four walls is the \textbf{lateral surface area}:
+\[ \text{Lateral surface area}=2(l+b)\times h=\text{perimeter of the base}\times\text{height}. \]
+\end{definition}
+
+For a room, doors and windows are not painted, so subtract their areas.
+
+\begin{example}
+A hall in a school is 12 m long, 8 m wide and 5 m high. It has two doors of $2$ m $\times$ $1$ m each and four windows of $2$ m $\times$ $1$ m each. Find the cost of painting the four walls at \rupee30 per m$^2$.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (4.8,2);
+  \filldraw[fill=black!16,draw=black] (0,2) -- (4.8,2) -- (6.2,3) -- (1.4,3) -- cycle;
+  \filldraw[fill=black!12,draw=black] (4.8,0) -- (4.8,2) -- (6.2,3) -- (6.2,1) -- cycle;
+  \draw[dashed,thin] (1.4,1) -- (6.2,1);
+  \draw[dashed,thin] (1.4,1) -- (1.4,3);
+  \draw[dashed,thin] (0,0) -- (1.4,1);
+  \foreach \x in {0.8,3.6}{\filldraw[fill=black!30,draw=black] (\x,0) rectangle (\x+0.4,0.8);}
+  \foreach \x in {0.4,1.6,2.4,3.2}{\filldraw[fill=black!30,draw=black] (\x+0.2,1.1) rectangle (\x+0.6,1.5);}
+  \node[below=3pt] at (2.4,0) {$12$ m};
+  \node[left=3pt] at (0,1) {$5$ m};
+  \node[below right=1pt] at (5.5,0.5) {$8$ m};
+\end{tikzpicture}
+\end{center}
+
+\given Hall: $l=12$ m, $b=8$ m, $h=5$ m. Two doors $2$ m $\times$ $1$ m; four windows $2$ m $\times$ $1$ m. Rate \rupee30 per m$^2$.
+\tofind the cost of painting the four walls.
+
+Lateral surface area:
+\[ 2(l+b)h=2(12+8)\times5=2\times20\times5=200\ \text{m}^2. \]
+Doors: $2\times(2\times1)=4$ m$^2$. Windows: $4\times(2\times1)=8$ m$^2$.
+\[ \text{Area to paint}=200-(4+8)=188\ \text{m}^2. \]
+\[ \text{Cost}=188\times30=\text{\rupee}5640. \]
+
+\answer \rupee5640.
+\end{example}
+
+\begin{exercise}{1}
+\item The surface area of a cuboid is 758 cm$^2$. Its length and breadth are 14 cm and 11 cm respectively. Find its height.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.4,0.9);
+  \filldraw[fill=black!16,draw=black] (0,0.9) -- (1.4,0.9) -- (1.9,1.25) -- (0.5,1.25) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.4,0) -- (1.4,0.9) -- (1.9,1.25) -- (1.9,0.35) -- cycle;
+  \draw[dashed,thin] (0.5,0.35) -- (1.9,0.35);
+  \draw[dashed,thin] (0.5,0.35) -- (0.5,1.25);
+  \draw[dashed,thin] (0,0) -- (0.5,0.35);
+  \node[below=2pt] at (0.7,0) {$14$ cm};
+  \node[left=2pt] at (0,0.45) {$h$};
+  \node[below right=0pt] at (1.650,0.175) {$11$ cm};
+\end{tikzpicture}
+\end{center}
+\given Total surface area $=758$ cm$^2$; $l=14$ cm, $b=11$ cm.
+\tofind the height $h$.
+\[ 2(lb+bh+hl)=758. \]
+Now $lb=14\times11=154$ and $bh+hl=h(b+l)=h(25)$.
+\[ 2(154+25h)=758 \;\Rightarrow\; 154+25h=379 \;\Rightarrow\; 25h=225 \;\Rightarrow\; h=9. \]
+\answer $h=9$ cm.
+\end{answerblock}
+
+\item The volume of a cuboid is 1536 m$^3$. Its length is 16 m, and its breadth and height are in the ratio $3:2$. Find the breadth and height of the cuboid.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.6,0.8);
+  \filldraw[fill=black!16,draw=black] (0,0.8) -- (1.6,0.8) -- (2.15,1.18) -- (0.55,1.18) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.6,0) -- (1.6,0.8) -- (2.15,1.18) -- (2.15,0.38) -- cycle;
+  \draw[dashed,thin] (0.55,0.38) -- (2.15,0.38);
+  \draw[dashed,thin] (0.55,0.38) -- (0.55,1.18);
+  \draw[dashed,thin] (0,0) -- (0.55,0.38);
+  \node[below=2pt] at (0.8,0) {$16$ m};
+  \node[left=2pt] at (0,0.4) {$8$ m};
+  \node[below right=0pt] at (1.875,0.190) {$12$ m};
+\end{tikzpicture}
+\end{center}
+\given Volume $=1536$ m$^3$; $l=16$ m; $b:h=3:2$.
+\tofind the breadth $b$ and height $h$.
+Let $b=3k$ and $h=2k$.
+\[ 16\times3k\times2k=1536 \;\Rightarrow\; 96k^2=1536 \;\Rightarrow\; k^2=16 \;\Rightarrow\; k=4. \]
+So $b=3\times4=12$ m and $h=2\times4=8$ m.
+\answer $b=12$ m, $h=8$ m.
+\end{answerblock}
+
+\item The dimensions of a room are $9$ m $\times$ $8$ m $\times$ $6.5$ m. It has one door of dimensions $2$ m $\times$ $1.5$ m and two windows, each of dimensions $1.5$ m $\times$ $1$ m. Find the cost of whitewashing the walls at \rupee25 per square metre.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.8,0.9);
+  \filldraw[fill=black!16,draw=black] (0,0.9) -- (1.8,0.9) -- (2.4,1.3) -- (0.6,1.3) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.8,0) -- (1.8,0.9) -- (2.4,1.3) -- (2.4,0.4) -- cycle;
+  \filldraw[fill=black!25,draw=black] (0.78,0) rectangle (1.02,0.32);
+  \filldraw[fill=black!25,draw=black] (0.25,0.55) rectangle (0.55,0.73);
+  \filldraw[fill=black!25,draw=black] (1.25,0.55) rectangle (1.55,0.73);
+  \draw[dashed,thin] (0.6,0.4) -- (2.4,0.4);
+  \draw[dashed,thin] (0.6,0.4) -- (0.6,1.3);
+  \draw[dashed,thin] (0,0) -- (0.6,0.4);
+  \node[below=2pt] at (0.9,0) {$9$ m};
+  \node[left=3pt] at (0,0.45) {$6.5$ m};
+  \node[below right=0pt] at (2.100,0.200) {$8$ m};
+\end{tikzpicture}
+\end{center}
+\given Room $9$ m $\times$ $8$ m $\times$ $6.5$ m; one door $2$ m $\times$ $1.5$ m; two windows $1.5$ m $\times$ $1$ m each; rate \rupee25 per m$^2$.
+\tofind the cost of whitewashing the four walls.
+\[ 2(9+8)\times6.5=2\times17\times6.5=221\ \text{m}^2. \]
+Door: $2\times1.5=3$ m$^2$. Windows: $2\times(1.5\times1)=3$ m$^2$.
+\[ \text{Area}=221-(3+3)=215\ \text{m}^2, \qquad \text{Cost}=215\times25=\text{\rupee}5375. \]
+\answer \rupee5375.
+\end{answerblock}
+
+\item The surface areas of the three faces of a cuboid that meet at one corner are 6 cm$^2$, 15 cm$^2$ and 10 cm$^2$. Find the volume of the cuboid.
+\begin{answerblock}
+\given The three face areas at a corner: $lb=6$ cm$^2$, $bh=15$ cm$^2$, $hl=10$ cm$^2$.
+\tofind the volume $V=lbh$.
+Multiply the three areas:
+\[ (lb)(bh)(hl)=6\times15\times10=900. \]
+But $(lb)(bh)(hl)=l^2b^2h^2=(lbh)^2$. So
+\[ V^2=900 \;\Rightarrow\; V=30. \]
+Check: $l=2$, $b=3$, $h=5$ gives $lb=6$, $bh=15$, $hl=10$.
+\answer $V=30$ cm$^3$.
+\end{answerblock}
+
+\item Meena finds the total surface area of a box 10 cm long, 6 cm wide and 4 cm high like this: ``$10\times6\times4=240$ cm$^2$.'' Explain her mistake and find the correct total surface area. Also find what her number 240 actually measures.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.2,0.6);
+  \filldraw[fill=black!16,draw=black] (0,0.6) -- (1.2,0.6) -- (1.75,0.98) -- (0.55,0.98) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.2,0) -- (1.2,0.6) -- (1.75,0.98) -- (1.75,0.38) -- cycle;
+  \draw[dashed,thin] (0.55,0.38) -- (1.75,0.38);
+  \draw[dashed,thin] (0.55,0.38) -- (0.55,0.98);
+  \draw[dashed,thin] (0,0) -- (0.55,0.38);
+  \node[below=2pt] at (0.6,0) {$10$ cm};
+  \node[left=2pt] at (0,0.3) {$4$ cm};
+  \node[below right=0pt] at (1.475,0.190) {$6$ cm};
+\end{tikzpicture}
+\end{center}
+\given Box $10$ cm $\times$ $6$ cm $\times$ $4$ cm; Meena wrote $10\times6\times4=240$ cm$^2$.
+\tofind her mistake, the correct total surface area, and what $240$ measures.
+She multiplied the three edges. That product is a volume, not an area, so its unit must be cm$^3$: $240$ cm$^3$.
+\[ \text{TSA}=2(10\times6+6\times4+4\times10)=2(60+24+40)=2\times124=248. \]
+\answer Correct TSA $=248$ cm$^2$; her number $240$ is the volume in cm$^3$.
+\end{answerblock}
+
+\item Draw a rough diagram of a closed box with a square base of side 5 cm and height 8 cm. Mark all the measurements. Then find the cardboard needed to make it, and its volume.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (0.9,1.1);
+  \filldraw[fill=black!16,draw=black] (0,1.1) -- (0.9,1.1) -- (1.35,1.4) -- (0.45,1.4) -- cycle;
+  \filldraw[fill=black!12,draw=black] (0.9,0) -- (0.9,1.1) -- (1.35,1.4) -- (1.35,0.3) -- cycle;
+  \draw[dashed,thin] (0.45,0.3) -- (1.35,0.3);
+  \draw[dashed,thin] (0.45,0.3) -- (0.45,1.4);
+  \draw[dashed,thin] (0,0) -- (0.45,0.3);
+  \node[below=2pt] at (0.45,0) {$5$ cm};
+  \node[left=2pt] at (0,0.55) {$8$ cm};
+  \node[below right=0pt] at (1.125,0.150) {$5$ cm};
+\end{tikzpicture}
+\end{center}
+\given Closed box with square base $5$ cm $\times$ $5$ cm and height $8$ cm. So $l=b=5$ cm, $h=8$ cm.
+\tofind the cardboard needed (total surface area) and the volume.
+\[ \text{TSA}=2(lb+bh+hl)=2(25+40+40)=2\times105=210. \]
+\[ V=lbh=5\times5\times8=200. \]
+\answer Cardboard $=210$ cm$^2$; volume $=200$ cm$^3$.
+\end{answerblock}
+\end{exercise}
+
+\section*{3. How much does a tank hold?}
+
+Water in a tank is measured in litres. We need to change cubic units into litres.
+
+Arun says, ``$1$ m $=100$ cm, so $1$ m$^3=100$ cm$^3$.'' Draw a rough diagram of a cube of side 1 m. How many cubes of side 1 cm fit along one edge? In one layer on the floor? In the whole cube? Was Arun right?
+
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (0.8,0.8);
+  \filldraw[fill=black!16,draw=black] (0,0.8) -- (0.8,0.8) -- (1.2,1.08) -- (0.4,1.08) -- cycle;
+  \filldraw[fill=black!12,draw=black] (0.8,0) -- (0.8,0.8) -- (1.2,1.08) -- (1.2,0.28) -- cycle;
+  \draw[dashed,thin] (0.4,0.28) -- (1.2,0.28);
+  \draw[dashed,thin] (0.4,0.28) -- (0.4,1.08);
+  \draw[dashed,thin] (0,0) -- (0.4,0.28);
+  \node[below=2pt] at (0.4,0) {$1$ m $=100$ cm};
+  \node[left=2pt] at (0,0.4) {$1$ m};
+\end{tikzpicture}
+\end{center}
+A cube of side $1$ m has side $100$ cm. Along one edge there are $100$ small cubes of side $1$ cm. One layer on the floor has
+\[ 100\times100=10\,000 \]
+small cubes. The cube has $100$ such layers, so
+\[ 100\times10\,000=1\,000\,000\ \text{cm}^3. \]
+Arun is wrong: $1$ m$^3=1\,000\,000$ cm$^3$, not $100$ cm$^3$.
+\end{answerblock}
+
+\noindent\textbf{Things to remember.}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt]
+\item $1$ litre $=1000$ cm$^3$.
+\item $1$ cm$^3=1$ mL.
+\item $1$ m$^3=1000$ litres $=1\,000\,000$ cm$^3$.
+\end{enumerate}
+
+The \textbf{capacity} of a container is the volume of what it can hold.
+
+\begin{example}
+A school sump in Chennai is a cuboid 4 m long, 3 m wide and 2 m deep. How many litres of water can it hold? A tanker carries 6000 litres. How many tanker loads fill the sump?
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (0.8,0.4);
+  \filldraw[fill=black!16,draw=black] (0,0.4) -- (0.8,0.4) -- (1.3,0.75) -- (0.5,0.75) -- cycle;
+  \filldraw[fill=black!12,draw=black] (0.8,0) -- (0.8,0.4) -- (1.3,0.75) -- (1.3,0.35) -- cycle;
+  \draw[dashed,thin] (0.5,0.35) -- (1.3,0.35);
+  \draw[dashed,thin] (0.5,0.35) -- (0.5,0.75);
+  \draw[dashed,thin] (0,0) -- (0.5,0.35);
+  \node[below=2pt] at (0.4,0) {$4$ m};
+  \node[left=2pt] at (0,0.2) {$2$ m};
+  \node[below right=0pt] at (1.050,0.175) {$3$ m};
+\end{tikzpicture}
+\end{center}
+
+\given Sump $4$ m long, $3$ m wide, $2$ m deep; a tanker carries $6000$ litres.
+\tofind the litres the sump holds, and the number of tanker loads.
+\[ V=4\times3\times2=24\ \text{m}^3. \]
+Since $1$ m$^3=1000$ litres,
+\[ 24\ \text{m}^3=24\times1000=24\,000\ \text{litres}. \]
+\[ \text{Loads}=\dfrac{24\,000}{6000}=4. \]
+\answer $24\,000$ litres; $4$ tanker loads.
+\end{example}
+
+\begin{exercise}{2}
+\item A cuboidal water tank is 6 m long, 5 m wide and 4.5 m deep. How many litres of water can it hold? (Given, 1 m$^3$ = 1000 litres.)
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.2,0.9);
+  \filldraw[fill=black!16,draw=black] (0,0.9) -- (1.2,0.9) -- (1.7,1.25) -- (0.5,1.25) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.2,0) -- (1.2,0.9) -- (1.7,1.25) -- (1.7,0.35) -- cycle;
+  \draw[dashed,thin] (0.5,0.35) -- (1.7,0.35);
+  \draw[dashed,thin] (0.5,0.35) -- (0.5,1.25);
+  \draw[dashed,thin] (0,0) -- (0.5,0.35);
+  \node[below=2pt] at (0.6,0) {$6$ m};
+  \node[left=2pt] at (0,0.45) {$4.5$ m};
+  \node[below right=0pt] at (1.450,0.175) {$5$ m};
+\end{tikzpicture}
+\end{center}
+\given Tank $6$ m long, $5$ m wide, $4.5$ m deep; $1$ m$^3=1000$ litres.
+\tofind its capacity in litres.
+\[ V=6\times5\times4.5=135\ \text{m}^3. \]
+\[ 135\ \text{m}^3=135\times1000=135\,000\ \text{litres}. \]
+\answer $135\,000$ litres.
+\end{answerblock}
+
+\item The capacity of a cuboidal tank is 50000 litres. Find the breadth of the tank if its length and depth are respectively 10 m and 2.5 m. (Given, 1000 litres = 1 m$^3$.)
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.6,0.5);
+  \filldraw[fill=black!16,draw=black] (0,0.5) -- (1.6,0.5) -- (2.0,0.78) -- (0.4,0.78) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.6,0) -- (1.6,0.5) -- (2.0,0.78) -- (2.0,0.28) -- cycle;
+  \draw[dashed,thin] (0.4,0.28) -- (2.0,0.28);
+  \draw[dashed,thin] (0.4,0.28) -- (0.4,0.78);
+  \draw[dashed,thin] (0,0) -- (0.4,0.28);
+  \node[below=2pt] at (0.8,0) {$10$ m};
+  \node[left=2pt] at (0,0.25) {$2.5$ m};
+  \node[below right=0pt] at (1.800,0.140) {$b=2$ m};
+\end{tikzpicture}
+\end{center}
+\given Capacity $=50\,000$ litres $=50$ m$^3$; length $=10$ m, depth $=2.5$ m.
+\tofind the breadth $b$.
+\[ b=\dfrac{50}{10\times2.5}=\dfrac{50}{25}=2. \]
+\answer $b=2$ m.
+\end{answerblock}
+
+\item A classroom is 10 m long, 6.4 m wide and 5 m high. If each student is given 1.6 m$^2$ of the floor area, how many students can be accommodated in the room? How many cubic metres of air would each student get?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.6,0.8);
+  \filldraw[fill=black!16,draw=black] (0,0.8) -- (1.6,0.8) -- (2.15,1.18) -- (0.55,1.18) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.6,0) -- (1.6,0.8) -- (2.15,1.18) -- (2.15,0.38) -- cycle;
+  \draw[dashed,thin] (0.55,0.38) -- (2.15,0.38);
+  \draw[dashed,thin] (0.55,0.38) -- (0.55,1.18);
+  \draw[dashed,thin] (0,0) -- (0.55,0.38);
+  \node[below=2pt] at (0.8,0) {$10$ m};
+  \node[left=2pt] at (0,0.4) {$5$ m};
+  \node[below right=0pt] at (1.875,0.190) {$6.4$ m};
+\end{tikzpicture}
+\end{center}
+\given Classroom $10$ m $\times$ $6.4$ m $\times$ $5$ m; $1.6$ m$^2$ of floor per student.
+\tofind the number of students and the air per student.
+\[ \text{Floor area}=10\times6.4=64\ \text{m}^2,\qquad \text{students}=\dfrac{64}{1.6}=40. \]
+\[ \text{Volume of air}=10\times6.4\times5=320\ \text{m}^3,\qquad \text{air per student}=\dfrac{320}{40}=8. \]
+\answer $40$ students; each gets $8$ m$^3$ of air.
+\end{answerblock}
+
+\item A school must choose a swimming pool: (A) 2 m deep, 25 m long, 10 m wide or (B) 1 m deep, 40 m long, 12 m wide. Find how many litres of water each pool needs. Which pool would you choose for Grade 9 students? Give two reasons.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \filldraw[fill=black!8,draw=black] (0,0) rectangle (1.2,0.3);
+  \filldraw[fill=black!16,draw=black] (0,0.3) -- (1.2,0.3) -- (1.6,0.5) -- (0.4,0.5) -- cycle;
+  \filldraw[fill=black!12,draw=black] (1.2,0) -- (1.2,0.3) -- (1.6,0.5) -- (1.6,0.2) -- cycle;
+  \draw[dashed,thin] (0.4,0.2) -- (1.6,0.2);
+  \draw[dashed,thin] (0.4,0.2) -- (0.4,0.5);
+  \draw[dashed,thin] (0,0) -- (0.4,0.2);
+  \node[below=2pt] at (0.6,0) {$25$ m};
+  \node[left=2pt] at (0,0.15) {$2$ m};
+  \node[below right=0pt] at (1.400,0.100) {$10$ m};
+  \node[above=2pt] at (0.6,0.6) {A};
+
+  \filldraw[fill=black!8,draw=black] (2.6,0) rectangle (4.3,0.18);
+  \filldraw[fill=black!16,draw=black] (2.6,0.18) -- (4.3,0.18) -- (4.7,0.38) -- (3.0,0.38) -- cycle;
+  \filldraw[fill=black!12,draw=black] (4.3,0) -- (4.3,0.18) -- (4.7,0.38) -- (4.7,0.2) -- cycle;
+  \draw[dashed,thin] (3.0,0.2) -- (4.7,0.2);
+  \draw[dashed,thin] (3.0,0.2) -- (3.0,0.38);
+  \draw[dashed,thin] (2.6,0) -- (3.0,0.2);
+  \node[below=2pt] at (3.45,0) {$40$ m};
+  \node[left=2pt] at (2.6,0.09) {$1$ m};
+  \node[below right=0pt] at (4.500,0.100) {$12$ m};
+  \node[above=2pt] at (4.0,0.48) {B};
+\end{tikzpicture}
+\end{center}
+\given Pool A: $2$ m deep, $25$ m long, $10$ m wide. Pool B: $1$ m deep, $40$ m long, $12$ m wide.
+\tofind the litres each pool needs, and a choice with two reasons.
+\[ A:\ 25\times10\times2=500\ \text{m}^3=500\,000\ \text{litres}. \]
+\[ B:\ 40\times12\times1=480\ \text{m}^3=480\,000\ \text{litres}. \]
+A choice may vary. For example, B is shallower, so it is safer for learners, it is longer for races, and it needs slightly less water; A is deeper and suits diving.
+\answer A: $500\,000$ litres; B: $480\,000$ litres. Any choice with two sensible reasons.
+\end{answerblock}
+\end{exercise}

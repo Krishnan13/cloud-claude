@@ -1,0 +1,528 @@
+\section*{4. The cube}
+
+A cube is a cuboid whose length, breadth and height are all equal. Call the edge $a$.
+
+\medskip
+\noindent\textbf{Try this.} Put $l=b=h=a$ in the cuboid formulas for volume and surface area. What do you get?
+
+\begin{answerblock}
+\ans{Volume} $l\times b\times h=a\times a\times a=a^3$.\nl
+\ans{Total surface area} $2(lb+bh+hl)=2(a^2+a^2+a^2)=6a^2$.\nl
+\ans{Lateral surface area} $2(l+b)\times h=2(a+a)\times a=4a^2$.
+\end{answerblock}
+
+For a cube of edge $a$,
+\[ \text{Volume}=a^3,\qquad \text{Total surface area}=6a^2,\qquad \text{Lateral surface area}=4a^2. \]
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line join=round,scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2.2,0);
+\coordinate (C) at (2.2,2.2);
+\coordinate (D) at (0,2.2);
+\coordinate (E) at (1.1,0.77);
+\coordinate (F) at (3.3,0.77);
+\coordinate (G) at (3.3,2.97);
+\coordinate (H) at (1.1,2.97);
+\draw[dashed] (A)--(E)--(F);
+\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (D)--(H)--(G)--(C);
+\draw (C)--(G)--(F)--(B);
+\node[below=6pt] at (1.1,0) {$a$};
+\node[left=6pt] at (0,1.1) {$a$};
+\node[above left=3pt] at (0.55,2.62) {$a$};
+\end{tikzpicture}
+\end{center}
+
+\begin{example}
+Two cubes, each of volume $125\ \text{cm}^3$, are joined end to end. Find the surface area of the new cuboid. Is it twice the surface area of one cube? Why not?
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line join=round,scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3.6,0);
+\coordinate (C) at (3.6,1.8);
+\coordinate (D) at (0,1.8);
+\coordinate (E) at (1.1,0.77);
+\coordinate (F) at (4.7,0.77);
+\coordinate (G) at (4.7,2.57);
+\coordinate (H) at (1.1,2.57);
+\draw[dashed] (A)--(E)--(F);
+\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\fill[black!18] (1.8,0)--(1.8,1.8)--(2.9,2.57)--(2.9,0.77)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (D)--(H)--(G)--(C);
+\draw (C)--(G)--(F)--(B);
+\draw (1.8,0)--(1.8,1.8)--(2.9,2.57);
+\draw[dashed] (2.9,2.57)--(2.9,0.77)--(1.8,0);
+\node[below=6pt] at (1.8,0) {$10$ cm};
+\node[left=4pt] at (0,0.9) {$5$ cm};
+\node[below right=1pt] at (4.15,0.385) {$5$ cm};
+\node[below=4pt,font=\footnotesize] at (2.4,-0.45) {the two touching faces are hidden};
+\end{tikzpicture}
+\end{center}
+
+\given two cubes, each of volume $125\ \text{cm}^3$, joined end to end.
+\tofind the total surface area of the new cuboid; whether it is twice that of one cube.\par
+For one cube, $a^3=125=5^3$, so $a=5$ cm. The new cuboid is $10$ cm $\times$ $5$ cm $\times$ $5$ cm.
+\[ \text{TSA}=2(10\times5+5\times5+5\times10)=2(50+25+50)=2\times125=250\ \text{cm}^2. \]
+One cube has surface area $6a^2=6\times25=150\ \text{cm}^2$; twice this is $300\ \text{cm}^2$. The two faces where the cubes touch, each $25\ \text{cm}^2$, are hidden inside, so $50\ \text{cm}^2$ is lost.
+
+\answer $250\ \text{cm}^2$; not twice, because the touching faces are no longer on the surface.
+\end{example}
+
+
+\begin{exercise}{3}
+\item The total surface area of a cube is $1176\ \text{cm}^2$. Find its volume.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (2.2,0);
+\coordinate (C) at (2.2,2.2);\coordinate (D) at (0,2.2);
+\coordinate (E) at (1.1,0.77);\coordinate (F) at (3.3,0.77);
+\coordinate (G) at (3.3,2.97);\coordinate (H) at (1.1,2.97);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (1.1,0) {$14$ cm};
+\node[left=5pt] at (0,1.1) {$14$ cm};
+\end{tikzpicture}
+\end{center}
+\given total surface area $=1176\ \text{cm}^2$.
+\tofind the volume.\par
+For a cube, $\text{TSA}=6a^2$. So $6a^2=1176$, giving $a^2=196$ and $a=14$ cm.
+\[ V=a^3=14\times14\times14=2744\ \text{cm}^3. \]
+\answer $2744\ \text{cm}^3$.
+\end{answerblock}
+
+\item Each edge of a cube is increased by $50\%$. Find the percentage increase in the surface area of the cube.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.7]
+\coordinate (A) at (0,0);\coordinate (B) at (1.7,0);
+\coordinate (C) at (1.7,1.7);\coordinate (D) at (0,1.7);
+\coordinate (E) at (0.85,0.6);\coordinate (F) at (2.55,0.6);
+\coordinate (G) at (2.55,2.3);\coordinate (H) at (0.85,2.3);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (0.85,0) {edge $a$};
+\coordinate (P) at (3.7,0);\coordinate (Q) at (6.25,0);
+\coordinate (R) at (6.25,2.55);\coordinate (S) at (3.7,2.55);
+\coordinate (T) at (4.98,0.9);\coordinate (U) at (7.53,0.9);
+\coordinate (V) at (7.53,3.45);\coordinate (W) at (4.98,3.45);
+\draw[dashed] (P)--(T)--(U);\draw[dashed] (T)--(W);
+\draw (P)--(Q)--(R)--(S)--cycle;\draw (S)--(W)--(V)--(R);\draw (R)--(V)--(U)--(Q);
+\node[below=5pt] at (4.97,0) {edge $1.5a$};
+\end{tikzpicture}
+\end{center}
+\given original edge $a$; new edge $=a+50\%$ of $a=1.5a$.
+\tofind the percentage increase in total surface area.\par
+Original TSA $=6a^2$. New TSA $=6(1.5a)^2=6\times2.25a^2=13.5a^2$.
+\[ \text{Increase}=13.5a^2-6a^2=7.5a^2,\qquad \text{percentage increase}=\dfrac{7.5a^2}{6a^2}\times100=125\%. \]
+\answer $125\%$.
+\end{answerblock}
+
+\item Three cubes of metal with edges $3$ cm, $4$ cm and $5$ cm respectively are melted to form a single cube. Find the lateral surface area of the new cube formed.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (2.2,0);
+\coordinate (C) at (2.2,2.2);\coordinate (D) at (0,2.2);
+\coordinate (E) at (1.1,0.77);\coordinate (F) at (3.3,0.77);
+\coordinate (G) at (3.3,2.97);\coordinate (H) at (1.1,2.97);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (1.1,0) {$6$ cm};
+\node[left=5pt] at (0,1.1) {$6$ cm};
+\node[above=4pt,font=\footnotesize] at (1.6,3.05) {from cubes of edge $3$, $4$, $5$ cm};
+\end{tikzpicture}
+\end{center}
+\given cubes of edges $3$ cm, $4$ cm and $5$ cm.
+\tofind the lateral surface area of the single new cube.\par
+Total volume $=3^3+4^3+5^3=27+64+125=216\ \text{cm}^3$. For the new cube, $a^3=216=6^3$, so $a=6$ cm.
+\[ \text{LSA}=4a^2=4\times36=144\ \text{cm}^2. \]
+\answer $144\ \text{cm}^2$.
+\end{answerblock}
+
+\item A cube of side $4$ cm is cut into cubes of side $1$ cm. Find the ratio of the surface area of the original cube to the total surface area of all the small cubes.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (2.4,0);
+\coordinate (C) at (2.4,2.4);\coordinate (D) at (0,2.4);
+\coordinate (E) at (1.2,0.84);\coordinate (F) at (3.6,0.84);
+\coordinate (G) at (3.6,3.24);\coordinate (H) at (1.2,3.24);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\foreach \x in {0.6,1.2,1.8}{\draw[black!55,line width=0.3pt] (\x,0)--(\x,2.4);}
+\foreach \y in {0.6,1.2,1.8}{\draw[black!55,line width=0.3pt] (0,\y)--(2.4,\y);}
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (1.2,0) {$4$ cm};
+\node[below=10pt,font=\footnotesize] at (1.2,-0.45) {small cubes of edge $1$ cm};
+\end{tikzpicture}
+\end{center}
+\given cube of side $4$ cm cut into cubes of side $1$ cm.
+\tofind the ratio (original surface area) : (total surface area of all small cubes).\par
+Original surface area $=6\times4^2=96\ \text{cm}^2$.
+Number of small cubes $=4^3=64$. Each has surface area $6\times1^2=6\ \text{cm}^2$, so the total is $64\times6=384\ \text{cm}^2$.
+\[ \text{Ratio}=96:384=1:4. \]
+\answer $1:4$.
+\end{answerblock}
+
+\item A cube of side $5$ cm is painted on all its faces. It is cut into cubes of side $1$ cm. How many small cubes have (i) exactly three faces painted? (ii) exactly two faces painted? (iii) exactly one face painted? (iv) no face painted?
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (2.5,0);
+\coordinate (C) at (2.5,2.5);\coordinate (D) at (0,2.5);
+\coordinate (E) at (1.25,0.87);\coordinate (F) at (3.75,0.87);
+\coordinate (G) at (3.75,3.37);\coordinate (H) at (1.25,3.37);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\foreach \x in {0.5,1,1.5,2}{\draw[black!55,line width=0.3pt] (\x,0)--(\x,2.5);}
+\foreach \y in {0.5,1,1.5,2}{\draw[black!55,line width=0.3pt] (0,\y)--(2.5,\y);}
+\fill[black!14] (D)--(C)--(G)--(H)--cycle;
+\fill[black!10] (B)--(F)--(G)--(C)--cycle;
+\foreach \t in {0.5,1,1.5,2}{\draw[black!55,line width=0.3pt] (\t,2.5)--(\t+1.25,3.37);}
+\foreach \f in {0.2,0.4,0.6,0.8}{\draw[black!55,line width=0.3pt] ({1.25*\f},{2.5+0.87*\f})--({2.5+1.25*\f},{2.5+0.87*\f});}
+\foreach \t in {0.5,1,1.5,2}{\draw[black!55,line width=0.3pt] (2.5,\t)--(3.75,\t+0.87);}
+\foreach \f in {0.2,0.4,0.6,0.8}{\draw[black!55,line width=0.3pt] ({2.5+1.25*\f},{0.87*\f})--({2.5+1.25*\f},{2.5+0.87*\f});}
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (1.25,0) {$5$ cm};
+\end{tikzpicture}
+\end{center}
+\begin{answerblock}
+\given a $5$ cm cube, painted on all faces and cut into $1$ cm cubes.
+\tofind the number of small cubes with three, two, one and no painted faces.\par
+(i) Only the $8$ corners have three faces painted.\nl
+(ii) Each edge has $5-2=3$ cubes with exactly two faces painted; $12$ edges give $12\times3=36$.\nl
+(iii) Each face has $(5-2)^2=9$ cubes with exactly one face painted; $6$ faces give $6\times9=54$.\nl
+(iv) The cubes with no painted face form a $3\times3\times3$ block inside: $3^3=27$.\nl
+Check: $8+36+54+27=125=5^3$.
+\answer (i) $8$ \ (ii) $36$ \ (iii) $54$ \ (iv) $27$.
+\end{answerblock}
+
+\item Which gives you more chocolate: (A) one chocolate cube of side $50$ mm, or (B) a hundred chocolate cubes of side $10$ mm? Show your working.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (2.2,0);
+\coordinate (C) at (2.2,2.2);\coordinate (D) at (0,2.2);
+\coordinate (E) at (1.1,0.77);\coordinate (F) at (3.3,0.77);
+\coordinate (G) at (3.3,2.97);\coordinate (H) at (1.1,2.97);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (1.1,0) {$50$ mm};
+\coordinate (P) at (4.2,0);\coordinate (Q) at (4.64,0);
+\coordinate (R) at (4.64,0.44);\coordinate (S) at (4.2,0.44);
+\coordinate (T) at (4.42,0.154);\coordinate (U) at (4.86,0.154);
+\coordinate (V) at (4.86,0.594);\coordinate (W) at (4.42,0.594);
+\draw[dashed] (P)--(T)--(U);\draw[dashed] (T)--(W);
+\draw (P)--(Q)--(R)--(S)--cycle;\draw (S)--(W)--(V)--(R);\draw (R)--(V)--(U)--(Q);
+\node[below=5pt] at (4.42,0) {$10$ mm};
+\node[above=3pt,font=\footnotesize] at (4.9,0.7) {$\times100$};
+\end{tikzpicture}
+\end{center}
+\given (A) one cube of side $50$ mm; (B) $100$ cubes of side $10$ mm.
+\tofind which gives more chocolate.\par
+(A) $V=50^3=125\,000\ \text{mm}^3$.\nl
+(B) Each cube has $V=10^3=1000\ \text{mm}^3$; a hundred give $100\times1000=100\,000\ \text{mm}^3$.
+\answer (A) gives more chocolate: $125\,000\ \text{mm}^3$ against $100\,000\ \text{mm}^3$.
+\end{answerblock}
+
+\item A cube of side $a$ is made of unit cubes. How many unit cubes must be added to make a cube of side $a+1$? Check your answer for $a=2$.
+\begin{answerblock}
+\given a cube of side $a$ made of unit cubes; a new cube of side $a+1$.
+\tofind the number of unit cubes to be added.\par
+New volume $=(a+1)^3$, old volume $=a^3$.
+\[ (a+1)^3-a^3=(a^3+3a^2+3a+1)-a^3=3a^2+3a+1. \]
+For $a=2$: $3(2)^2+3(2)+1=12+6+1=19$. Check: $3^3-2^3=27-8=19$.
+\answer $3a^2+3a+1$ unit cubes; for $a=2$, $19$ unit cubes.
+\end{answerblock}
+\end{exercise}
+
+\section*{5. The longest pole in a room}
+
+A shopkeeper in Mysuru has a bamboo pole $13$ m long. His godown is $12$ m long, $4$ m wide and $3$ m high. The pole does not fit along the floor ($12$ m) or across it. Can it fit inside the godown at all? Where?
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line join=round,scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (5.3,0.8);
+\coordinate (D) at (1.3,0.8);
+\coordinate (E) at (0,1.35);
+\coordinate (F) at (4,1.35);
+\coordinate (G) at (5.3,2.15);
+\coordinate (H) at (1.3,2.15);
+\draw[dashed] (D)--(A);
+\draw[dashed] (D)--(C);
+\draw[dashed] (D)--(H);
+\draw (A)--(B)--(F)--(E)--cycle;
+\draw (B)--(C)--(G)--(F);
+\draw (E)--(F)--(G)--(H)--cycle;
+\draw (C)--(G);
+\draw[line width=0.9pt] (A)--(G);
+\draw[dashed] (A)--(C);
+\draw (3.8,0)--(3.97,0.105)--(4.17,0.105);
+\draw (5.103,0.77)--(5.103,0.97)--(5.3,1.0);
+\node[below left=2pt] at (A) {$A$};
+\node[below right=2pt] at (B) {$B$};
+\node[below right=2pt] at (C) {$C$};
+\node[above right=1pt] at (D) {$D$};
+\node[left=3pt] at (E) {$E$};
+\node[right=3pt] at (F) {$F$};
+\node[above right=2pt] at (G) {$G$};
+\node[above left=2pt] at (H) {$H$};
+\node[below=4pt,font=\footnotesize] at (2,-0.1) {$12$ m};
+\node[below right=1pt,font=\footnotesize] at (4.55,0.38) {$4$ m};
+\node[left=4pt,font=\footnotesize] at (0,0.675) {$3$ m};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find $AC^2$ using Pythagoras in the floor triangle $ABC$.
+\item Triangle $ACG$ has a right angle at $C$. Find $AG$.
+\item Does the pole fit?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} In right triangle $ABC$, $AC^2=AB^2+BC^2=12^2+4^2=144+16=160$.\nl
+\ans{(b)} In right triangle $ACG$, $AG^2=AC^2+CG^2=160+3^2=160+9=169$, so $AG=13$ m.\nl
+\ans{(c)} Yes. The pole fits exactly, slanting from a bottom corner $A$ to the opposite top corner $G$.
+\end{answerblock}
+
+For a cuboid of length $l$, breadth $b$ and height $h$,
+\[ \text{diagonal}=\sqrt{l^2+b^2+h^2},\qquad \text{and for a cube, diagonal}=\sqrt{3}\,a. \]
+
+
+\begin{exercise}{4}
+\item Find the length of the longest pole that can be put in a room of dimensions $10\ \text{m}\times10\ \text{m}\times5\ \text{m}$.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (3.4,0);
+\coordinate (C) at (4.8,0.9);\coordinate (D) at (1.4,0.9);
+\coordinate (E) at (0,1.7);\coordinate (F) at (3.4,1.7);
+\coordinate (G) at (4.8,2.6);\coordinate (H) at (1.4,2.6);
+\draw[dashed] (D)--(A);\draw[dashed] (D)--(C);\draw[dashed] (D)--(H);
+\draw (A)--(B)--(F)--(E)--cycle;\draw (B)--(C)--(G)--(F);\draw (E)--(F)--(G)--(H)--cycle;
+\draw[line width=0.9pt] (A)--(G);
+\node[below=4pt] at (1.7,0) {$10$ m};
+\node[below right=1pt] at (4.1,0.45) {$10$ m};
+\node[left=4pt] at (0,0.85) {$5$ m};
+\path (A)--(G) node[pos=0.3,above left=0pt,fill=white,inner sep=1pt] {$15$ m};
+\end{tikzpicture}
+\end{center}
+\given room $10$ m $\times$ $10$ m $\times$ $5$ m.
+\tofind the length of the longest pole.\par
+The longest pole lies along the space diagonal.
+\[ \text{length}=\sqrt{l^2+b^2+h^2}=\sqrt{10^2+10^2+5^2}=\sqrt{100+100+25}=\sqrt{225}=15\ \text{m}. \]
+\answer $15$ m.
+\end{answerblock}
+
+\item A folded umbrella is $25$ cm long. A gift box is $20$ cm long, $12$ cm wide and $9$ cm high. Can the umbrella lie flat on the bottom of the box? Can it fit inside the box at all? Explain with a rough diagram.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (3.8,0);
+\coordinate (C) at (5.3,0.9);\coordinate (D) at (1.5,0.9);
+\coordinate (E) at (0,1.7);\coordinate (F) at (3.8,1.7);
+\coordinate (G) at (5.3,2.6);\coordinate (H) at (1.5,2.6);
+\draw[dashed] (D)--(A);\draw[dashed] (D)--(C);\draw[dashed] (D)--(H);
+\draw (A)--(B)--(F)--(E)--cycle;\draw (B)--(C)--(G)--(F);\draw (E)--(F)--(G)--(H)--cycle;
+\draw[dashed] (A)--(C);
+\draw[line width=0.9pt] (A)--(G);
+\node[below=4pt] at (1.9,0) {$20$ cm};
+\node[below right=1pt] at (4.55,0.45) {$12$ cm};
+\node[left=4pt] at (0,0.85) {$9$ cm};
+\path (A)--(G) node[pos=0.3,above left=0pt,fill=white,inner sep=1pt] {$25$ cm};
+\node[below=10pt,font=\footnotesize] at (2.6,-0.4) {base diagonal $\approx23.3$ cm};
+\end{tikzpicture}
+\end{center}
+\given umbrella $25$ cm; box $20$ cm $\times$ $12$ cm $\times$ $9$ cm.
+\tofind whether the umbrella lies flat on the bottom, and whether it fits inside.\par
+Flat on the bottom, the umbrella must fit along the base diagonal:
+\[ AC^2=20^2+12^2=400+144=544. \]
+Since $23^2=529<544<576=24^2$, the base diagonal is between $23$ cm and $24$ cm, less than $25$ cm. So it cannot lie flat.\nl
+Inside the box, it may lie along the space diagonal:
+\[ AG^2=AC^2+CG^2=544+9^2=544+81=625,\qquad AG=25\ \text{cm}. \]
+\answer It cannot lie flat on the bottom, but it fits inside the box exactly, slanting from a bottom corner to the opposite top corner.
+\end{answerblock}
+
+\item The sum of length, breadth and depth of a cuboid is $19$ cm and the length of its diagonal is $11$ cm. Find the surface area of the cuboid.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (3.0,0);
+\coordinate (C) at (4.2,0.75);\coordinate (D) at (1.2,0.75);
+\coordinate (E) at (0,1.6);\coordinate (F) at (3.0,1.6);
+\coordinate (G) at (4.2,2.35);\coordinate (H) at (1.2,2.35);
+\draw[dashed] (D)--(A);\draw[dashed] (D)--(C);\draw[dashed] (D)--(H);
+\draw (A)--(B)--(F)--(E)--cycle;\draw (B)--(C)--(G)--(F);\draw (E)--(F)--(G)--(H)--cycle;
+\draw[line width=0.9pt] (A)--(G);
+\node[below=4pt] at (1.5,0) {$l$};
+\node[below right=1pt] at (3.6,0.375) {$b$};
+\node[left=4pt] at (0,0.8) {$h$};
+\path (A)--(G) node[pos=0.3,above left=0pt,fill=white,inner sep=1pt] {$11$ cm};
+\end{tikzpicture}
+\end{center}
+\given $l+b+h=19$ cm; diagonal $=11$ cm.
+\tofind the total surface area.\par
+\[ (l+b+h)^2=l^2+b^2+h^2+2(lb+bh+hl). \]
+Now $l^2+b^2+h^2=(\text{diagonal})^2=11^2=121$, and $2(lb+bh+hl)$ is the total surface area. So
+\[ 19^2=121+\text{TSA},\qquad 361=121+\text{TSA},\qquad \text{TSA}=240\ \text{cm}^2. \]
+\answer $240\ \text{cm}^2$.
+\end{answerblock}
+\end{exercise}
+
+\section*{6. Packing and making}
+
+A godown is $40$ m long, $25$ m wide and $15$ m high. Wooden crates are $1.5$ m $\times$ $1.25$ m $\times$ $0.5$ m. Priya divides the volumes. Kiran says the crates must also fit along each wall. Who is right?
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the number of crates by dividing the volumes.
+\item Place the crates with the $0.5$ m side along $40$ m, the $1.25$ m side along $25$ m and the $1.5$ m side along $15$ m. How many fit along each edge? Find the total.
+\item Try the crates the other way: $1.5$ m along $40$ m, $1.25$ m along $25$ m and $0.5$ m along $15$ m. What goes wrong?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Godown volume $=40\times25\times15=15\,000\ \text{m}^3$. Crate volume $=1.5\times1.25\times0.5=0.9375\ \text{m}^3$.
+\[ \text{Number}=\dfrac{15\,000}{0.9375}=16\,000. \]
+\ans{(b)} Along the edges: $40\div0.5=80$, $25\div1.25=20$, $15\div1.5=10$. Total $=80\times20\times10=16\,000$; they fit exactly.\nl
+\ans{(c)} $40\div1.5$ is not a whole number: only $26$ crates fit and $40-26\times1.5=1$ m is wasted. The total is $26\times20\times30=15\,600$, not $16\,000$. One metre of length holds no crate, so $400$ crates are lost.
+\end{answerblock}
+
+Dividing the volumes gives the greatest number that could fit. It is exact only when the crates fit along each edge without gaps. Kiran is right to check the edges.
+
+When a solid is melted and recast, the volume stays the same. When bricks or crates are packed, the number is the total volume divided by the volume of one, but only if they fit exactly.
+
+\begin{example}
+Bricks of $20$ cm $\times$ $10$ cm $\times$ $8$ cm are used to build a compound wall $10$ m long, $40$ cm thick and $2$ m high. How many bricks are needed? Ignore the cement.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.85]
+\coordinate (A) at (0,0);\coordinate (B) at (4.4,0);
+\coordinate (C) at (4.4,1.9);\coordinate (D) at (0,1.9);
+\coordinate (E) at (0.3,0.2);\coordinate (F) at (4.7,0.2);
+\coordinate (G) at (4.7,2.1);\coordinate (H) at (0.3,2.1);
+\draw[dashed] (E)--(A);\draw[dashed] (E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!7] (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (2.2,0) {$10$ m};
+\node[left=4pt] at (0,0.95) {$2$ m};
+\node[below right=1pt] at (4.55,0.1) {$40$ cm};
+\coordinate (P) at (6.90,0);\coordinate (Q) at (7.90,0);
+\coordinate (R) at (7.90,0.4);\coordinate (S) at (6.90,0.4);
+\coordinate (T) at (7.40,0.3);\coordinate (U) at (8.40,0.3);
+\coordinate (V) at (8.40,0.7);\coordinate (W) at (7.40,0.7);
+\draw[dashed] (P)--(T)--(U);\draw[dashed] (T)--(W);
+\draw (P)--(Q)--(R)--(S)--cycle;\draw (S)--(W)--(V)--(R);\draw (R)--(V)--(U)--(Q);
+\node[below=5pt] at (7.40,0) {$20$ cm};
+\node[left=3pt] at (6.90,0.2) {$8$ cm};
+\node[below right=1pt] at (8.15,0.15) {$10$ cm};
+\node[above=3pt,font=\footnotesize] at (7.80,0.85) {brick $20\times10\times8$ cm};
+\end{tikzpicture}
+\end{center}
+
+\given wall $10$ m $\times$ $40$ cm $\times$ $2$ m; brick $20$ cm $\times$ $10$ cm $\times$ $8$ cm.
+\tofind the number of bricks.\par
+In centimetres, the wall is $1000$ cm $\times$ $40$ cm $\times$ $200$ cm.
+\[ V_{\text{wall}}=1000\times40\times200=8\,000\,000\ \text{cm}^3,\qquad V_{\text{brick}}=20\times10\times8=1600\ \text{cm}^3. \]
+\[ \text{Number of bricks}=\dfrac{8\,000\,000}{1600}=5000. \]
+\answer $5000$ bricks.
+\end{example}
+
+
+\begin{exercise}{5}
+\item How many cubic centimetres of iron are there in an open box whose external dimensions are $36$ cm, $25$ cm and $16.5$ cm, the iron being $1.5$ cm thick throughout? If $1\ \text{cm}^3$ of iron weighs $15$ g, find the weight of the empty box in kilograms.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.85]
+\coordinate (A) at (0,0);\coordinate (B) at (3.6,0);
+\coordinate (C) at (3.6,1.8);\coordinate (D) at (0,1.8);
+\coordinate (E) at (1.3,0.8);\coordinate (F) at (4.9,0.8);
+\coordinate (G) at (4.9,2.6);\coordinate (H) at (1.3,2.6);
+\draw[dashed] (E)--(A);\draw[dashed] (E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\fill[black!18] (D)--(C)--(G)--(H)--cycle;
+\fill[white] (0.3,1.9)--(3.3,1.9)--(4.55,2.55)--(1.55,2.55)--cycle;
+\draw (D)--(C)--(G)--(H)--cycle;
+\draw (0.3,1.9)--(3.3,1.9)--(4.55,2.55)--(1.55,2.55)--cycle;
+\draw[<->,line width=0.4pt] (0.62,2.16)--(0.95,2.24);
+\node[left=3pt,font=\footnotesize] at (-0.05,2.3) {$1.5$ cm};
+\node[below=5pt] at (1.8,0) {$36$ cm};
+\node[below right=1pt] at (4.25,0.35) {$25$ cm};
+\node[left=5pt] at (0,0.9) {$16.5$ cm};
+\node[below=10pt,font=\footnotesize] at (2.4,-0.4) {open at the top; inside $33\times22\times15$ cm};
+\end{tikzpicture}
+\end{center}
+\given external box $36$ cm $\times$ $25$ cm $\times$ $16.5$ cm; iron $1.5$ cm thick; open top.
+\tofind the volume of iron and the weight at $15\ \text{g/cm}^3$.\par
+External volume $=36\times25\times16.5=14\,850\ \text{cm}^3$.\nl
+The box is open at the top, so the internal height is $16.5-1.5=15$ cm; the internal length and breadth are $36-3=33$ cm and $25-3=22$ cm.
+\[ V_{\text{internal}}=33\times22\times15=10\,890\ \text{cm}^3. \]
+\[ V_{\text{iron}}=14\,850-10\,890=3960\ \text{cm}^3. \]
+Weight $=3960\times15=59\,400$ g $=59.4$ kg.
+\answer $3960\ \text{cm}^3$ of iron; the empty box weighs $59.4$ kg.
+\end{answerblock}
+
+\item How many small cubes with side $20$ cm can be packed in a cubical box with side $2$ m?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (3.0,0);
+\coordinate (C) at (3.0,3.0);\coordinate (D) at (0,3.0);
+\coordinate (E) at (1.5,1.05);\coordinate (F) at (4.5,1.05);
+\coordinate (G) at (4.5,4.05);\coordinate (H) at (1.5,4.05);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw[fill=black!6] (A)--(B)--(C)--(D)--cycle;
+\foreach \i in {1,...,9}{\draw[black!55,line width=0.25pt] ({0.3*\i},0)--({0.3*\i},3.0);}
+\foreach \j in {1,...,9}{\draw[black!55,line width=0.25pt] (0,{0.3*\j})--(3.0,{0.3*\j});}
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (1.5,0) {$2$ m $=200$ cm};
+\node[below=10pt,font=\footnotesize] at (2.6,-0.4) {small cube $20$ cm};
+\end{tikzpicture}
+\end{center}
+\given cubical box of side $2$ m; small cubes of side $20$ cm.
+\tofind the number of small cubes.\par
+$2$ m $=200$ cm. Along each edge, $200\div20=10$ cubes fit.
+\[ \text{Number}=10\times10\times10=1000. \]
+\answer $1000$ small cubes.
+\end{answerblock}
+
+\item A cube of clay of side $6$ cm is pressed into a cuboid $9$ cm long and $6$ cm wide. Find the height of the cuboid. Does the clay now need more or less paper to wrap it? Show your working.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line join=round,scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (1.8,0);
+\coordinate (C) at (1.8,1.8);\coordinate (D) at (0,1.8);
+\coordinate (E) at (0.9,0.63);\coordinate (F) at (2.7,0.63);
+\coordinate (G) at (2.7,2.43);\coordinate (H) at (0.9,2.43);
+\draw[dashed] (A)--(E)--(F);\draw[dashed] (E)--(H);
+\draw (A)--(B)--(C)--(D)--cycle;\draw (D)--(H)--(G)--(C);\draw (C)--(G)--(F)--(B);
+\node[below=5pt] at (0.9,0) {$6$ cm};
+\node[left=5pt] at (0,0.9) {$6$ cm};
+\coordinate (P) at (4.40,0);\coordinate (Q) at (7.10,0);
+\coordinate (R) at (7.10,1.2);\coordinate (S) at (4.40,1.2);
+\coordinate (T) at (5.75,0.8);\coordinate (U) at (8.45,0.8);
+\coordinate (V) at (8.45,2.0);\coordinate (W) at (5.75,2.0);
+\draw[dashed] (P)--(T)--(U);\draw[dashed] (T)--(W);
+\draw (P)--(Q)--(R)--(S)--cycle;\draw (S)--(W)--(V)--(R);\draw (R)--(V)--(U)--(Q);
+\node[below=5pt] at (5.75,0) {$9$ cm};
+\node[left=3pt] at (4.40,0.6) {$4$ cm};
+\node[below right=1pt] at (7.77,0.4) {$6$ cm};
+\end{tikzpicture}
+\end{center}
+\given cube of side $6$ cm; cuboid $9$ cm long and $6$ cm wide.
+\tofind the height of the cuboid and whether more or less paper is needed.\par
+Volume of clay $=6^3=216\ \text{cm}^3$. This is unchanged.
+\[ 9\times6\times h=216,\qquad 54h=216,\qquad h=4\ \text{cm}. \]
+Cube: $\text{TSA}=6\times6^2=216\ \text{cm}^2$. Cuboid: $\text{TSA}=2(9\times6+6\times4+4\times9)=2(54+24+36)=228\ \text{cm}^2$.
+\answer Height $=4$ cm; the cuboid needs more paper, $228\ \text{cm}^2$ against $216\ \text{cm}^2$.
+\end{answerblock}
+\end{exercise}
