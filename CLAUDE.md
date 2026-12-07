@@ -71,7 +71,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 
 - Names: `<name> N` (student) and `<name> N fc` (teacher), as .tex and .pdf. Example: `homework 3`, `homework 3 fc`. Do not change a name Shashi gives.
 - BLC MCQ series keeps its own names: `set N perimeter area`, `set N solution perimeter area`.
-- Google Drive: top folder "Tuition_grade9,10" (id `1qszlXOHCttHHiYTIHfJHLLzFXqzCBZwP`; Shashi may rename it "tuition content"). Grade 8 lives inside it: "grade8" (id `1LvzBLP58kGVwJe3Wopn3Rh5nDymjyekt`) > "Proportional reasoning (g8)" (id `1p_9g7XgEfvX9tJNQULs0L01D2a90SF0o`). Chapter 6 folder "Perimeter and area (g9, ch6)" (id `1GyNyZlcFLsVkoSPMUvU42g-hiF9uWJ48`).
+- Google Drive: top folder "tuition content" (renamed from "Tuition_grade9,10" on 7 Dec 2026; id `1qszlXOHCttHHiYTIHfJHLLzFXqzCBZwP`; laptop path now `G:\My Drive\tuition content`). Grade 8 lives inside it: "grade8" (id `1LvzBLP58kGVwJe3Wopn3Rh5nDymjyekt`) > "Proportional reasoning (g8)" (id `1p_9g7XgEfvX9tJNQULs0L01D2a90SF0o`). Chapter 6 folder "Perimeter and area (g9, ch6)" (id `1GyNyZlcFLsVkoSPMUvU42g-hiF9uWJ48`).
 - Share PDFs in the chat first. Save to Drive only after Shashi says OK. Keep the old version when replacing.
 - The Drive connector can save .tex files; it could not upload PDFs in the old project. Check before promising.
 
