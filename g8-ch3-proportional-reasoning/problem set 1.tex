@@ -1,0 +1,348 @@
+\newif\ifteacher\teacherfalse
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{.}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{.}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers.}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher.}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\begin{document}
+
+\noindent{\LARGE\bfseries Problem Set}\hfill{\large Date: \rule{3cm}{0.4pt}}\par
+\vspace{3pt}
+\noindent\rule{\linewidth}{0.6pt}\par
+
+\smallskip
+{\small\itshape Read each problem carefully. Draw a rough diagram or a bar model where it helps. Write every step of your working, not only the answer.\par}
+
+\ifteacher
+{\small\textcolor{muted}{Teacher's copy. Concepts assessed: ratio in simplest form, same units, equal ratios, proportion (product of extremes = product of means), fourth proportional, scale and map scale. Problems go from easy to hard. Problems 5, 6 and 7 ask students to judge a claim. Problems 10 and 11 need a drawing.}\par}
+\fi
+
+\medskip
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=14pt, topsep=4pt]
+
+\needspace{6\baselineskip}
+\item A school day lasts $6$ hours. The morning assembly takes $20$ minutes.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the ratio of the assembly time to the length of the school day, in simplest form.
+\item The lunch break and the school day are in the ratio $1:9$. How long is the lunch break, in minutes?
+\end{enumerate}
+\begin{answerblock}
+\given school day $=6$ h $=360$ min; assembly $=20$ min.
+\tofind (a) the ratio of the assembly time to the length of the school day in simplest form; (b) the length of the lunch break in minutes.\par
+(a) $6$ h $=360$ min (same unit). $20:360$, HCF $20$, so $1:18$.\\
+(b) $1:9::x:360$, so $9x=360$, $x=40$ min.
+\answer (a) $1:18$; (b) $40$ minutes.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Amma makes upma for $6$ people with $300$ g of rava and $600$ mL of water.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Relatives are coming, and she must cook for $10$ people. How much rava and how much water does she need, so that the upma comes out the same?
+\item She has a $1$ kg packet of rava. At most how many people can she feed with it?
+\end{enumerate}
+\begin{answerblock}
+\given $6$ people use $300$ g of rava and $600$ mL of water.
+\tofind (a) the rava and water needed for $10$ people; (b) the most people that $1$ kg of rava can feed.\par
+(a) $6:10::300:x$, $6x=3\,000$, $x=500$ g rava. Water is twice the rava ($600:300=2:1$), so $1\,000$ mL.\\
+(b) $1$ kg $=1\,000$ g. $6:y::300:1\,000$, $300y=6\,000$, $y=20$ people.
+\answer (a) $500$ g rava and $1\,000$ mL water; (b) $20$ people.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Shop A sells $3$ notebooks for \rupee48 and $5$ notebooks for \rupee80. Shop B sells $4$ notebooks of the same kind for \rupee60.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item In shop A, are the numbers of notebooks and their prices in proportion? Show your check.
+\item Kavin needs $12$ notebooks. How much would he pay in each shop? Which shop is cheaper?
+\end{enumerate}
+\begin{answerblock}
+\given Shop A: $3$ notebooks for \rupee48, $5$ for \rupee80; shop B: $4$ for \rupee60.
+\tofind (a) whether the numbers of notebooks and their prices in shop A are in proportion; (b) the cost of $12$ notebooks in each shop and the cheaper shop.\par
+(a) $3:5$ and $48:80$. Extremes $3\times80=240$, means $5\times48=240$. Equal, so yes.\\
+(b) Shop A: $3:12::48:x$, $3x=576$, $x=\text{\rupee}192$. Shop B: $4:12::60:y$, $4y=720$, $y=\text{\rupee}180$. Shop B is cheaper by $\text{\rupee}12$.
+\answer (a) yes, they are in proportion; (b) shop A \rupee192, shop B \rupee180; shop B is cheaper by \rupee12.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The length and the width of the Indian national flag are in the ratio $3:2$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item A school makes a flag $90$ cm long. How wide must it be?
+\item Nila makes a paper flag $50$ cm long and $30$ cm wide. Does it have the correct shape? Give a reason.
+\item Nila wants to keep the width $30$ cm. What length should she use?
+\end{enumerate}
+\begin{answerblock}
+\given the length and width of the flag are in the ratio $3:2$.
+\tofind (a) the width for a length of $90$ cm; (b) whether a $50$ cm by $30$ cm flag has the correct shape; (c) the length for a width of $30$ cm.\par
+(a) $3:2::90:w$, $3w=180$, $w=60$ cm.\\
+(b) $50:30=5:3$, not $3:2$ (check: $3\times30=90$, $2\times50=100$, not equal). No.\\
+(c) $3:2::l:30$, $2l=90$, $l=45$ cm.
+\answer (a) $60$ cm; (b) no; (c) $45$ cm.
+\end{answerblock}
+\ifteacher
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) rectangle (3,1.8);
+\node[below=4pt] at (1.5,0) {$90$ cm};
+\node[left=4pt] at (0,0.9) {$60$ cm};
+\draw (4.5,0) rectangle (6,1);
+\node[below=4pt] at (5.25,0) {$45$ cm};
+\node[left=4pt] at (4.5,0.5) {$30$ cm};
+\end{tikzpicture}
+\end{center}
+\fi
+
+\needspace{6\baselineskip}
+\item Anitha is $12$ years old and her brother Ajay is $8$ years old.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the ratio of Anitha's age to Ajay's age.
+\item Ajay says, ``In $4$ years, the ratio of our ages will still be the same.'' Is he right? Show your working.
+\item Will the ratio of their ages ever be $1:1$? Explain.
+\end{enumerate}
+\begin{answerblock}
+\given Anitha is $12$ years old; Ajay is $8$ years old.
+\tofind (a) the ratio of Anitha's age to Ajay's age; (b) whether the ratio stays the same after $4$ years; (c) whether the ratio of their ages can ever be $1:1$.\par
+(a) $12:8=3:2$.\\
+(b) In $4$ years: $16:12=4:3$, not $3:2$. He is wrong. Adding the same number to both terms changes a ratio; only multiplying or dividing both terms keeps it.\\
+(c) No. Anitha is always $4$ years older, so her age is always more than Ajay's. Their ages can never be equal.
+\answer (a) $3:2$; (b) no; (c) no, their ages can never be equal.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A payasam recipe uses $3$ cups of milk for every $1$ cup of rice. Leela wants to use $4$ cups of rice. She says, ``I am adding $3$ more cups of rice, so I will add $3$ more cups of milk. I need $6$ cups of milk.''
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the mistake in Leela's thinking.
+\item How many cups of milk does she really need?
+\end{enumerate}
+\begin{answerblock}
+\given milk : rice $=3:1$; Leela uses $4$ cups of rice.
+\tofind (a) the mistake in Leela's thinking; (b) the milk she really needs.\par
+(a) She added the same amount instead of keeping the ratio. The ratio of milk to rice must stay $3:1$.\\
+(b) $3:1::m:4$, $m=12$ cups. (Her mix $6:4=3:2$ would be too thick.)
+\answer (a) she added the same amount instead of keeping the ratio; (b) $12$ cups.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item In a basketball practice, Meena scored $12$ baskets out of $20$ shots. Divya scored $15$ baskets out of $30$ shots. Divya says, ``I am the better shooter, because I scored more baskets.''
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find, for each girl, the ratio of baskets scored to shots taken, in simplest form.
+\item Suppose each girl takes $60$ shots and scores at the same rate. How many baskets would each one score?
+\item Is Divya right? Explain.
+\end{enumerate}
+\begin{answerblock}
+\given Meena scored $12$ baskets from $20$ shots; Divya scored $15$ baskets from $30$ shots.
+\tofind (a) each ratio of baskets to shots in simplest form; (b) the baskets each would score from $60$ shots; (c) whether Divya is right.\par
+(a) Meena $12:20=3:5$. Divya $15:30=1:2$.\\
+(b) Meena: $3:5::x:60$, $x=36$. Divya: $1:2::y:60$, $y=30$.\\
+(c) No. For the same number of shots, Meena scores more. Divya scored more baskets only because she took more shots.
+\answer (a) Meena $3:5$, Divya $1:2$; (b) Meena $36$, Divya $30$; (c) no.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item To make a sky-blue paint, Arjun mixes white paint and blue paint in the ratio $3:2$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item He uses $15$ tins of white paint. How many tins of blue paint does he need?
+\item His brother mixes $5$ tins of white with $4$ tins of blue. Whose paint is a darker blue? Explain how you decide.
+\end{enumerate}
+\begin{answerblock}
+\given Arjun mixes white : blue $=3:2$; his brother mixes $5$ white with $4$ blue.
+\tofind (a) the blue tins for $15$ white tins; (b) whose paint is a darker blue.\par
+(a) $3:2::15:b$, $3b=30$, $b=10$ tins.\\
+(b) Make the white paint the same: Arjun $3:2=15:10$; brother $5:4=15:12$. With $15$ tins of white, the brother uses $12$ tins of blue and Arjun uses $10$. The brother's paint is darker.
+\answer (a) $10$ tins; (b) the brother's paint is darker.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A toy bus is made to the scale $1:40$. (This means every length on the toy is $\dfrac{1}{40}$ of the real length.)
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item The toy bus is $30$ cm long. Find the length of the real bus in metres.
+\item The real bus is $3$ m $20$ cm high. Find the height of the toy bus.
+\end{enumerate}
+\begin{answerblock}
+\given scale $1:40$; toy length $30$ cm; real height $3$ m $20$ cm.
+\tofind (a) the real length in metres; (b) the toy height.\par
+(a) $1:40::30:L$, $L=1\,200$ cm $=12$ m.\\
+(b) $3$ m $20$ cm $=320$ cm. $1:40::h:320$, $40h=320$, $h=8$ cm.
+\answer (a) $12$ m; (b) $8$ cm.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A class plans a trip from Coimbatore to Ooty. On a map with scale $1:1\,000\,000$, the two towns are $5$ cm apart in a straight line.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the straight-line distance between Coimbatore and Ooty.
+\item The bus travels about $86$ km by road. Why is the road distance more than your answer to (a)?
+\item On the same map, draw a line segment that stands for $25$ km.
+\end{enumerate}
+\begin{answerblock}
+\given scale $1:1\,000\,000$; map distance $5$ cm; road distance $86$ km.
+\tofind (a) the straight-line distance; (b) why the road distance is more; (c) the map segment for $25$ km.\par
+(a) $1$ cm $=1\,000\,000$ cm $=10$ km. So $5$ cm $=50$ km.\\
+(b) The road climbs the hills and bends many times; the straight line is the shortest path.\\
+(c) $\dfrac{25}{10}=2.5$ cm; the segment is drawn below.
+\answer (a) $50$ km; (b) the straight line is the shortest path; (c) $2.5$ cm.
+\end{answerblock}
+\ifteacher
+\begin{center}
+\begin{tikzpicture}
+\draw[line width=0.8pt] (0,0) -- (2.5,0);
+\draw (0,-0.08) -- (0,0.08);
+\draw (2.5,-0.08) -- (2.5,0.08);
+\node[below=4pt] at (1.25,0) {$25$ km};
+\end{tikzpicture}
+\end{center}
+\fi
+
+\needspace{6\baselineskip}
+\item The school playground is a rectangle $120$ m long and $80$ m wide. The sports teacher wants a plan of it with the scale $1:2\,000$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the length and the width of the playground on the plan.
+\item Draw the plan.
+\item A straight running track of length $100$ m runs along the long side. Find its length on the plan and mark it on your drawing.
+\end{enumerate}
+\begin{answerblock}
+\given playground $120$ m by $80$ m; scale $1:2\,000$.
+\tofind (a) the length and width on the plan; (b) the plan; (c) the track length on the plan.\par
+(a) $1$ cm on the plan $=2\,000$ cm $=20$ m. Length $\dfrac{120}{20}=6$ cm, width $\dfrac{80}{20}=4$ cm.\\
+(b) The plan is the $6$ cm by $4$ cm rectangle drawn below.\\
+(c) $\dfrac{100}{20}=5$ cm.
+\answer (a) $6$ cm by $4$ cm; (b) the plan drawn below; (c) $5$ cm.
+\end{answerblock}
+\ifteacher
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) rectangle (6,4);
+\node[above=4pt] at (3,4) {$6$ cm ($120$ m)};
+\node[left=4pt] at (0,2) {$4$ cm ($80$ m)};
+\draw[line width=2pt] (0.5,0) -- (5.5,0);
+\node[below=4pt] at (3,0) {track $5$ cm};
+\end{tikzpicture}
+\end{center}
+\fi
+
+\needspace{6\baselineskip}
+\item In a school bus, the ratio of girls to boys is $3:4$. At the next stop, $6$ more girls get in and nobody gets off. Now the numbers of girls and boys are equal.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Draw a bar model to show the girls and boys before the stop.
+\item How many boys are in the bus?
+\item How many students are in the bus after the stop?
+\end{enumerate}
+\begin{answerblock}
+\given girls : boys $=3:4$; $6$ more girls get in; then girls $=$ boys.
+\tofind (a) a bar model before the stop; (b) the number of boys; (c) the number of students after the stop.\par
+(a) Girls: $3$ equal boxes; boys: $4$ equal boxes of the same size.\\
+(b) After $6$ girls get in, girls $=$ boys, so $6$ girls fill the one extra box: $1$ box $=6$. Boys $=4\times6=24$. (Before: girls $18$.)\\
+(c) $24+24=48$.
+\answer (a) bar model below; (b) $24$ boys; (c) $48$ students.
+\end{answerblock}
+\ifteacher
+\begin{center}
+\begin{tikzpicture}
+\draw (0,1) rectangle (0.8,1.8);
+\draw (0.8,1) rectangle (1.6,1.8);
+\draw (1.6,1) rectangle (2.4,1.8);
+\draw[dashed] (2.4,1) rectangle (3.2,1.8);
+\node at (0.4,1.4) {$6$};
+\node at (1.2,1.4) {$6$};
+\node at (2.0,1.4) {$6$};
+\node[above=4pt] at (2.8,1.8) {6 new girls};
+\draw (0,0) rectangle (0.8,0.8);
+\draw (0.8,0) rectangle (1.6,0.8);
+\draw (1.6,0) rectangle (2.4,0.8);
+\draw (2.4,0) rectangle (3.2,0.8);
+\node at (0.4,0.4) {$6$};
+\node at (1.2,0.4) {$6$};
+\node at (2.0,0.4) {$6$};
+\node at (2.8,0.4) {$6$};
+\node[left=4pt] at (0,1.4) {Girls};
+\node[left=4pt] at (0,0.4) {Boys};
+\end{tikzpicture}
+\end{center}
+\fi
+
+\end{enumerate}
+
+\end{document}
