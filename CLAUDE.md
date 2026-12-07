@@ -73,7 +73,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - BLC MCQ series keeps its own names: `set N perimeter area`, `set N solution perimeter area`.
 - Google Drive: top folder "tuition content" (renamed from "Tuition_grade9,10" on 7 Dec 2026; id `1qszlXOHCttHHiYTIHfJHLLzFXqzCBZwP`; laptop path now `G:\My Drive\tuition content`). Grade 8 lives inside it: "grade8" (id `1LvzBLP58kGVwJe3Wopn3Rh5nDymjyekt`) > "Proportional reasoning (g8)" (id `1p_9g7XgEfvX9tJNQULs0L01D2a90SF0o`). Chapter 6 folder "Perimeter and area (g9, ch6)" (id `1GyNyZlcFLsVkoSPMUvU42g-hiF9uWJ48`).
 - Share PDFs in the chat first. Save to Drive only after Shashi says OK. Keep the old version when replacing.
-- The Drive connector can save .tex files; it could not upload PDFs in the old project. Check before promising.
+- The Drive connector CAN upload PDFs and .tex now (tested 7 Dec 2026): `create_file` with `base64Content` set to a file reference `sha256:<hex>:<absolute path>`, `disableConversionToGoogleType: true`.
 
 ## 8. Where the classes are (handbook 7; check with Shashi before planning)
 
