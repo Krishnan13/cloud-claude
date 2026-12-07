@@ -1,0 +1,408 @@
+\begin{document}
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Proportional Reasoning}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Part 1: Ratio and Proportion}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims.} Students compare two quantities by division, not by subtraction. They write a ratio in its simplest form, with both quantities in the same unit. They test whether four numbers are in proportion and find a missing term. They use a map scale to find real distances.\par\smallskip
+\textbf{Before the class.} Students should know HCF, LCM, equivalent fractions and unit conversions (km, m, cm, kg, g, hours, days).\par\smallskip
+\textbf{How the part works.} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par\smallskip
+\textbf{Exercise.} Question 1 is the only direct question. The other questions ask students to explain, find a mistake, work backwards, compare or draw.\par}
+\smallskip}}
+\else
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. Which jug tastes stronger?}
+
+For a school function, three students make lemon juice in jugs.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Jug & Lemon syrup & Water\\
+\midrule
+A (Anu) & 2 spoons & 5 glasses\\
+B (Bala) & 3 spoons & 6 glasses\\
+C (Chitra) & 4 spoons & 10 glasses\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  spoon/.style={fill=black!65,draw=black,line width=0.4pt},
+  glass/.style={fill=black!12,draw=black,line width=0.4pt}]
+\newcommand{\glassat}[2]{\filldraw[glass] ({#1-0.13},{#2}) -- ({#1+0.13},{#2}) -- ({#1+0.17},{#2+0.42}) -- ({#1-0.17},{#2+0.42}) -- cycle;}
+\foreach \row/\name/\s/\g in {0/A/2/5, -1.15/B/3/6, -2.3/C/4/10}{
+  \node[anchor=east] at (-0.3,{\row+0.2}) {Jug \name};
+  \foreach \i in {1,...,\s}{\filldraw[spoon] ({0.1+(\i-1)*0.32},{\row+0.2}) circle (0.11);}
+  \foreach \j in {1,...,\g}{\glassat{2.4+(\j-1)*0.45}{\row}}
+}
+\node[font=\footnotesize] at (0.6,0.75) {spoons of syrup};
+\node[font=\footnotesize] at (4.4,0.75) {glasses of water};
+\end{tikzpicture}
+\end{center}
+
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Bala says, ``Jugs A and B taste the same. In both jugs, there are 3 more glasses of water than spoons of syrup.'' Do you agree? Do not decide yet; first answer (b).
+\item Suppose each student makes enough juice for 30 glasses of water, with the same taste as before. Find how many spoons of syrup each student needs.
+\item Which jug tastes the strongest? Which two jugs taste the same?
+\item Was Bala right? Explain in one sentence.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(b)} A: $30$ glasses $=6\times5$ glasses, so $6\times2=12$ spoons. B: $30=5\times6$, so $5\times3=15$ spoons. C: $30=3\times10$, so $3\times4=12$ spoons.
+\ans{(c)} B is the strongest (15 spoons for 30 glasses). A and C taste the same (12 spoons each).
+\ans{(d)} No. A and B have the same difference (3) but different tastes. The difference does not decide the taste; the comparison by division does: $2:5$ and $3:6$ are not equal.
+\end{answerblock}
+
+\facilitatornote{Let students argue about (a) before they calculate. The key point of the part: we compare quantities like these by division, not by subtraction.}
+
+Making the amount of water the same (30 glasses) let us compare fairly. We multiplied both quantities in a jug by the same number. This did not change the taste. This kind of comparison by division is called a \textbf{ratio}.
+
+\section*{2. Ratio}
+
+\begin{definition}
+The \textbf{ratio} of two quantities of the same kind, in the same unit, is the fraction that one quantity is of the other. The ratio of $a$ to $b$ is $\dfrac{a}{b}$, written $a:b$. In $a:b$, $a$ is the \textbf{first term} (antecedent) and $b$ is the \textbf{second term} (consequent).
+\end{definition}
+
+\noindent\textbf{Example.} In jug A, the ratio of syrup to water is $2:5$. The first term is 2 and the second term is 5.
+
+\medskip
+\noindent\textbf{A ratio does not change if we multiply or divide both terms by the same non-zero number.} Formula: $a:b=ma:mb$, and $a:b=\dfrac{a}{m}:\dfrac{b}{m}$, where $m\neq0$. (Jug A: $2:5=12:30$.)
+
+A ratio is in \textbf{simplest form} when the HCF of its two terms is 1. To simplify, divide both terms by their HCF.
+
+\begin{example}
+Express the ratio $75:125$ in its simplest form.
+
+\given the ratio $75:125$.
+\tofind the ratio in simplest form.\par
+HCF of 75 and 125 is 25 ($75=3\times25$, $125=5\times25$).
+\[ 75:125=\dfrac{75}{125}=\dfrac{75\div25}{125\div25}=\dfrac{3}{5}=3:5. \]
+(Reason: dividing both terms by the same number keeps the ratio.)
+
+\answer $3:5$.
+\end{example}
+
+\begin{example}
+The daily pocket money of Ravi and Sita is \rupee60 and \rupee75. Find the ratio of Ravi's pocket money to Sita's, in simplest form.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,every node/.style={inner sep=2pt}]
+\node[anchor=east] at (-0.15,0.25) {Ravi \rupee60};
+\foreach \i in {1,...,4}{%
+  \filldraw[fill=black!15,draw=black] ({(\i-1)*0.9},0) rectangle ({\i*0.9},0.5);
+  \node at ({(\i-0.5)*0.9},0.25) {\rupee15};}
+\node[anchor=east] at (-0.15,-0.55) {Sita \rupee75};
+\foreach \i in {1,...,5}{%
+  \filldraw[fill=black!15,draw=black] ({(\i-1)*0.9},-0.8) rectangle ({\i*0.9},-0.3);
+  \node at ({(\i-0.5)*0.9},-0.55) {\rupee15};}
+\end{tikzpicture}
+\end{center}
+
+\given Ravi \rupee60, Sita \rupee75.
+\tofind the ratio of Ravi's money to Sita's, in simplest form.\par
+
+HCF of 60 and 75 $=15$.\quad $60:75=(60\div15):(75\div15)=4:5$.\\
+The bar model shows it: Ravi has 4 equal parts of \rupee15 and Sita has 5.
+
+\answer $4:5$.
+\end{example}
+
+
+\begin{example}
+Express each ratio in its simplest form.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
+\item $\dfrac{1}{4}:\dfrac{1}{6}$. LCM of 4 and 6 $=12$. Multiply both terms by 12: $\left(\dfrac{1}{4}\times12\right):\left(\dfrac{1}{6}\times12\right)=3:2$.
+\item $8\dfrac{1}{3}:6\dfrac{1}{4}=\dfrac{25}{3}:\dfrac{25}{4}$. LCM of 3 and 4 $=12$. Multiply by 12: $100:75$. HCF 25: $4:3$.
+\item $8.5:10$. Multiply by 10: $85:100$. HCF 5: $17:20$.
+\end{enumerate}
+\answer (i) $3:2$ (ii) $4:3$ (iii) $17:20$.
+\end{example}
+
+\subsection*{Before we compare: units}
+
+\noindent ``Anil's house is 1 km from school. Bindu's house is 360 m from school. Bindu says, `The ratio of the distances is $1:360$, so my house is 360 times as far!' What went wrong?''
+
+To compare two quantities by ratio, write them in the \textbf{same unit} first. There is \textbf{no ratio} between quantities of different kinds, for example 15 kg and \rupee20.
+
+\begin{answerblock}
+Bindu mixed km and m. $1$ km $=1000$ m, so the ratio is $1000:360=25:9$. Anil's house is farther, not Bindu's.
+\end{answerblock}
+
+\begin{example}
+Find the ratio, in simplest form, of (i) 2 m to 24 cm (ii) 3 days to 30 hours (iii) 1 kg to 150 g.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
+\item $2$ m $=200$ cm. $200:24$, HCF 8 $\to$ $25:3$.
+\item $3$ days $=72$ hours. $72:30$, HCF 6 $\to$ $12:5$.
+\item $1$ kg $=1000$ g. $1000:150$, HCF 50 $\to$ $20:3$.
+\end{enumerate}
+\answer (i) $25:3$ (ii) $12:5$ (iii) $20:3$.
+\end{example}
+
+\section*{3. Proportion}
+
+Back to the jugs: jug A has syrup : water $=2:5$ and jug C has $4:10$. These ratios are equal, so the jugs taste the same.
+
+\medskip
+\noindent\textbf{Try this.} Each row shows two equal ratios. Copy the table and fill in the last two columns.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Equal ratios & first $\times$ fourth & second $\times$ third\\
+\midrule
+$2:5=4:10$ & $2\times10=\ldots$ & $5\times4=\ldots$\\
+$3:4=9:12$ & $\ldots$ & $\ldots$\\
+$6:15=10:25$ & $\ldots$ & $\ldots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Now try $2:5$ and $3:6$ (jugs A and B), which are not equal. What do you notice?
+
+\begin{answerblock}
+20, 20; 36, 36; 150, 150. For $2:5$ and $3:6$: $2\times6=12$ and $5\times3=15$, not equal. When two ratios are equal, the two products are equal; when they are not equal, the products differ.
+\end{answerblock}
+
+\begin{definition}
+Two equal ratios $a:b$ and $c:d$ form a \textbf{proportion}. We write $a:b::c:d$, read ``$a$ is to $b$ as $c$ is to $d$''. The four numbers $a$, $b$, $c$, $d$ are \textbf{in proportion}. $a$ and $d$ are the \textbf{extremes} (outer terms); $b$ and $c$ are the \textbf{means} (middle terms). $d$ is the \textbf{fourth proportional} to $a$, $b$, $c$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node at (0,0) {$a$};
+\node at (0.55,0) {$:$};
+\node at (1.1,0) {$b$};
+\node at (1.9,0) {$::$};
+\node at (2.7,0) {$c$};
+\node at (3.25,0) {$:$};
+\node at (3.8,0) {$d$};
+\draw[decorate,decoration={brace,amplitude=5pt},thick] (1.1,0.28) -- (2.7,0.28) node[midway,above=12pt] {means};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror},thick] (0,-0.28) -- (3.8,-0.28) node[midway,below=12pt] {extremes};
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\noindent\textbf{If $a:b::c:d$, then $a\times d=b\times c$} (product of extremes $=$ product of means). And if $a\times d=b\times c$, the four numbers are in proportion.
+
+\noindent Why: $\dfrac{a}{b}=\dfrac{c}{d}$; multiply both sides by $b\times d$ to get $a\times d=b\times c$.
+
+\begin{example}
+Check whether the numbers are in proportion, in this order.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
+\item $22,\,33,\,42,\,63$
+\item $25,\,36,\,5,\,6$
+\end{enumerate}
+\given the four numbers in the order shown.
+\tofind whether each set is in proportion.\par
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
+\item extremes $22\times63=1386$; means $33\times42=1386$. Equal, so in proportion.
+\item $25\times6=150$; $36\times5=180$. Not equal, so not in proportion.
+\end{enumerate}
+\answer (i) yes (ii) no.
+\end{example}
+
+\begin{example}
+If $x:18::5:3$, find $x$.
+
+$x\times3=18\times5$ (product of extremes $=$ product of means), $3x=90$, $x=30$. Check: $30:18=5:3$.
+
+\answer $x=30$.
+\end{example}
+
+\begin{example}
+The first three terms of a proportion are $3$, $5$ and $21$. Find the fourth term.
+
+Let the fourth term be $x$. $3:5::21:x$. $3\times x=5\times21=105$. $x=35$.
+
+\answer $35$.
+\end{example}
+
+\begin{example}
+Karan mixes 2 spoons of lemon syrup with 5 glasses of water. His sister Riya mixes 10 spoons of lemon syrup with 25 glasses of water. Will the two drinks taste the same? Give a reason.
+
+$2:5$ and $10:25$. Extremes $2\times25=50$; means $5\times10=50$. Equal, so $2:5::10:25$.
+
+\answer Yes, they taste the same, because the ratios of syrup to water are in proportion.
+\end{example}
+
+\section*{4. Map scale}
+
+On a map of Tamil Nadu, the scale is $1:5\,000\,000$. On the map, Chennai and Madurai are 8.4 cm apart in a straight line. How far apart are they really? Think before you read on.
+
+A map scale tells how a distance on the map compares with the real distance on the ground. It is written as $1:n$ and is called the \textbf{representative fraction (RF)}. RF $1:5\,000\,000$ means 1 unit on the map stands for $5\,000\,000$ of the same units on the ground. So 1 cm on the map $=5\,000\,000$ cm on the ground $=50$ km (because 1 km $=100\,000$ cm).
+
+Chennai to Madurai: $8.4$ cm on the map $=8.4\times50$ km $=420$ km (straight-line distance).
+
+\facilitatornote{Roads curve, so the road distance is longer than 420 km.}
+
+\begin{example}
+The distance between two cities on a map is 4.7 cm. The RF of the map is $1:8\,000\,000$. Find the real distance between the cities in kilometres.
+
+1 cm on map $=8\,000\,000$ cm $=80$ km. So 4.7 cm $=4.7\times80$ km $=376$ km.
+
+\answer $376$ km.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x in {0,2}{\filldraw[fill=black!25,draw=black] (\x,0) rectangle (\x+1,0.2);}
+\draw (1,0) rectangle (2,0.2);
+\foreach \x/\l in {0/0,1/50,2/100,3/150}{\draw (\x,0.2) -- (\x,0.3); \node[below=2pt] at (\x,0) {\l};}
+\node[anchor=west] at (3.45,-0.27) {km};
+\node[above=6pt] at (1.5,0.2) {Scale $1:5\,000\,000$ \ (1 cm stands for 50 km)};
+\end{tikzpicture}
+\end{center}
+
+
+\section*{Exercise 1}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=8pt]
+\item Express each ratio in its simplest form.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $48:60$
+\item $\dfrac{1}{3}:\dfrac{1}{5}$
+\item $2.4:3$
+\item 45 minutes : 2 hours
+\item 750 g : 2 kg
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} HCF 12 $\to$ $4:5$.
+\ans{(b)} $\times15$ $\to$ $5:3$.
+\ans{(c)} $\times10$ $\to$ $24:30$ $\to$ $4:5$.
+\ans{(d)} $45:120$ $\to$ $3:8$.
+\ans{(e)} $750:2000$ $\to$ $3:8$.
+\end{answerblock}
+
+\item Arun writes: ``The ratio of 2 km to 800 m is $2:800=1:400$.''
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the mistake in Arun's work.
+\item Write the correct ratio in simplest form.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} The two distances are in different units.
+\ans{(b)} $2$ km $=2000$ m. $2000:800=5:2$.
+\end{answerblock}
+
+\item A shopkeeper says, ``I sold 15 kg of rice for \rupee900, so the ratio of rice to money is $15:900=1:60$.'' Is this a ratio? Explain.
+\begin{answerblock}
+\ans{No.} A ratio compares two quantities of the same kind in the same unit. Kilograms and rupees are different kinds of quantity. (The shopkeeper has found the price: \rupee60 for 1 kg.)
+\end{answerblock}
+
+\item
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Check whether 12, 18, 20, 30 are in proportion.
+\item Arrange the numbers 2, 3, 6, 9 in an order so that they are in proportion. Show your check.
+\item Can you find a second order that also works?
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} $12\times30=360$, $18\times20=360$. Yes.
+\ans{(b)} Any order with 2 and 9 as extremes and 3, 6 as means, or 2 and 9 as means and 3 and 6 as extremes. Example: $2:3::6:9$ ($2\times9=18=3\times6$).
+\ans{(c)} e.g. $2:6::3:9$, or $3:2::9:6$, or $3:9::2:6$. (Pairs 2 and 9, 3 and 6 must be multiplied together.)
+\end{answerblock}
+
+\item Find the fourth proportional to 4, 10 and 6.
+\begin{answerblock}
+$4:10::6:x$. $4x=60$. $x=15$.
+\end{answerblock}
+
+\item In a class, the ratio of girls to boys is $4:5$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item There are 20 girls. Find the number of boys.
+\item Find the total number of students.
+\item Priya says, ``This class may have 30 students.'' Can she be right? Explain.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} $4:5::20:x$, $4x=100$, $x=25$ boys.
+\ans{(b)} $45$.
+\ans{(c)} No. For every 4 girls there are 5 boys, so the students come in groups of 9. The total must be a multiple of 9, and 30 is not.
+\end{answerblock}
+
+\item Amma makes filter coffee with 60 mL of decoction and 140 mL of milk. Paati uses 90 mL of decoction and 210 mL of milk.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Do the two coffees taste equally strong? Use a proportion to decide.
+\item Raju uses 100 mL of decoction and 200 mL of milk. Is his coffee stronger or weaker than Amma's? Show how you decide.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} $60:140=3:7$, $90:210=3:7$. Or $60\times210=12\,600=140\times90$. Yes, equally strong.
+\ans{(b)} Raju $100:200=1:2$. Compare $3:7$ with $1:2$: make the milk the same: Amma $3:7=6:14$, Raju $1:2=7:14$. Raju uses more decoction for the same milk, so his coffee is stronger.
+\end{answerblock}
+
+\item A photograph is 10 cm wide and 15 cm tall. A studio enlarges it to 20 cm wide.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How tall must the enlarged photo be so that the faces do not look stretched?
+\item The studio prints it 20 cm wide and 25 cm tall instead. Will the faces look thin or fat? Explain.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} $10:15::20:x$, $10x=300$, $x=30$ cm.
+\ans{(b)} 25 cm is less than 30 cm, so the picture is squeezed in height: faces look fat (wider than they should). Check: $10\times25=250\neq15\times20=300$, not in proportion.
+\end{answerblock}
+
+\item The representative fraction (RF) of a map is $1:5\,000\,000$. Two towns are 4 cm apart on the map. Find the actual distance between them.
+\begin{answerblock}
+1 cm $=50$ km, so 4 cm $=200$ km.
+\end{answerblock}
+
+\item A map of Kerala has the scale $1:2\,000\,000$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Kochi and Thrissur are about 70 km apart in a straight line. How far apart are they on the map?
+\item Draw a line segment that stands for 30 km on this map.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} 1 cm $=2\,000\,000$ cm $=20$ km. $70\text{ km}\div20\text{ km}=3.5$ cm.
+\ans{(b)} $30\div20=1.5$ cm; draw a $1.5$ cm segment.
+\begin{center}
+\begin{tikzpicture}[baseline=-0.5ex,font=\small]
+\draw[thick] (0,0) -- (1.5,0);
+\draw[thick] (0,0.08) -- (0,-0.08);
+\draw[thick] (1.5,0.08) -- (1.5,-0.08);
+\node[below=3pt] at (0.75,0) {$30$ km};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\item Choose the correct answer.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $7:x::35:45$, then $x=$\\ (i) 11\qquad (ii) 15\qquad (iii) 9\qquad (iv) 5
+\item On a map with RF $1:7\,000\,000$, a distance of 3.5 cm on the map stands for a ground distance of\\ (i) 2.45 km\qquad (ii) 24.5 km\qquad (iii) 245 km\qquad (iv) 2450 km
+\item A photograph of a bacterium enlarged 50\,000 times is 5 cm long. The actual length of the bacterium is\\ (i) 1000 cm\qquad (ii) $10^{-3}$ cm\qquad (iii) $10^{-4}$ cm\qquad (iv) $10^{-2}$ cm
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} $7\times45=35x$, $x=9$: (iii).
+\ans{(b)} 1 cm $=70$ km, $3.5\times70=245$ km: (iii).
+\ans{(c)} $50\,000\times L=5$, $L=\dfrac{5}{50\,000}=\dfrac{1}{10\,000}=10^{-4}$ cm: (iii).
+\end{answerblock}
+
+\item
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Fill in the blank: If $a:b::c:d$, then $d$ is called the \underline{\hspace{3cm}} proportional to $a$, $b$, $c$.
+\item True or false? Give a reason. If $a:b::c:d$, then $a\times b=c\times d$.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} fourth.
+\ans{(b)} False. The product of the extremes equals the product of the means: $a\times d=b\times c$. Example: $1:2::3:6$, but $1\times2=2$ and $3\times6=18$.
+\end{answerblock}
+\end{enumerate}
+
+\end{document}
