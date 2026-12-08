@@ -143,8 +143,15 @@ A sweet shop in Madurai sells square milk sweets shaped like small cubes. Each s
 \begin{enumerate}[label=(\alph*),leftmargin=*]
 \item One box can hold the sweets in 2 layers, each layer 4 sweets long and 3 sweets wide. Check that it holds 24 sweets.
 \item Find all the other boxes (length, breadth, height in whole units) that hold exactly 24 sweets. List them in a table. (Treat 4 by 3 by 2 and 2 by 3 by 4 as the same box.)
-\item On squared paper, draw the net of the 4 by 3 by 2 box. Count the unit squares to find how much cardboard it needs.
-\item Find the cardboard needed for every box in your table.
+\item The figure below shows the 4 by 3 by 2 box opened out flat. This flat shape is called its \textbf{net}. Each small square is 1 square unit. Mark the top, the bottom, the front, the back and the two sides on the net. Which faces are equal? Count the squares to find how much cardboard the box needs.
+\begin{center}
+\begin{tikzpicture}[x=0.4cm,y=0.4cm,line width=0.4pt]
+  \foreach \a/\b/\c/\d in {2/0/6/3, 2/3/6/5, 2/5/6/8, 2/8/6/10, 0/5/2/8, 6/5/8/8}{
+    \draw[black!35,step=1] (\a,\b) grid (\c,\d);
+    \draw[line width=0.6pt] (\a,\b) rectangle (\c,\d);}
+\end{tikzpicture}
+\end{center}
+\item You do not need to draw a net every time. Use the pairs of equal faces to find the cardboard needed for every box in your table.
 \item All the boxes hold 24 sweets. Which box needs the least cardboard? Which needs the most? What do you notice about the shape of the box that needs the least?
 \end{enumerate}
 
@@ -168,10 +175,10 @@ $4\times3\times2$ & 24 & 52\\
 \end{tabular}}
 \end{center}
 
-\ans{(c)} The 4 by 3 by 2 box has two $4\times3$ faces, two $4\times2$ faces and two $3\times2$ faces:
+\ans{(c)} In the net, the top and the bottom are the two $4\times3$ faces, the front and the back are the two $4\times2$ faces, and the two sides are $3\times2$ faces (the two narrow faces at the left and right). Opposite faces are equal:
 \[ 2(12)+2(8)+2(6)=24+16+12=52\ \text{square units}. \]
 
-\ans{(d)} The cardboard for each box is the last column of the table.
+\ans{(d)} For each box, add the three different faces and double: for example, $6\times2\times2$ gives $2(12+12+4)=56$. The results are in the last column of the table.
 
 \ans{(e)} Least: the $4\times3\times2$ box ($52$). Most: the $24\times1\times1$ box ($98$). The box closest to a cube needs the least cardboard.
 \end{answerblock}
