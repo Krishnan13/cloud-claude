@@ -6,7 +6,7 @@
 {\LARGE\bfseries Proportional Reasoning}
 \end{minipage}%
 \begin{minipage}[b]{0.42\linewidth}
-\raggedleft{\large Part 1: Ratio and Proportion}\par
+\raggedleft{\large Class 1: Ratio and Proportion}\par
 \end{minipage}
 
 \vspace{3pt}
@@ -17,10 +17,11 @@
 \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
 \smallskip
 {\small
-\textbf{Aims.} Students compare two quantities by division, not by subtraction. They write a ratio in its simplest form, with both quantities in the same unit. They test whether four numbers are in proportion and find a missing term. They use a map scale to find real distances.\par\smallskip
+\textbf{Aims.} Students compare two quantities by division, not by subtraction. They write a ratio in its simplest form, with both quantities in the same unit. They check whether two ratios are proportional by cross-multiplying, and they find a missing number. They use a map scale to find real distances.\par\smallskip
 \textbf{Before the class.} Students should know HCF, LCM, equivalent fractions and unit conversions (km, m, cm, kg, g, hours, days).\par\smallskip
 \textbf{How the part works.} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par\smallskip
-\textbf{Exercise.} Question 1 is the only direct question. The other questions ask students to explain, find a mistake, work backwards, compare or draw.\par}
+\textbf{Exercise.} Question 1 is the only direct question. The other questions ask students to explain, find a mistake, work backwards, compare or draw.\par\smallskip
+\textbf{Textbook terms.} The sheet avoids extra names on purpose. The textbook also uses \emph{antecedent} and \emph{consequent} (the first and second terms of a ratio), \emph{extremes} and \emph{means} (the outer and middle terms of $a:b::c:d$) and \emph{fourth proportional} ($d$ in $a:b::c:d$). Mention these only if the school examination needs them.\par}
 \smallskip}}
 \else
 \noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
@@ -81,16 +82,9 @@ Making the amount of water the same (30 glasses) let us compare fairly. We multi
 
 \section*{2. Ratio}
 
-\begin{definition}
-The \textbf{ratio} of two quantities of the same kind, in the same unit, is the fraction that one quantity is of the other. The ratio of $a$ to $b$ is $\dfrac{a}{b}$, written $a:b$. In $a:b$, $a$ is the \textbf{first term} (antecedent) and $b$ is the \textbf{second term} (consequent).
-\end{definition}
+In jug A there are 2 spoons of syrup for 5 glasses of water. We write this as $2:5$ and read it ``2 to 5''. This is the \textbf{ratio} of syrup to water. A ratio compares two quantities of the same kind by division: $2:5$ means the same as the fraction $\dfrac{2}{5}$.
 
-\noindent\textbf{Example.} In jug A, the ratio of syrup to water is $2:5$. The first term is 2 and the second term is 5.
-
-\medskip
-\noindent\textbf{A ratio does not change if we multiply or divide both terms by the same non-zero number.} Formula: $a:b=ma:mb$, and $a:b=\dfrac{a}{m}:\dfrac{b}{m}$, where $m\neq0$. (Jug A: $2:5=12:30$.)
-
-A ratio is in \textbf{simplest form} when the HCF of its two terms is 1. To simplify, divide both terms by their HCF.
+In Section 1, multiplying both numbers by 6 changed $2:5$ into $12:30$, and the taste stayed the same. Dividing both numbers by the same number also keeps the ratio the same. So we can write any ratio with the smallest possible whole numbers: divide both numbers by their HCF. This is the ratio in its \textbf{simplest form}.
 
 \begin{example}
 Express the ratio $75:125$ in its simplest form.
@@ -170,7 +164,7 @@ Back to the jugs: jug A has syrup : water $=2:5$ and jug C has $4:10$. These rat
 \begin{center}
 \begin{tabular}{lcc}
 \toprule
-Equal ratios & first $\times$ fourth & second $\times$ third\\
+Equal ratios & first $\times$ last & middle two multiplied\\
 \midrule
 $2:5=4:10$ & $2\times10=\ldots$ & $5\times4=\ldots$\\
 $3:4=9:12$ & $\ldots$ & $\ldots$\\
@@ -185,40 +179,31 @@ Now try $2:5$ and $3:6$ (jugs A and B), which are not equal. What do you notice?
 20, 20; 36, 36; 150, 150. For $2:5$ and $3:6$: $2\times6=12$ and $5\times3=15$, not equal. When two ratios are equal, the two products are equal; when they are not equal, the products differ.
 \end{answerblock}
 
-\begin{definition}
-Two equal ratios $a:b$ and $c:d$ form a \textbf{proportion}. We write $a:b::c:d$, read ``$a$ is to $b$ as $c$ is to $d$''. The four numbers $a$, $b$, $c$, $d$ are \textbf{in proportion}. $a$ and $d$ are the \textbf{extremes} (outer terms); $b$ and $c$ are the \textbf{means} (middle terms). $d$ is the \textbf{fourth proportional} to $a$, $b$, $c$.
-\end{definition}
+Two ratios that are equal, like $2:5$ and $4:10$, are called \textbf{proportional}. We write $2:5::4:10$.
+
+The table gives a quick check, called \textbf{cross-multiplying}. Multiply the first number of one ratio by the second number of the other ratio, both ways. If the two products are equal, the ratios are proportional. If they are not equal, the ratios are not proportional.
 
 \begin{center}
 \begin{tikzpicture}[font=\small]
-\node at (0,0) {$a$};
-\node at (0.55,0) {$:$};
-\node at (1.1,0) {$b$};
-\node at (1.9,0) {$::$};
-\node at (2.7,0) {$c$};
-\node at (3.25,0) {$:$};
-\node at (3.8,0) {$d$};
-\draw[decorate,decoration={brace,amplitude=5pt},thick] (1.1,0.28) -- (2.7,0.28) node[midway,above=12pt] {means};
-\draw[decorate,decoration={brace,amplitude=5pt,mirror},thick] (0,-0.28) -- (3.8,-0.28) node[midway,below=12pt] {extremes};
+\node (a) at (0,0) {$2$}; \node at (0.4,0) {$:$}; \node (b) at (0.8,0) {$5$};
+\node (c) at (2.2,0) {$4$}; \node at (2.6,0) {$:$}; \node (d) at (3.0,0) {$10$};
+\draw[-{Stealth[length=4pt]},black!60] (a.north east) to[out=40,in=140] (d.north west);
+\draw[-{Stealth[length=4pt]},black!60] (b.south east) to[out=-40,in=-140] (c.south west);
+\node[anchor=west] at (3.6,0.35) {$2\times10=20$};
+\node[anchor=west] at (3.6,-0.35) {$5\times4=20$};
 \end{tikzpicture}
 \end{center}
 
-\medskip
-\noindent\textbf{If $a:b::c:d$, then $a\times d=b\times c$} (product of extremes $=$ product of means). And if $a\times d=b\times c$, the four numbers are in proportion.
-
-\noindent Why: $\dfrac{a}{b}=\dfrac{c}{d}$; multiply both sides by $b\times d$ to get $a\times d=b\times c$.
+\noindent Why it works: $\dfrac{2}{5}=\dfrac{4}{10}$. Multiply both sides by $5\times10$, and you get $2\times10=5\times4$.
 
 \begin{example}
-Check whether the numbers are in proportion, in this order.
+Check whether the two ratios are proportional.\quad (i) $22:33$ and $42:63$\qquad (ii) $25:36$ and $5:6$
+
+\given the two pairs of ratios.
+\tofind whether each pair is proportional.\par
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
-\item $22,\,33,\,42,\,63$
-\item $25,\,36,\,5,\,6$
-\end{enumerate}
-\given the four numbers in the order shown.
-\tofind whether each set is in proportion.\par
-\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
-\item extremes $22\times63=1386$; means $33\times42=1386$. Equal, so in proportion.
-\item $25\times6=150$; $36\times5=180$. Not equal, so not in proportion.
+\item Cross-multiply: $22\times63=1386$ and $33\times42=1386$. Equal, so proportional.
+\item Cross-multiply: $25\times6=150$ and $36\times5=180$. Not equal, so not proportional.
 \end{enumerate}
 \answer (i) yes (ii) no.
 \end{example}
@@ -226,25 +211,25 @@ Check whether the numbers are in proportion, in this order.
 \begin{example}
 If $x:18::5:3$, find $x$.
 
-$x\times3=18\times5$ (product of extremes $=$ product of means), $3x=90$, $x=30$. Check: $30:18=5:3$.
+Cross-multiply: $x\times3=18\times5$ (the ratios are proportional, so the cross products are equal). $3x=90$, so $x=30$. Check: $30:18=5:3$.
 
 \answer $x=30$.
 \end{example}
 
 \begin{example}
-The first three terms of a proportion are $3$, $5$ and $21$. Find the fourth term.
+The ratios $3:5$ and $21:x$ are proportional. Find $x$.
 
-Let the fourth term be $x$. $3:5::21:x$. $3\times x=5\times21=105$. $x=35$.
+Cross-multiply: $3\times x=5\times21=105$, so $x=35$. Check: $21:35=3:5$ (divide both by 7).
 
-\answer $35$.
+\answer $x=35$.
 \end{example}
 
 \begin{example}
 Karan mixes 2 spoons of lemon syrup with 5 glasses of water. His sister Riya mixes 10 spoons of lemon syrup with 25 glasses of water. Will the two drinks taste the same? Give a reason.
 
-$2:5$ and $10:25$. Extremes $2\times25=50$; means $5\times10=50$. Equal, so $2:5::10:25$.
+Syrup to water: Karan $2:5$, Riya $10:25$. Cross-multiply: $2\times25=50$ and $5\times10=50$. Equal, so $2:5::10:25$.
 
-\answer Yes, they taste the same, because the ratios of syrup to water are in proportion.
+\answer Yes, they taste the same, because the ratios of syrup to water are proportional.
 \end{example}
 
 \section*{4. Map scale}
@@ -312,19 +297,19 @@ The distance between two cities on a map is 4.7 cm. The RF of the map is $1:8\,0
 
 \item
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item Check whether 12, 18, 20, 30 are in proportion.
-\item Arrange the numbers 2, 3, 6, 9 in an order so that they are in proportion. Show your check.
+\item Check whether $12:18$ and $20:30$ are proportional.
+\item Use each of the numbers 2, 3, 6 and 9 once to fill the boxes so that the two ratios are proportional: $\square:\square::\square:\square$. Show your check.
 \item Can you find a second order that also works?
 \end{enumerate}
 \begin{answerblock}
 \ans{(a)} $12\times30=360$, $18\times20=360$. Yes.
-\ans{(b)} Any order with 2 and 9 as extremes and 3, 6 as means, or 2 and 9 as means and 3 and 6 as extremes. Example: $2:3::6:9$ ($2\times9=18=3\times6$).
-\ans{(c)} e.g. $2:6::3:9$, or $3:2::9:6$, or $3:9::2:6$. (Pairs 2 and 9, 3 and 6 must be multiplied together.)
+\ans{(b)} Example: $2:3::6:9$. Cross-multiply: $2\times9=18$ and $3\times6=18$. Equal.
+\ans{(c)} e.g. $2:6::3:9$, or $3:2::9:6$, or $3:9::2:6$. (In every correct order, 2 and 9 are multiplied together, and 3 and 6 are multiplied together.)
 \end{answerblock}
 
-\item Find the fourth proportional to 4, 10 and 6.
+\item Find the number $x$ so that $4:10$ and $6:x$ are proportional.
 \begin{answerblock}
-$4:10::6:x$. $4x=60$. $x=15$.
+Cross-multiply: $4\times x=10\times6=60$, so $x=15$.
 \end{answerblock}
 
 \item In a class, the ratio of girls to boys is $4:5$.
@@ -356,7 +341,7 @@ $4:10::6:x$. $4x=60$. $x=15$.
 \end{enumerate}
 \begin{answerblock}
 \ans{(a)} $10:15::20:x$, $10x=300$, $x=30$ cm.
-\ans{(b)} 25 cm is less than 30 cm, so the picture is squeezed in height: faces look fat (wider than they should). Check: $10\times25=250\neq15\times20=300$, not in proportion.
+\ans{(b)} 25 cm is less than 30 cm, so the picture is squeezed in height: faces look fat (wider than they should). Check: $10\times25=250\neq15\times20=300$, not proportional.
 \end{answerblock}
 
 \item The representative fraction (RF) of a map is $1:5\,000\,000$. Two towns are 4 cm apart on the map. Find the actual distance between them.
@@ -394,14 +379,14 @@ $4:10::6:x$. $4x=60$. $x=15$.
 \ans{(c)} $50\,000\times L=5$, $L=\dfrac{5}{50\,000}=\dfrac{1}{10\,000}=10^{-4}$ cm: (iii).
 \end{answerblock}
 
-\item
+\item Ravi wants to check whether $4:6$ and $10:15$ are proportional. He works out $4\times6=24$ and $10\times15=150$. He says, ``The products are not equal, so the ratios are not proportional.''
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item Fill in the blank: If $a:b::c:d$, then $d$ is called the \underline{\hspace{3cm}} proportional to $a$, $b$, $c$.
-\item True or false? Give a reason. If $a:b::c:d$, then $a\times b=c\times d$.
+\item Find Ravi's mistake.
+\item Are the two ratios proportional? Show the correct check.
 \end{enumerate}
 \begin{answerblock}
-\ans{(a)} fourth.
-\ans{(b)} False. The product of the extremes equals the product of the means: $a\times d=b\times c$. Example: $1:2::3:6$, but $1\times2=2$ and $3\times6=18$.
+\ans{(a)} Ravi multiplied the two numbers of the same ratio. He must cross-multiply: the first number of one ratio with the second number of the other ratio.
+\ans{(b)} $4\times15=60$ and $6\times10=60$. Equal, so the ratios are proportional. (Both are $2:3$ in simplest form.)
 \end{answerblock}
 \end{enumerate}
 
