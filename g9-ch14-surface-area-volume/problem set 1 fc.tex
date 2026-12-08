@@ -1,0 +1,491 @@
+\newif\ifteacher\teachertrue
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{.}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{.}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers.}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher.}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\begin{document}
+\noindent{\LARGE\bfseries Problem Set 1}\hfill{\large Date: \rule{3cm}{0.4pt}}\par
+\vspace{3pt}
+\noindent\rule{\linewidth}{0.6pt}\par
+
+\smallskip
+{\small\itshape Read each problem carefully. Draw a rough diagram of the solid, with all measurements marked, before you calculate. Write every step of your working, not only the answer.\par}
+
+\ifteacher
+{\small\textcolor{muted}{Teacher's copy. Concepts assessed: volume, total and lateral surface area of a cuboid and a cube, diagonal of a cube, unit conversion (cm, m, dm, hectare, litre), number of objects packed or recast, flow of water in a canal. Problems go from easy to hard.}\par}
+\fi
+
+\medskip
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=14pt, topsep=4pt]
+
+\needspace{6\baselineskip}
+\item Find the volume, the lateral surface area and the total surface area of the cuboid whose dimensions are:
+\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item length $=12$ cm, breadth $=8$ cm and height $=4.5$ cm
+\item length $=26$ m, breadth $=14$ m and height $=6.5$ m
+\item length $=15$ m, breadth $=6$ m and height $=5$ dm
+\item length $=24$ m, breadth $=25$ cm and height $=6$ m
+\end{enumerate}
+\begin{answerblock}
+\given (i) $l=12$ cm, $b=8$ cm, $h=4.5$ cm; (ii) $l=26$ m, $b=14$ m, $h=6.5$ m; (iii) $l=15$ m, $b=6$ m, $h=5$ dm; (iv) $l=24$ m, $b=25$ cm, $h=6$ m.
+\tofind the volume, the lateral surface area and the total surface area in each case.\par
+(i) $V=lbh=12\times8\times4.5=432$ cm$^3$. LSA $=2(l+b)h=2(12+8)(4.5)=180$ cm$^2$. TSA $=2(lb+bh+hl)=2(96+36+54)=372$ cm$^2$.\\
+(ii) $V=26\times14\times6.5=2366$ m$^3$. LSA $=2(26+14)(6.5)=520$ m$^2$. TSA $=2(364+91+169)=1248$ m$^2$.\\
+(iii) $h=5$ dm $=0.5$ m (same unit first). $V=15\times6\times0.5=45$ m$^3$. LSA $=2(15+6)(0.5)=21$ m$^2$. TSA $=2(90+3+7.5)=201$ m$^2$.\\
+(iv) $b=25$ cm $=0.25$ m (same unit first). $V=24\times0.25\times6=36$ m$^3$. LSA $=2(24+0.25)(6)=291$ m$^2$. TSA $=2(6+1.5+144)=303$ m$^2$.
+\answer (i) $432$ cm$^3$, $180$ cm$^2$, $372$ cm$^2$; (ii) $2366$ m$^3$, $520$ m$^2$, $1248$ m$^2$; (iii) $45$ m$^3$, $21$ m$^2$, $201$ m$^2$; (iv) $36$ m$^3$, $291$ m$^2$, $303$ m$^2$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,2.65) -- (3,2) -- cycle;
+\fill[black!16] (0.9,2.65) -- (3.9,2.65) -- (3,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3,2);
+\draw (0,2) -- (0.9,2.65) -- (3.9,2.65) -- (3,2);
+\draw (3,0) -- (3.9,0.65) -- (3.9,2.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,2.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$12$ cm};
+\node[left=3pt] at (0,1) {$4.5$ cm};
+\node[below right=1pt] at (3.45,0.325) {$8$ cm};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A matchbox measures $4$ cm $\times$ $2.5$ cm $\times$ $1.5$ cm. What is the volume of a packet containing $12$ such matchboxes?
+\begin{answerblock}
+\given one matchbox $4$ cm $\times$ $2.5$ cm $\times$ $1.5$ cm; a packet holds $12$ boxes.
+\tofind the volume of the packet.\par
+$V$ of one box $=lbh=4\times2.5\times1.5=15$ cm$^3$.\\
+Volume of the packet $=12\times15=180$ cm$^3$ (volumes of the boxes add up).
+\answer $180$ cm$^3$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,1.4) -- (0,1.4) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.55) -- (3.9,1.95) -- (3,1.4) -- cycle;
+\fill[black!16] (0.9,1.95) -- (3.9,1.95) -- (3,1.4) -- (0,1.4) -- cycle;
+\draw (0,0) rectangle (3,1.4);
+\draw (0,1.4) -- (0.9,1.95) -- (3.9,1.95) -- (3,1.4);
+\draw (3,0) -- (3.9,0.55) -- (3.9,1.95);
+\draw[dashed,thin] (0,0) -- (0.9,0.55) -- (0.9,1.95);
+\draw[dashed,thin] (0.9,0.55) -- (3.9,0.55);
+\node[below=3pt] at (1.5,0) {$4$ cm};
+\node[left=3pt] at (0,0.7) {$1.5$ cm};
+\node[below right=1pt] at (3.45,0.275) {$2.5$ cm};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The volume of a cube is $512$ cm$^3$. Find its surface area.
+\begin{answerblock}
+\given the volume of a cube is $512$ cm$^3$.
+\tofind its total surface area.\par
+$V=a^3=512$, so $a=\sqrt[3]{512}=8$ cm (since $8\times8\times8=512$).\\
+TSA $=6a^2=6\times64=384$ cm$^2$.
+\answer $384$ cm$^2$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,3) -- (0,3) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,3.65) -- (3,3) -- cycle;
+\fill[black!16] (0.9,3.65) -- (3.9,3.65) -- (3,3) -- (0,3) -- cycle;
+\draw (0,0) rectangle (3,3);
+\draw (0,3) -- (0.9,3.65) -- (3.9,3.65) -- (3,3);
+\draw (3,0) -- (3.9,0.65) -- (3.9,3.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,3.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$8$ cm};
+\node[left=3pt] at (0,1.5) {$8$ cm};
+\node[below right=1pt] at (3.45,0.325) {$8$ cm};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The lateral surface area of a cube is $900$ cm$^2$. Find its volume.
+\begin{answerblock}
+\given the lateral surface area of a cube is $900$ cm$^2$.
+\tofind its volume.\par
+LSA $=4a^2=900$, so $a^2=225$ and $a=15$ cm.\\
+$V=a^3=15\times15\times15=3375$ cm$^3$.
+\answer $3375$ cm$^3$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,3) -- (0,3) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,3.65) -- (3,3) -- cycle;
+\fill[black!16] (0.9,3.65) -- (3.9,3.65) -- (3,3) -- (0,3) -- cycle;
+\draw (0,0) rectangle (3,3);
+\draw (0,3) -- (0.9,3.65) -- (3.9,3.65) -- (3,3);
+\draw (3,0) -- (3.9,0.65) -- (3.9,3.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,3.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$15$ cm};
+\node[left=3pt] at (0,1.5) {$15$ cm};
+\node[below right=1pt] at (3.45,0.325) {$15$ cm};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Find the volume, the lateral surface area, the total surface area and the diagonal of a cube, each of whose edges measures $9$ m. (Take $\sqrt{3}=1.73$.)
+\begin{answerblock}
+\given the edge of the cube $a=9$ m.
+\tofind $V$, LSA, TSA and the diagonal of the cube.\par
+$V=a^3=9\times9\times9=729$ m$^3$. LSA $=4a^2=4\times81=324$ m$^2$. TSA $=6a^2=6\times81=486$ m$^2$.\\
+Diagonal $=a\sqrt{3}=9\times1.73=15.57$ m.
+\answer $729$ m$^3$, $324$ m$^2$, $486$ m$^2$, $15.57$ m.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,3) -- (0,3) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,3.65) -- (3,3) -- cycle;
+\fill[black!16] (0.9,3.65) -- (3.9,3.65) -- (3,3) -- (0,3) -- cycle;
+\draw (0,0) rectangle (3,3);
+\draw (0,3) -- (0.9,3.65) -- (3.9,3.65) -- (3,3);
+\draw (3,0) -- (3.9,0.65) -- (3.9,3.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,3.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$9$ m};
+\node[left=3pt] at (0,1.5) {$9$ m};
+\node[below right=1pt] at (3.45,0.325) {$9$ m};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Find the capacity of a closed rectangular cistern whose length is $8$ m, breadth $6$ m and depth $2.5$ m. Also, find the area of the iron sheet required to make the cistern.
+\begin{answerblock}
+\given $l=8$ m, $b=6$ m, $h=2.5$ m; the cistern is closed.
+\tofind its capacity and the area of iron sheet needed.\par
+$V=lbh=8\times6\times2.5=120$ m$^3$. Capacity $=120\times1000=120\,000$ litres (since $1$ m$^3=1000$ L).\\
+Sheet for a closed cistern $=$ TSA $=2(lb+bh+hl)=2(48+15+20)=166$ m$^2$.
+\answer $120\,000$ litres; $166$ m$^2$ of sheet.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,2.65) -- (3,2) -- cycle;
+\fill[black!16] (0.9,2.65) -- (3.9,2.65) -- (3,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3,2);
+\draw (0,2) -- (0.9,2.65) -- (3.9,2.65) -- (3,2);
+\draw (3,0) -- (3.9,0.65) -- (3.9,2.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,2.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$8$ m};
+\node[left=3pt] at (0,1) {$2.5$ m};
+\node[below right=1pt] at (3.45,0.325) {$6$ m};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item How many persons can be accommodated in a dining hall of dimensions ($20$ m $\times$ $16$ m $\times$ $4.5$ m), assuming that each person requires $5$ cubic metres of air?
+\begin{answerblock}
+\given the hall is $20$ m $\times$ $16$ m $\times$ $4.5$ m; each person needs $5$ m$^3$ of air.
+\tofind the number of persons the hall can accommodate.\par
+Volume of air in the hall $=20\times16\times4.5=1440$ m$^3$.\\
+\[ \text{Number of persons}=\dfrac{1440}{5}=288. \]
+\answer $288$ persons.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,2.65) -- (3,2) -- cycle;
+\fill[black!16] (0.9,2.65) -- (3.9,2.65) -- (3,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3,2);
+\draw (0,2) -- (0.9,2.65) -- (3.9,2.65) -- (3,2);
+\draw (3,0) -- (3.9,0.65) -- (3.9,2.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,2.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$20$ m};
+\node[left=3pt] at (0,1) {$4.5$ m};
+\node[below right=1pt] at (3.45,0.325) {$16$ m};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item In a shower, $5$ cm of rain falls. Find the volume of water that falls on $2$ hectares of ground.
+\begin{answerblock}
+\given rain $=5$ cm; area of ground $=2$ hectares.
+\tofind the volume of water that falls.\par
+$1$ hectare $=10\,000$ m$^2$, so $2$ ha $=20\,000$ m$^2$. Also $5$ cm $=0.05$ m (same unit).\\
+The water forms a cuboid of base $20\,000$ m$^2$ and height $0.05$ m, so $V=20\,000\times0.05=1000$ m$^3$ (= $1\,000\,000$ litres).
+\answer $1000$ m$^3$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3.6,0) -- (3.6,0.4) -- (0,0.4) -- cycle;
+\fill[black!12] (3.6,0) -- (4.5,0.7) -- (4.5,1.1) -- (3.6,0.4) -- cycle;
+\fill[black!16] (0.9,1.1) -- (4.5,1.1) -- (3.6,0.4) -- (0,0.4) -- cycle;
+\draw (0,0) rectangle (3.6,0.4);
+\draw (0,0.4) -- (0.9,1.1) -- (4.5,1.1) -- (3.6,0.4);
+\draw (3.6,0) -- (4.5,0.7) -- (4.5,1.1);
+\draw[dashed,thin] (0,0) -- (0.9,0.7) -- (0.9,1.1);
+\draw[dashed,thin] (0.9,0.7) -- (4.5,0.7);
+\node[below=3pt] at (1.8,0) {$2$ ha of ground};
+\node[left=3pt] at (0,0.2) {$5$ cm};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A box made of sheet metal costs \rupee6480 at \rupee120 per square metre. If the box is $5$ m long and $3$ m wide, find its height.
+\begin{answerblock}
+\given cost $=$\rupee6480 at \rupee120 per m$^2$; $l=5$ m, $b=3$ m.
+\tofind the height of the box.\par
+\[ \text{Area of sheet}=\dfrac{6480}{120}=54\ \text{m}^2. \]A closed box has all six faces, so TSA $=54$ m$^2$.\\
+$2(lb+lh+bh)=54$, so $2(15+5h+3h)=54$; hence $15+8h=27$, $8h=12$, $h=1.5$ m.
+\answer $1.5$ m.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,2.65) -- (3,2) -- cycle;
+\fill[black!16] (0.9,2.65) -- (3.9,2.65) -- (3,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3,2);
+\draw (0,2) -- (0.9,2.65) -- (3.9,2.65) -- (3,2);
+\draw (3,0) -- (3.9,0.65) -- (3.9,2.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,2.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$5$ m};
+\node[left=3pt] at (0,1) {$h$};
+\node[below right=1pt] at (3.45,0.325) {$3$ m};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A solid metallic cuboid of dimensions ($9$ m $\times$ $8$ m $\times$ $2$ m) is melted and recast into solid cubes of edge $2$ m. Find the number of cubes so formed.
+\begin{answerblock}
+\given the cuboid is $9$ m $\times$ $8$ m $\times$ $2$ m; each new cube has edge $2$ m.
+\tofind the number of cubes formed.\par
+$V$ of the cuboid $=9\times8\times2=144$ m$^3$. $V$ of one cube $=2\times2\times2=8$ m$^3$.\\
+Volume is unchanged when the metal is melted and recast, so\[ \text{number}=\dfrac{144}{8}=18. \]
+\answer $18$ cubes.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,2.65) -- (3,2) -- cycle;
+\fill[black!16] (0.9,2.65) -- (3.9,2.65) -- (3,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3,2);
+\draw (0,2) -- (0.9,2.65) -- (3.9,2.65) -- (3,2);
+\draw (3,0) -- (3.9,0.65) -- (3.9,2.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,2.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$9$ m};
+\node[left=3pt] at (0,1) {$2$ m};
+\node[below right=1pt] at (3.45,0.325) {$8$ m};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item How many planks of dimensions ($5$ m $\times$ $25$ cm $\times$ $10$ cm) can be stored in a pit which is $20$ m long, $6$ m wide and $80$ cm deep?
+\begin{answerblock}
+\given plank $5$ m $\times$ $25$ cm $\times$ $10$ cm; pit $20$ m $\times$ $6$ m $\times$ $80$ cm.
+\tofind the number of planks the pit can hold.\par
+Work in cm (same unit). Pit $=2000\times600\times80=96\,000\,000$ cm$^3$.\\
+Plank $=500\times25\times10=125\,000$ cm$^3$.\\
+\[ \text{Number}=\dfrac{96\,000\,000}{125\,000}=768. \]
+\answer $768$ planks.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+\fill[black!12] (3,0) -- (3.9,0.65) -- (3.9,2.65) -- (3,2) -- cycle;
+\fill[black!16] (0.9,2.65) -- (3.9,2.65) -- (3,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3,2);
+\draw (0,2) -- (0.9,2.65) -- (3.9,2.65) -- (3,2);
+\draw (3,0) -- (3.9,0.65) -- (3.9,2.65);
+\draw[dashed,thin] (0,0) -- (0.9,0.65) -- (0.9,2.65);
+\draw[dashed,thin] (0.9,0.65) -- (3.9,0.65);
+\node[below=3pt] at (1.5,0) {$20$ m};
+\node[left=3pt] at (0,1) {$80$ cm};
+\node[below right=1pt] at (3.45,0.325) {$6$ m};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item How many bricks will be required to construct a wall $8$ m long, $6$ m high and $22.5$ cm thick if each brick measures ($25$ cm $\times$ $11.25$ cm $\times$ $6$ cm)?
+\begin{answerblock}
+\given wall $8$ m long, $6$ m high, $22.5$ cm thick; brick $25$ cm $\times$ $11.25$ cm $\times$ $6$ cm.
+\tofind the number of bricks required.\par
+Work in cm (same unit). Wall $=800\times600\times22.5=10\,800\,000$ cm$^3$.\\
+Brick $=25\times11.25\times6=1687.5$ cm$^3$.\\
+\[ \text{Number}=\dfrac{10\,800\,000}{1687.5}=6400. \]
+\answer $6400$ bricks.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3.4,0) -- (3.4,2) -- (0,2) -- cycle;
+\fill[black!12] (3.4,0) -- (3.95,0.5) -- (3.95,2.5) -- (3.4,2) -- cycle;
+\fill[black!16] (0.55,2.5) -- (3.95,2.5) -- (3.4,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3.4,2);
+\draw (0,2) -- (0.55,2.5) -- (3.95,2.5) -- (3.4,2);
+\draw (3.4,0) -- (3.95,0.5) -- (3.95,2.5);
+\draw[dashed,thin] (0,0) -- (0.55,0.5) -- (0.55,2.5);
+\draw[dashed,thin] (0.55,0.5) -- (3.95,0.5);
+\node[below=3pt] at (1.7,0) {$8$ m};
+\node[left=3pt] at (0,1) {$6$ m};
+\node[below right=1pt] at (3.675,0.25) {$22.5$ cm};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A wall $15$ m long, $30$ cm wide and $4$ m high is made of bricks, each measuring ($22$ cm $\times$ $12.5$ cm $\times$ $7.5$ cm). If $\dfrac{1}{12}$ of the total volume of the wall consists of mortar, how many bricks are there in the wall?
+\begin{answerblock}
+\given wall $15$ m long, $30$ cm wide, $4$ m high; brick $22$ cm $\times$ $12.5$ cm $\times$ $7.5$ cm; mortar is $\frac{1}{12}$ of the wall.
+\tofind the number of bricks in the wall.\par
+Work in cm. Wall $=1500\times30\times400=18\,000\,000$ cm$^3$.\\
+Bricks fill $1-\frac{1}{12}=\frac{11}{12}$ of the wall, so\[ \text{brick volume}=\dfrac{11}{12}\times18\,000\,000=16\,500\,000\ \text{cm}^3. \]
+Each brick $=22\times12.5\times7.5=2062.5$ cm$^3$.\\
+\[ \text{Number}=\dfrac{16\,500\,000}{2062.5}=8000. \]
+\answer $8000$ bricks.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3.4,0) -- (3.4,2) -- (0,2) -- cycle;
+\fill[black!12] (3.4,0) -- (3.95,0.5) -- (3.95,2.5) -- (3.4,2) -- cycle;
+\fill[black!16] (0.55,2.5) -- (3.95,2.5) -- (3.4,2) -- (0,2) -- cycle;
+\draw (0,0) rectangle (3.4,2);
+\draw (0,2) -- (0.55,2.5) -- (3.95,2.5) -- (3.4,2);
+\draw (3.4,0) -- (3.95,0.5) -- (3.95,2.5);
+\draw[dashed,thin] (0,0) -- (0.55,0.5) -- (0.55,2.5);
+\draw[dashed,thin] (0.55,0.5) -- (3.95,0.5);
+\node[below=3pt] at (1.7,0) {$15$ m};
+\node[left=3pt] at (0,1) {$4$ m};
+\node[below right=1pt] at (3.675,0.25) {$30$ cm};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Water in a canal, $30$ dm wide and $12$ dm deep, is flowing with a velocity of $20$ km per hour. How much area will it irrigate in $30$ minutes, if $9$ cm of standing water is desired?
+\begin{answerblock}
+\given canal $30$ dm wide, $12$ dm deep; flow $20$ km per hour; the water irrigates for $30$ min; standing water needed $9$ cm.
+\tofind the area irrigated.\par
+Width $=30$ dm $=3$ m, depth $=12$ dm $=1.2$ m (same unit).\\
+In $30$ min (half an hour) the water travels $20\div2=10$ km $=10\,000$ m (distance = speed $\times$ time).\\
+Volume of water $=3\times1.2\times10\,000=36\,000$ m$^3$.\\
+Standing water $9$ cm $=0.09$ m. \[ \text{Area}=\dfrac{36\,000}{0.09}=400\,000\ \text{m}^2\ (=40\ \text{hectares}). \]
+\answer $400\,000$ m$^2$ (= $40$ hectares).
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+\fill[black!8] (0,0) -- (3.6,0) -- (3.6,1) -- (0,1) -- cycle;
+\fill[black!12] (3.6,0) -- (4.6,0.6) -- (4.6,1.6) -- (3.6,1) -- cycle;
+\fill[black!16] (1,1.6) -- (4.6,1.6) -- (3.6,1) -- (0,1) -- cycle;
+\draw (0,0) rectangle (3.6,1);
+\draw (0,1) -- (1,1.6) -- (4.6,1.6) -- (3.6,1);
+\draw (3.6,0) -- (4.6,0.6) -- (4.6,1.6);
+\draw[dashed,thin] (0,0) -- (1,0.6) -- (1,1.6);
+\draw[dashed,thin] (1,0.6) -- (4.6,0.6);
+\draw[-{Latex[length=2mm]}] (1.6,1.28) -- (3.4,1.34);
+\node[below=3pt] at (1.8,0) {$10\,000$ m};
+\node[left=3pt] at (0,0.5) {$1.2$ m};
+\node[below right=1pt] at (4.1,0.3) {$3$ m};
+\end{tikzpicture}
+\end{center}
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item If $V$ is the volume of a cuboid of dimensions $a$, $b$, $c$ and $S$ is its surface area, then prove that\[ \dfrac{1}{V}=\dfrac{2}{S}\left(\dfrac{1}{a}+\dfrac{1}{b}+\dfrac{1}{c}\right). \]
+\begin{answerblock}
+\given a cuboid of dimensions $a$, $b$, $c$, with volume $V$ and surface area $S$.
+\noindent\textbf{To prove:}\ $\frac{1}{V}=\frac{2}{S}\left(\frac{1}{a}+\frac{1}{b}+\frac{1}{c}\right)$.\par
+\noindent\textbf{Proof:}\ $V=abc$ and $S=2(ab+bc+ca)$.\\
+Now\[ \dfrac{1}{a}+\dfrac{1}{b}+\dfrac{1}{c}=\dfrac{bc+ca+ab}{abc}. \]Therefore
+\[
+\dfrac{2}{S}\left(\dfrac{1}{a}+\dfrac{1}{b}+\dfrac{1}{c}\right)
+=\dfrac{2}{2(ab+bc+ca)}\times\dfrac{bc+ca+ab}{abc}
+=\dfrac{ab+bc+ca}{(ab+bc+ca)\,abc}
+=\dfrac{1}{abc}
+=\dfrac{1}{V}.
+\]
+The right-hand side equals the left-hand side.
+\noindent\textbf{Hence proved.}
+\end{answerblock}
+
+\end{enumerate}
+\end{document}
