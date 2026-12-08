@@ -1,0 +1,349 @@
+\begin{document}
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Proportional Reasoning}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 2: More Terms and Sharing}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims.} Students scale ratios with three or more terms. They divide a quantity in a given ratio by finding the value of one part. They use the angle sum of a triangle and of a quadrilateral, and the triangle inequality, with ratios.\par\smallskip
+\textbf{Before the class.} Students should know class 1 (ratio, simplest form, cross-multiplying), the angle sum of a triangle ($180^\circ$) and of a quadrilateral ($360^\circ$), and that any two sides of a triangle together are longer than the third side.\par\smallskip
+\textbf{How the class works.} Each section starts with a situation. Let students try it before you explain. The method of ``find one part first'' comes from their own work.\par\smallskip
+\textbf{Exercise.} Most questions are word problems. Questions 5, 6, 9, 10 and 12 ask students to work backwards. Questions 3, 7, 15 and 16 ask students to explain or find a mistake.\par}
+\smallskip}}
+\else
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. Grandmother's sambar powder}
+
+Paati's sambar powder recipe: 8 spoons of coriander seeds, 4 red chillies, 2 spoons of toor dal, 1 spoon of fenugreek seeds.
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Ingredient & Amount\\
+\midrule
+Coriander seeds & 8 spoons\\
+Red chillies & 4\\
+Toor dal & 2 spoons\\
+Fenugreek seeds & 1 spoon\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Meena wants the same taste, but she has 12 red chillies, and she wants to use all of them.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Her brother says, ``We have 8 more chillies than Paati used. So add 8 more of everything: 16 spoons of coriander, 12 chillies, 10 spoons of toor dal, 9 spoons of fenugreek.'' Will the powder taste the same? Why or why not?
+\item How many times Paati's number of chillies is 12?
+\item Find how much of each ingredient Meena should use.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} No. Adding the same amount changes the ratio. For example, coriander : chillies was $8:4=2:1$, but $16:12=4:3$.
+\ans{(b)} $12\div4=3$ times.
+\ans{(c)} Multiply every amount by 3: 24 spoons coriander, 12 chillies, 6 spoons toor dal, 3 spoons fenugreek.
+\end{answerblock}
+
+\facilitatornote{This repeats the class 1 idea with more than two quantities. Let students reject the brother's method by checking one pair.}
+
+Paati's recipe compares four quantities at once: coriander : chillies : toor dal : fenugreek $=8:4:2:1$. A ratio can have more than two terms. To keep the same taste, multiply (or divide) every term by the same number. Meena's amounts, $24:12:6:3$, are proportional to $8:4:2:1$. We write $8:4:2:1::24:12:6:3$.
+
+A ratio with more terms is simplified the same way: divide every term by the HCF of all the terms. For example, $24:12:6:3=8:4:2:1$ (dividing by 3).
+
+\begin{example}
+A juice shop mixes orange juice, pineapple juice and apple juice in the ratio $4:3:1$. How many litres of orange juice and pineapple juice should be mixed with 3 litres of apple juice, to keep the same taste?
+
+\given orange : pineapple : apple $=4:3:1$; apple juice $=3$ L.
+\tofind litres of orange and pineapple juice.\par
+Apple is 1 part, and 1 part $=3$ L (the apple juice). Orange $=4$ parts $=4\times3=12$ L. Pineapple $=3$ parts $=3\times3=9$ L.
+
+\answer 12 litres of orange juice and 9 litres of pineapple juice.
+\end{example}
+
+\begin{example}
+Concrete for pillars and beams is made by mixing cement, sand and gravel in the ratio $1:1.5:3$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
+\item Write this ratio with whole numbers.
+\item A builder has 8 bags of cement and plenty of sand and gravel. How many bags of concrete mixture can he make?
+\item A site needs 132 bags of this concrete. How many bags of gravel are needed?
+\end{enumerate}
+
+\given cement : sand : gravel $=1:1.5:3$; 8 bags of cement.
+\tofind (i) the ratio with whole numbers (ii) bags of concrete mixture (iii) bags of gravel for 132 bags.\par
+(i) Multiply every term by 2: $1:1.5:3=2:3:6$.\\
+(ii) Cement is 2 parts $=8$ bags, so 1 part $=4$ bags. Sand $=3\times4=12$ bags, gravel $=6\times4=24$ bags. Total $=8+12+24=44$ bags.\\
+(iii) Total parts $=2+3+6=11$. 1 part $=132\div11=12$ bags. Gravel $=6\times12=72$ bags.
+
+\answer (i) $2:3:6$ (ii) 44 bags (iii) 72 bags of gravel.
+\end{example}
+
+\begin{example}
+A student divides her study time in a month among Maths, Science, English and Social Studies in the ratio $5:3:2:1$. She studied Maths for 35 hours. Find the time she spent on each of the other subjects.
+
+\given Maths : Science : English : Social Studies $=5:3:2:1$; Maths $=35$ hours.
+\tofind the time spent on each of the other subjects.\par
+Maths $=5$ parts $=35$ h, so 1 part $=7$ h. Science $=3\times7=21$ h, English $=2\times7=14$ h, Social Studies $=1\times7=7$ h.
+
+\answer Science 21 hours, English 14 hours, Social Studies 7 hours.
+\end{example}
+
+\section*{2. Is it a fair share?}
+
+At the school fair, Anu, Bala and Chitra run a lemonade stall. To buy lemons, sugar and cups, Anu puts in \rupee300, Bala \rupee200 and Chitra \rupee500. At the end of the day the stall has made a profit of \rupee1500.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Bala says, ``Let us share the profit equally: \rupee500 each.'' Is this fair to Chitra? Explain.
+\item Write the ratio of the money they put in, in simplest form.
+\item How many equal parts must the profit be cut into? How much is one part?
+\item Find each person's fair share. Check that the three shares add up to \rupee1500.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,every node/.style={inner sep=2pt}]
+\def\bw{0.85}
+\foreach \i in {0,1,2}{\filldraw[fill=black!10,line width=0.5pt] ({\i*\bw},0) rectangle ({(\i+1)*\bw},0.8);}
+\foreach \i in {3,4}{\filldraw[fill=black!30,line width=0.5pt] ({\i*\bw},0) rectangle ({(\i+1)*\bw},0.8);}
+\foreach \i in {5,...,9}{\draw[line width=0.5pt] ({\i*\bw},0) rectangle ({(\i+1)*\bw},0.8);}
+\draw[line width=1pt] ({3*\bw},0) -- ({3*\bw},0.8);
+\draw[line width=1pt] ({5*\bw},0) -- ({5*\bw},0.8);
+\draw[line width=1pt] (0,0) rectangle ({10*\bw},0.8);
+\node at ({1.5*\bw},-0.38) {Anu};
+\node at ({4*\bw},-0.38) {Bala};
+\node at ({7.5*\bw},-0.38) {Chitra};
+\draw[decorate,decoration={brace,amplitude=5pt},line width=0.6pt] (0,1.0) -- ({10*\bw},1.0);
+\node at ({5*\bw},1.5) {\rupee1500};
+\end{tikzpicture}
+\end{center}
+
+\begin{answerblock}
+\ans{(a)} No. Chitra put in the most money (half of the total), so a fair share gives her more than the others.
+\ans{(b)} $300:200:500=3:2:5$.
+\ans{(c)} $3+2+5=10$ parts; 1 part $=1500\div10=\text{\rupee}150$.
+\ans{(d)} Anu $3\times150=\text{\rupee}450$, Bala $2\times150=\text{\rupee}300$, Chitra $5\times150=\text{\rupee}750$. $450+300+750=1500$.
+\end{answerblock}
+
+To share a quantity in a ratio, add the terms of the ratio to find the total number of equal parts. Divide the quantity by this number to find one part. Then multiply one part by each term.
+
+\begin{example}
+180 sweets are shared among three children in the ratio $3:2:4$. How many sweets does each child get?
+
+\given 180 sweets shared in the ratio $3:2:4$.
+\tofind the number of sweets each child gets.\par
+Total parts $=3+2+4=9$. One part $=180\div9=20$ sweets. Shares: $3\times20=60$, $2\times20=40$, $4\times20=80$. Check: $60+40+80=180$.
+
+\answer 60, 40 and 80 sweets.
+\end{example}
+
+\begin{example}
+A school has a fund of \rupee129\,600 for books, sports equipment and lab equipment, to be spent in the ratio $11:7:6$. How much money is spent on each?
+
+\given a fund of \rupee129\,600, spent in the ratio $11:7:6$.
+\tofind the amount spent on each.\par
+Total parts $=24$. One part $=129\,600\div24=\text{\rupee}5400$. Books $=11\times5400=\text{\rupee}59\,400$; sports $=7\times5400=\text{\rupee}37\,800$; lab $=6\times5400=\text{\rupee}32\,400$. Check: total \rupee129\,600.
+
+\answer books \rupee59\,400, sports equipment \rupee37\,800, lab equipment \rupee32\,400.
+\end{example}
+
+\section*{3. Ratios in triangles and quadrilaterals}
+
+\medskip
+\noindent\textbf{Try this.} Cut three straws (or strips of paper) of lengths 10 cm, 1 cm and 7 cm. Try to make a triangle with them. Now try 6 cm, 8 cm and 10 cm. What do you notice?
+
+\begin{answerblock}
+10 cm, 1 cm, 7 cm: the two short pieces together (8 cm) are shorter than the long piece (10 cm), so the ends cannot meet. 6, 8, 10: it works, because each pair of sides together is longer than the third.
+\end{answerblock}
+
+\facilitatornote{If scissors are not available, students can draw: mark a 10 cm segment and draw circles of radius 1 cm and 7 cm from its ends. The circles do not meet.}
+
+Sides in the ratio $10:1:7$ means the sides are 10, 1 and 7 equal units long, whatever the unit is. Since $1+7=8$ is less than 10, no triangle has sides in this ratio.
+
+\begin{example}
+The angles of a triangle are in the ratio $2:8:5$. Find all the angles.
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,line width=0.6pt]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5.538,2.465);
+\coordinate (C) at (6.962,0);
+\draw (A) -- (B) -- (C) -- cycle;
+\node at (1.50,0.25) {2 parts};
+\node at (4.83,1.62) {8 parts};
+\node at (5.92,0.60) {5 parts};
+\end{tikzpicture}
+\end{center}
+
+\given the angles of a triangle in the ratio $2:8:5$; the sum of the angles of a triangle $=180^\circ$.
+\tofind the three angles.\par
+Total parts $=15$. One part $=180^\circ\div15=12^\circ$. Angles: $2\times12=24^\circ$, $8\times12=96^\circ$, $5\times12=60^\circ$. Check: $24+96+60=180$.
+
+\answer $24^\circ$, $96^\circ$, $60^\circ$.
+\end{example}
+
+\begin{example}
+The angles of a quadrilateral are in the ratio $3:2:9:4$. Find the difference between the largest and the smallest angle.
+
+\given the angles of a quadrilateral in the ratio $3:2:9:4$; the sum of the angles $=360^\circ$.
+\tofind the difference between the largest and the smallest angle.\par
+Sum $=360^\circ$. Total parts $=18$. One part $=20^\circ$. Largest is 9 parts, smallest is 2 parts; difference $=7$ parts $=140^\circ$.
+
+\answer $140^\circ$.
+\end{example}
+
+\begin{example}
+Can a triangle have side lengths in the ratio $10:1:7$? Give a reason.
+
+\given side lengths in the ratio $10:1:7$.
+\tofind whether such a triangle exists.\par
+Let one unit be $u$ cm. The sides are $10u$, $u$ and $7u$. The two shorter sides together: $u+7u=8u$, which is less than $10u$. In a triangle, any two sides together must be longer than the third side.
+
+\answer No such triangle exists.
+\end{example}
+
+\section*{Exercise 2}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=8pt]
+\item The total budget for a school function is \rupee420\,500. It is spent on stage decoration, sound system, lighting and refreshments in the ratio $7:4:5:9$. Find the amount spent on each item.
+\begin{answerblock}
+$7+4+5+9=25$ parts; one part $=420\,500\div25=\text{\rupee}16\,820$. Decoration \rupee117\,740; sound \rupee67\,280; lighting \rupee84\,100; refreshments \rupee151\,380. Check: \rupee420\,500.
+\end{answerblock}
+
+\item A cricket coach plans each 150-minute practice session as warm-up and cool-down : batting : bowling : fielding $=3:4:3:5$. How much time is spent on each activity?
+\begin{answerblock}
+$3+4+3+5=15$ parts, 1 part $=150\div15=10$ min. 30, 40, 30, 50 minutes.
+\end{answerblock}
+
+\item Kiran divides \rupee600 among three friends in the ratio $1:2:3$. He writes: ``$600\div3=200$. So the shares are $1\times200=\text{\rupee}200$, $2\times200=\text{\rupee}400$ and $3\times200=\text{\rupee}600$.''
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Without finding the correct answer, how can you tell that Kiran is wrong?
+\item Find the mistake and the correct shares.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} His shares add up to \rupee1200, but only \rupee600 was shared.
+\ans{(b)} He divided by the number of friends (3) instead of the total number of parts ($1+2+3=6$). One part $=600\div6=\text{\rupee}100$; shares \rupee100, \rupee200, \rupee300.
+\end{answerblock}
+
+\item Riya makes a juice by mixing apple, orange and mango juice in the ratio $6:3:2$. She has 9 cups of orange juice. How many cups of apple juice should she use?\\
+(a) 12 cups\qquad (b) 18 cups\qquad (c) 24 cups\qquad (d) 30 cups
+\begin{answerblock}
+Orange 3 parts $=9$ cups, so 1 part $=3$ cups. Apple $=6\times3=18$ cups: (b).
+\end{answerblock}
+
+\item The speeds of three cars are in the ratio $5:3:7$. The slowest car is moving at 63 km/h. Find the speeds of the other two cars.
+\begin{answerblock}
+Slowest is 3 parts $=63$, so 1 part $=21$. Speeds: $5\times21=105$ km/h and $7\times21=147$ km/h.
+\end{answerblock}
+
+\item A school library has Odia, Hindi and English books in the ratio $3:2:1$. The library has 288 Odia books. How many Hindi and English books does it have?
+\begin{answerblock}
+3 parts $=288$, so 1 part $=96$. Hindi $=2\times96=192$, English $=1\times96=96$.
+\end{answerblock}
+
+\item The ratios $3:12:27$ and $7:x:y$ are proportional. Find $x$ and $y$. Explain how you know without cross-multiplying.
+\begin{answerblock}
+$7\div3$ is not a whole number, so first simplify: $3:12:27=1:4:9$. Then $7:x:y=7\times(1:4:9)=7:28:63$. $x=28$, $y=63$. (Each term of the second ratio is 7 times the matching term of $1:4:9$.)
+\end{answerblock}
+
+\item If $2:14:m$ and $3:n:39$ are proportional, find $m+n$.
+\begin{answerblock}
+Take the terms in pairs. $2:14$ and $3:n$: cross-multiply, $2\times n=14\times3=42$, so $n=21$. $2:m$ and $3:39$: $2\times39=m\times3$, $3m=78$, so $m=26$. $m+n=47$.
+\end{answerblock}
+
+\item In a large decorative jar, there are red, blue and green marbles in the ratio $2:3:5$. There are 62 more green marbles than blue marbles. Find the total number of marbles in the jar.
+\begin{answerblock}
+Green $-$ blue $=5-3=2$ parts $=62$, so 1 part $=31$. Total $=2+3+5=10$ parts $=310$.
+\end{answerblock}
+
+\item I have \rupee10 coins, \rupee5 coins and \rupee20 coins in the ratio $5:8:4$. I have 36 more \rupee5 coins than \rupee20 coins. How much money do I have in coins?
+\begin{answerblock}
+$8-4=4$ parts $=36$, so 1 part $=9$. Coins: $5\times9=45$ of \rupee10, $8\times9=72$ of \rupee5, $4\times9=36$ of \rupee20. Money $=45\times10+72\times5+36\times20=450+360+720=\text{\rupee}1530$.
+\end{answerblock}
+
+\item I have 100 coins: \rupee10 coins, \rupee5 coins, \rupee2 coins and \rupee1 coins in the ratio $4:3:2:1$. How much money do I have?
+\begin{answerblock}
+$4+3+2+1=10$ parts, so 1 part $=10$ coins. $40\times10+30\times5+20\times2+10\times1=400+150+40+10=\text{\rupee}600$.
+\end{answerblock}
+
+\item A construction crew mixes cement, sand and gravel in the ratio $1:3:4$. A delivery of 24 tonnes of sand has come, and the crew will use all of it. How many tonnes of cement and gravel will they need? What will be the total weight of the concrete prepared?
+\begin{answerblock}
+Sand 3 parts $=24$ t, so 1 part $=8$ t. Cement $=1\times8=8$ t, gravel $=4\times8=32$ t. Total $=8+24+32=64$ t.
+\end{answerblock}
+
+\item
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The angles of a triangle are in the ratio $3:7:5$. Find the difference between the largest and the smallest angle. Draw a rough figure and mark the angles.
+\item The angles of a quadrilateral are in the ratio $7:2:9:6$. The difference between the largest and the smallest angle is\\ (i) $60^\circ$\qquad (ii) $75^\circ$\qquad (iii) $105^\circ$\qquad (iv) $120^\circ$.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} $3+7+5=15$ parts, 1 part $=180^\circ\div15=12^\circ$. Angles $3\times12=36^\circ$, $7\times12=84^\circ$, $5\times12=60^\circ$. Difference $84-36=48^\circ$.
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,line width=0.6pt,color=black]
+\coordinate (P) at (0,0);
+\coordinate (Q) at (4.904,3.563);
+\coordinate (R) at (6.962,0);
+\draw (P) -- (Q) -- (R) -- cycle;
+\node at (1.33,0.43) {$36^\circ$};
+\node at (4.63,2.29) {$84^\circ$};
+\node at (5.75,0.70) {$60^\circ$};
+\end{tikzpicture}
+\end{center}
+\ans{(b)} $7+2+9+6=24$ parts, 1 part $=360^\circ\div24=15^\circ$. Difference $=(9-2)\times15=105^\circ$: (iii).
+\end{answerblock}
+
+\item One angle of a quadrilateral is $84^\circ$. The other three angles are in the ratio $8:5:10$. Find the other three angles.
+\begin{answerblock}
+Remaining $360^\circ-84^\circ=276^\circ$. Parts $8+5+10=23$, so 1 part $=276^\circ\div23=12^\circ$. Angles $8\times12=96^\circ$, $5\times12=60^\circ$, $10\times12=120^\circ$. Check: $84+96+60+120=360$.
+\end{answerblock}
+
+\item
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Can we make a triangle with side lengths in the ratio $15:8:23$? Explain your answer.
+\item True or false? Give a reason: ``A triangle exists with side lengths in the ratio $4:7:13$.''
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} No. $15+8=23$, so the two shorter sides together only equal the longest side; the ends meet on a straight line, and no triangle forms.
+\ans{(b)} False. $4+7=11$ is less than 13.
+\end{answerblock}
+
+\item
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Construct a triangle with side lengths 3 cm, 4 cm and 5 cm.
+\item Riya draws a triangle with sides 6 cm, 8 cm and 10 cm. Are the sides of her triangle in the ratio $3:4:5$?
+\item Will every triangle with sides in the ratio $3:4:5$ be congruent to yours? Explain.
+\end{enumerate}
+\begin{answerblock}
+\ans{(a)} Construction.
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.6pt,color=black]
+\coordinate (O) at (0,0);
+\coordinate (X) at (4,0);
+\coordinate (Y) at (0,3);
+\draw (O) -- (X) -- (Y) -- cycle;
+\draw (0.4,0) -- (0.4,0.4) -- (0,0.4);
+\node[below] at (2,-0.12) {4 cm};
+\node[left] at (-0.12,1.5) {3 cm};
+\node at (2.3,1.85) {5 cm};
+\end{tikzpicture}
+\end{center}
+\ans{(b)} Yes: $6:8:10=3:4:5$ (divide by 2).
+\ans{(c)} No. Riya's triangle has the same shape but is bigger, so it is not congruent. Triangles with sides in the same ratio have the same shape, but they can have different sizes.
+\end{answerblock}
+\end{enumerate}
+
+\end{document}
