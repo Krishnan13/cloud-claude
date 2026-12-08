@@ -55,6 +55,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - Whole-number answers (including steps) unless decimals are the point. Data must be possible.
 - Some questions: tell students to draw a rough diagram; sometimes make drawing a marked part.
 - Stay within what has been taught. Do not repeat earlier questions.
+- Few rules and names: students should get the idea implicitly by solving, not by memorising labels and rule boxes (e.g. no antecedent/consequent, extremes/means). Name a term only when it is really needed (Shashi, 8 Dec 2026).
 - Build every chapter to keep students interested: real situations, puzzles and things they do or find out themselves, not a dry list of rules and drills (Shashi, 7 Dec 2026).
 - Student sheet: no difficulty labels, no question titles. Assignment heading: "Assignment" left, date right, one thin rule.
 - fc copy: for other teachers. Formal academic register ("Concepts assessed"), short sentences, active voice, no tool talk (TikZ, trap). A rough answer diagram for every question. "Common mistake" notes only when truly needed. Answers in smaller grey text.
