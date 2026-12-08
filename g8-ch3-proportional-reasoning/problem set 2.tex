@@ -1,0 +1,318 @@
+\newif\ifteacher\teacherfalse
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\begin{document}
+
+\noindent{\LARGE\bfseries Problem Set}\hfill{\large Date: \rule{3cm}{0.4pt}}\par
+\vspace{3pt}
+\noindent\rule{\linewidth}{0.6pt}\par
+
+\smallskip
+{\small\itshape Read each problem carefully. Draw a rough diagram or a bar model where it helps. Write every step of your working, not only the answer.\par}
+
+\ifteacher
+{\small\textcolor{muted}{Teacher's copy: Concepts assessed: ratios with three or four terms, sharing a quantity in a given ratio, finding the whole from one share or from a difference, comparing mixtures, angles and sides of triangles and quadrilaterals in a given ratio. Problems go from easy to hard. Problems 4, 5, 9 and 11 ask students to judge a claim. Problem 10 needs a drawing.}\par}
+\fi
+
+\medskip
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=14pt, topsep=4pt]
+
+\needspace{6\baselineskip}
+\item For a festival rangoli, Priya mixes red, yellow and white powder in the ratio $2:3:1$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item She makes $240$ g of the mixture. How much of each colour does she use?
+\item The next day she has only $90$ g of yellow powder. How much red and white powder should she mix with all of it to get the same shades?
+\end{enumerate}
+\begin{answerblock}
+\given Priya mixes red, yellow and white powder in the ratio $2:3:1$.
+\tofind (a) the amount of each colour in $240$ g of the mixture; (b) the red and white powder to mix with $90$ g of yellow powder to get the same shades.\par
+(a) $2+3+1=6$ parts; one part $=240\div6=40$ g. Red $80$ g, yellow $120$ g, white $40$ g. Check $80+120+40=240$.\\
+(b) Yellow is $3$ parts $=90$ g, so one part $=30$ g. Red $2\times30=60$ g, white $30$ g.
+\answer (a) red $80$ g, yellow $120$ g, white $40$ g; (b) red $60$ g and white $30$ g.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A quiz team of three students wins a prize of \rupee2400. In the final round, Arun scored $40$ points, Banu scored $25$ points and Charan scored $15$ points. They agree to share the prize in the ratio of their points.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Write the ratio of their points in simplest form.
+\item Find each student's share.
+\item How much less does Charan get than he would get if the prize were shared equally?
+\end{enumerate}
+\begin{answerblock}
+\given A quiz team of three students wins \rupee2400; Arun scored $40$ points, Banu $25$ points and Charan $15$ points; the prize is shared in the ratio of their points.
+\tofind (a) the ratio of their points in simplest form; (b) each student's share; (c) how much less Charan gets than with an equal share.\par
+(a) $40:25:15$, divide by $5$: $8:5:3$.\\
+(b) $16$ parts; one part $=2400\div16=\text{\rupee}150$. Arun $8\times150=\text{\rupee}1200$, Banu \rupee750, Charan \rupee450. Check $1200+750+450=2400$.\\
+(c) Equal share $=2400\div3=\text{\rupee}800$. $800-450=\text{\rupee}350$.
+\answer (a) $8:5:3$; (b) Arun \rupee1200, Banu \rupee750, Charan \rupee450; (c) \rupee350 less.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A shopkeeper gives a Diwali bonus to his three workers in the ratio of their years of service. They have worked for $2$ years, $5$ years and $8$ years. The newest worker gets \rupee1600.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item How much do the other two workers get?
+\item What is the total bonus?
+\end{enumerate}
+\begin{answerblock}
+\given A shopkeeper gives a Diwali bonus in the ratio of years of service $2:5:8$; the newest worker gets \rupee1600.
+\tofind (a) what the other two workers get; (b) the total bonus.\par
+Ratio $2:5:8$. $2$ parts $=\text{\rupee}1600$, so one part $=\text{\rupee}800$.\\
+(a) $5\times800=\text{\rupee}4000$; $8\times800=\text{\rupee}6400$.\\
+(b) $1600+4000+6400=\text{\rupee}12\,000$ (or $15$ parts $\times800$).
+\answer (a) \rupee4000 and \rupee6400; (b) \rupee12\,000.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Grandmother sends $72$ laddoos to be shared among three families. The families have $2$, $4$ and $6$ members.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Share the laddoos so that every person gets the same number. How many laddoos does each family get?
+\item Anand says, ``Give $24$ laddoos to each family. That is fair.'' Find how many laddoos each person would then get in each family. Is Anand's way fair? Explain.
+\end{enumerate}
+\begin{answerblock}
+\given Grandmother sends $72$ laddoos to three families with $2$, $4$ and $6$ members.
+\tofind (a) the laddoos each family gets if every person gets the same number; (b) the laddoos each person would get if each family got $24$, and whether Anand's way is fair.\par
+(a) Share in the ratio $2:4:6$ ($=1:2:3$). $12$ parts; one part $=72\div12=6$. Families get $12$, $24$, $36$ laddoos (each person gets $6$).\\
+(b) $24\div2=12$, $24\div4=6$, $24\div6=4$ laddoos per person. Not fair to people: a person in the small family gets $3$ times as many as a person in the big family.
+\answer (a) $12$, $24$ and $36$ laddoos; (b) $12$, $6$ and $4$ per person; not fair.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item In a class election, Divya, Ezhil and Farhan get votes in the ratio $5:4:3$. Divya wins by $4$ votes over Ezhil. Every student in the class voted.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item How many votes did each candidate get?
+\item How many students are in the class?
+\item Farhan says, ``If just $6$ of Divya's voters had voted for me, I would have won.'' Is he right? Show your working.
+\end{enumerate}
+\begin{answerblock}
+\given Divya, Ezhil and Farhan get votes in the ratio $5:4:3$; Divya wins by $4$ votes over Ezhil; every student voted.
+\tofind (a) the votes each candidate got; (b) the number of students in the class; (c) whether Farhan is right that $6$ votes moved from Divya would make him win.\par
+(a) Divya $5$ parts, Ezhil $4$ parts; difference $1$ part $=4$ votes. Divya $20$, Ezhil $16$, Farhan $12$.\\
+(b) $20+16+12=48$.\\
+(c) Divya $20-6=14$, Farhan $12+6=18$, Ezhil $16$. Farhan has the most. Yes, he is right.
+\answer (a) Divya $20$, Ezhil $16$, Farhan $12$; (b) $48$ students; (c) yes, $18$ votes against $16$ and $14$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Two brands sell a dry-fruit mix of peanuts, raisins and cashews. Brand A mixes them in the ratio $4:2:1$ and sells a $350$ g packet. Brand B mixes them in the ratio $5:3:2$ and sells a $400$ g packet.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Which packet has more cashews, and by how many grams?
+\item Ravi says, ``Brand B has more peanuts, because $5$ is more than $4$.'' Find the weight of peanuts in each packet. Is Ravi right?
+\end{enumerate}
+\begin{answerblock}
+\given Brand A mixes peanuts, raisins and cashews in $4:2:1$ (a $350$ g packet); Brand B in $5:3:2$ (a $400$ g packet).
+\tofind (a) which packet has more cashews, and by how many grams; (b) the weight of peanuts in each packet, and whether Ravi is right.\par
+(a) A: $7$ parts, one part $=50$ g, cashews $50$ g. B: $10$ parts, one part $=40$ g, cashews $2\times40=80$ g. B has $30$ g more.\\
+(b) A: $4\times50=200$ g. B: $5\times40=200$ g. Both packets have the same weight of peanuts, $200$ g. Ravi is wrong.
+\answer (a) Brand B, by $30$ g; (b) $200$ g in each packet; Ravi is wrong.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Amma makes idli batter with rice, urad dal and poha in the ratio $4:1:1$ (by cups). She has $10$ cups of rice, $3$ cups of urad dal and $2$ cups of poha. She wants to make as much batter as she can while keeping the same ratio.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Which ingredient will run out first?
+\item How many cups of each ingredient will she use?
+\item How many cups of rice and urad dal are left over?
+\end{enumerate}
+\begin{answerblock}
+\given Rice, urad dal and poha are mixed in the ratio $4:1:1$; she has $10$ cups of rice, $3$ cups of urad dal and $2$ cups of poha.
+\tofind (a) which ingredient runs out first; (b) the cups of each ingredient she uses; (c) the cups of rice and urad dal left over.\par
+Poha is $1$ part and she has only $2$ cups, so one part can be at most $2$ cups (for dal, at most $3$; for rice, at most $10\div4$, less than $3$). Check: with one part $=2$ cups, rice $8$ (she has $10$), dal $2$ (has $3$), poha $2$ (has $2$).\\
+(a) Poha.\\
+(b) Rice $8$, urad dal $2$, poha $2$ cups.\\
+(c) Rice $2$ cups, urad dal $1$ cup.
+\answer (a) poha; (b) $8$, $2$ and $2$ cups; (c) $2$ cups of rice and $1$ cup of urad dal.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=0pt]
+\item The angles of a triangle are in the ratio $1:1:2$. Find the angles. What kind of triangle is it? Draw a rough figure.
+\item Sanjay says, ``A triangle with angles in the ratio $1:2:3$ also has a right angle.'' Is he right?
+\item In what ratio are the angles of an equilateral triangle?
+\end{enumerate}
+\begin{answerblock}
+\given The angles of a triangle are in the ratio $1:1:2$.
+\tofind (a) the angles and the kind of triangle, with a rough figure; (b) whether Sanjay is right that angles in $1:2:3$ give a right angle; (c) the ratio of the angles of an equilateral triangle.\par
+(a) $4$ parts; one part $=180^\circ\div4=45^\circ$. Angles $45^\circ$, $45^\circ$, $90^\circ$. A right triangle with two equal angles (isosceles right triangle).\\
+(b) $6$ parts; one part $=30^\circ$. Angles $30^\circ$, $60^\circ$, $90^\circ$. Yes.\\
+(c) $60^\circ:60^\circ:60^\circ=1:1:1$.
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) -- (2.4,0) -- (0,2.4) -- cycle;
+\draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+\node at (0.6,0.55) {\small$90^\circ$};
+\node at (1.55,0.25) {\small$45^\circ$};
+\node at (0.45,1.45) {\small$45^\circ$};
+\end{tikzpicture}
+\end{center}
+\answer (a) $45^\circ$, $45^\circ$, $90^\circ$, isosceles right triangle; (b) yes, $30^\circ$, $60^\circ$, $90^\circ$; (c) $1:1:1$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Meena says, ``The angles of my quadrilateral are in the ratio $1:2:3:4$, and one of its angles is $100^\circ$.'' Can she be right? Give a reason.
+\begin{answerblock}
+\given Meena says the angles of her quadrilateral are in the ratio $1:2:3:4$ and one angle is $100^\circ$.
+\tofind whether she can be right, with a reason.\par
+The angles of a quadrilateral add up to $360^\circ$. $10$ parts; one part $=36^\circ$. Angles $36^\circ$, $72^\circ$, $108^\circ$, $144^\circ$. None of them is $100^\circ$. So she cannot be right.
+\answer No; the angles must be $36^\circ$, $72^\circ$, $108^\circ$ and $144^\circ$.
+\end{answerblock}
+
+\needspace{\ifteacher 30\else 6\fi\baselineskip}
+\item A triangular vegetable garden has a fence of total length $96$ m. Its sides are in the ratio $3:4:5$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the length of each side.
+\item Using the scale $1$ cm for $4$ m, find the length of each side on paper. Construct the triangle with your ruler and compass.
+\item Measure the largest angle of your triangle with a protractor. What do you find?
+\end{enumerate}
+\begin{answerblock}
+\given A triangular garden has fence length $96$ m; its sides are in the ratio $3:4:5$.
+\tofind (a) the length of each side; (b) the length of each side on paper at the scale $1$ cm for $4$ m; (c) the largest angle measured with a protractor.\par
+(a) $12$ parts; one part $=96\div12=8$ m. Sides $24$ m, $32$ m, $40$ m.\\
+(b) $24\div4=6$ cm, $32\div4=8$ cm, $40\div4=10$ cm.\\
+(c) About $90^\circ$: it is a right angle (opposite the $10$ cm side).
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) -- (2.4,0) -- (0,3.2) -- cycle;
+\draw (0.3,0) -- (0.3,0.3) -- (0,0.3);
+\node[below=3pt] at (1.2,0) {\small$6$ cm ($24$ m)};
+\node[left=3pt] at (0,1.6) {\small$8$ cm ($32$ m)};
+\node[right=6pt] at (1.2,1.6) {\small$10$ cm ($40$ m)};
+\end{tikzpicture}
+\end{center}
+\answer (a) $24$ m, $32$ m, $40$ m; (b) $6$ cm, $8$ cm, $10$ cm; (c) $90^\circ$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A rope $60$ cm long is cut into three pieces in the ratio $1:2:3$. Kavya wants to make a triangle with the three pieces.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the length of each piece.
+\item Can she make a triangle? Explain.
+\item Suggest another three-term ratio for cutting the same $60$ cm rope so that a triangle can be made. Find the lengths of the pieces for your ratio.
+\end{enumerate}
+\begin{answerblock}
+\given A rope $60$ cm long is cut into three pieces in the ratio $1:2:3$.
+\tofind (a) the length of each piece; (b) whether a triangle can be made; (c) another three-term ratio for which a triangle can be made, with the lengths of the pieces.\par
+(a) $6$ parts; one part $10$ cm: $10$ cm, $20$ cm, $30$ cm.\\
+(b) No. $10+20=30$, exactly equal to the longest piece, so the two short pieces lie flat along it; they do not make a triangle.\\
+(c) Many answers. Example: $3:4:5$ gives $15$ cm, $20$ cm, $25$ cm; $15+20=35$ is more than $25$, so a triangle can be made. (Any ratio in which the largest term is less than the sum of the other two works; for whole-cm pieces the number of parts must divide $60$.)
+\begin{center}
+\begin{tikzpicture}
+\draw[line width=0.8pt] (0,0) -- (6,0);
+\node[below=3pt] at (3,0) {\small$30$ cm};
+\draw (0,0) -- (2,0.2) -- (6,0);
+\fill (2,0.2) circle (1.2pt);
+\node[above=3pt] at (1,0.12) {\small$10$ cm};
+\node[above=3pt] at (4,0.12) {\small$20$ cm};
+\end{tikzpicture}
+\end{center}
+\answer (a) $10$, $20$, $30$ cm; (b) no; (c) for example $3:4:5$, pieces $15$, $20$, $25$ cm.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item At a school fair, the tickets cost \rupee20 for a child, \rupee50 for an adult and \rupee30 for a grandparent. The numbers of child, adult and grandparent tickets sold are in the ratio $5:3:2$. The fair collects \rupee15\,500 from tickets.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Think of the smallest group of tickets that follows the ratio: $5$ child, $3$ adult and $2$ grandparent tickets. How much money does one such group bring in?
+\item How many such groups were sold?
+\item How many tickets of each kind were sold?
+\end{enumerate}
+\begin{answerblock}
+\given Tickets cost \rupee20 for a child, \rupee50 for an adult and \rupee30 for a grandparent; child, adult and grandparent tickets are in the ratio $5:3:2$; the fair collects \rupee15\,500.
+\tofind (a) the money from one group of $5$ child, $3$ adult and $2$ grandparent tickets; (b) the number of such groups sold; (c) the number of tickets of each kind sold.\par
+(a) $5\times20+3\times50+2\times30=100+150+60=\text{\rupee}310$.\\
+(b) $15\,500\div310=50$ groups.\\
+(c) Child $5\times50=250$, adult $150$, grandparent $100$. Check: $250\times20+150\times50+100\times30=5000+7500+3000=15\,500$.
+\answer (a) \rupee310; (b) $50$; (c) $250$ child, $150$ adult, $100$ grandparent tickets.
+\end{answerblock}
+
+\end{enumerate}
+
+\end{document}
