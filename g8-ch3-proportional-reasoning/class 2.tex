@@ -22,8 +22,8 @@
 \definecolor{accent}{RGB}{38,52,70}
 \definecolor{panel}{RGB}{236,238,241}
 
-\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{.}{ }{}
-\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{.}{ }{}
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
 \theoremstyle{brand}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
@@ -44,7 +44,7 @@
 \newcommand{\nl}{\\[3pt]}
 \ifteacher
 \newenvironment{answerblock}
-  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers.}\par}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
   {\par\endgroup\medskip}
 \newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
 \else
@@ -66,7 +66,7 @@
   \colorbox{panel}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       \smallskip
-      {\small\textbf{Note for the teacher.}\ #1}
+      {\small\textbf{Note for the teacher:}\ #1}
       \smallskip}}
   \par\medskip}
 \else
@@ -108,10 +108,10 @@
 \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
 \smallskip
 {\small
-\textbf{Aims.} Students scale ratios with three or more terms. They divide a quantity in a given ratio by finding the value of one part. They use the angle sum of a triangle and of a quadrilateral, and the triangle inequality, with ratios.\par\smallskip
-\textbf{Before the class.} Students should know class 1 (ratio, simplest form, cross-multiplying), the angle sum of a triangle ($180^\circ$) and of a quadrilateral ($360^\circ$), and that any two sides of a triangle together are longer than the third side.\par\smallskip
-\textbf{How the class works.} Each section starts with a situation. Let students try it before you explain. The method of ``find one part first'' comes from their own work.\par\smallskip
-\textbf{Exercise.} Most questions are word problems. Questions 5, 6, 9, 10 and 12 ask students to work backwards. Questions 3, 7, 15 and 16 ask students to explain or find a mistake.\par}
+\textbf{Aims:} Students scale ratios with three or more terms. They divide a quantity in a given ratio by finding the value of one part. They use the angle sum of a triangle and of a quadrilateral, and the triangle inequality, with ratios.\par\smallskip
+\textbf{Before the class:} Students should know class 1 (ratio, simplest form, cross-multiplying), the angle sum of a triangle ($180^\circ$) and of a quadrilateral ($360^\circ$), and that any two sides of a triangle together are longer than the third side.\par\smallskip
+\textbf{How the class works:} Each section starts with a situation. Let students try it before you explain. The method of ``find one part first'' comes from their own work.\par\smallskip
+\textbf{Exercise:} Most questions are word problems. Questions 5, 6, 9, 10 and 12 ask students to work backwards. Questions 3, 7, 15 and 16 ask students to explain or find a mistake.\par}
 \smallskip}}
 \else
 \noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
@@ -255,7 +255,7 @@ Total parts $=24$. One part $=129\,600\div24=\text{\rupee}5400$. Books $=11\time
 \section*{3. Ratios in triangles and quadrilaterals}
 
 \medskip
-\noindent\textbf{Try this.} Cut three straws (or strips of paper) of lengths 10 cm, 1 cm and 7 cm. Try to make a triangle with them. Now try 6 cm, 8 cm and 10 cm. What do you notice?
+\noindent\textbf{Try this:} Cut three straws (or strips of paper) of lengths 10 cm, 1 cm and 7 cm. Try to make a triangle with them. Now try 6 cm, 8 cm and 10 cm. What do you notice?
 
 \begin{answerblock}
 10 cm, 1 cm, 7 cm: the two short pieces together (8 cm) are shorter than the long piece (10 cm), so the ends cannot meet. 6, 8, 10: it works, because each pair of sides together is longer than the third.

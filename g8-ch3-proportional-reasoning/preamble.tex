@@ -21,8 +21,8 @@
 \definecolor{accent}{RGB}{38,52,70}
 \definecolor{panel}{RGB}{236,238,241}
 
-\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{.}{ }{}
-\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{.}{ }{}
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
 \theoremstyle{brand}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
@@ -43,7 +43,7 @@
 \newcommand{\nl}{\\[3pt]}
 \ifteacher
 \newenvironment{answerblock}
-  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers.}\par}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
   {\par\endgroup\medskip}
 \newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
 \else
@@ -65,7 +65,7 @@
   \colorbox{panel}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       \smallskip
-      {\small\textbf{Note for the teacher.}\ #1}
+      {\small\textbf{Note for the teacher:}\ #1}
       \smallskip}}
   \par\medskip}
 \else
