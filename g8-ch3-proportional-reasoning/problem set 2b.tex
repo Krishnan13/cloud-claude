@@ -1,0 +1,301 @@
+\newif\ifteacher\teacherfalse
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\begin{document}
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent{\LARGE\bfseries Problem Set}\hfill{\large Date: \rule{3cm}{0.4pt}}\par
+\vspace{3pt}
+\noindent\rule{\linewidth}{0.6pt}\par
+
+\smallskip
+{\small\itshape These problems need more thinking. Draw a bar model or a rough diagram, try numbers, and check your answer against the story.\par}
+
+\ifteacher
+{\small\textcolor{muted}{Teacher's copy: Concepts assessed: equal ratios, changing a ratio by adding to one quantity, map scale, sharing in a given ratio, combining two ratios, ratios of fractions, angles and sides of triangles in a ratio. All problems are above textbook level. Problems 3, 8 and 9 are easiest with a bar model. Problems 4, 9 and 10 ask students to explain a claim or a puzzle.}\par}
+\fi
+
+\medskip
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=14pt, topsep=4pt]
+
+\needspace{6\baselineskip}
+\item Lemon drink in a jug has lemon juice and water in the ratio $1:5$. There is $1200$ mL of drink in the jug.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item How much lemon juice and how much water are in the jug?
+\item The drink is too sour for Kavin. How much water must he add so that the ratio becomes $1:7$?
+\item His sister likes it stronger. Starting again from the first jug, how much lemon juice must she add so that the ratio becomes $1:4$?
+\end{enumerate}
+\begin{answerblock}
+\given Lemon drink in a jug has lemon juice and water in the ratio $1:5$; there is $1200$ mL of drink in the jug.
+\tofind (a) the lemon juice and the water in the jug; (b) the water Kavin must add so that the ratio becomes $1:7$; (c) the lemon juice his sister must add, starting again from the first jug, so that the ratio becomes $1:4$.\par
+(a) $6$ parts; one part $=200$ mL. Juice $200$ mL, water $1000$ mL.\\
+(b) Juice stays $200$ mL. For $1:7$, water $=7\times200=1400$ mL. Add $1400-1000=400$ mL.\\
+(c) Water stays $1000$ mL. For $1:4$, juice $=1000\div4=250$ mL. Add $250-200=50$ mL.
+\answer (a) $200$ mL juice, $1000$ mL water; (b) $400$ mL of water; (c) $50$ mL of lemon juice.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Map A of Tamil Nadu has the scale $1:2\,000\,000$. Map B has the scale $1:3\,000\,000$. On map A, Chennai and Vellore are $6$ cm apart.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the real straight-line distance between Chennai and Vellore in km.
+\item How far apart are the two cities on map B?
+\item Map C says ``$1$ cm stands for $50$ km''. Write the scale of map C in the form $1:n$.
+\item On which of the three maps does Vellore town look the biggest, so that more of its roads can be shown? Give a reason.
+\end{enumerate}
+\begin{answerblock}
+\given Map A of Tamil Nadu has the scale $1:2\,000\,000$; map B has the scale $1:3\,000\,000$; on map A, Chennai and Vellore are $6$ cm apart.
+\tofind (a) the real straight-line distance between Chennai and Vellore in km; (b) the distance between the two cities on map B; (c) the scale of map C in the form $1:n$; (d) the map on which Vellore town looks the biggest, with a reason.\par
+(a) $1$ cm $=2\,000\,000$ cm $=20$ km. $6$ cm $=120$ km.\\
+(b) On map B, $1$ cm $=3\,000\,000$ cm $=30$ km. $120\div30=4$ cm.\\
+(c) $50$ km $=5\,000\,000$ cm, so $1:5\,000\,000$.\\
+(d) Map A. $1$ cm on it stands for the shortest real distance ($20$ km), so things are drawn largest and more detail fits.
+\answer (a) $120$ km; (b) $4$ cm; (c) $1:5\,000\,000$; (d) map A.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Now the ratio of Kavin's age to his father's age is $1:4$. After $12$ years, the ratio will be $1:2$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find their ages now. (Hint: the difference between their ages never changes.)
+\item After how many years from now will the ratio of their ages be $2:3$?
+\end{enumerate}
+\begin{answerblock}
+\given Now the ratio of Kavin's age to his father's age is $1:4$; after $12$ years the ratio will be $1:2$.
+\tofind (a) their ages now; (b) after how many years from now the ratio of their ages will be $2:3$.\par
+(a) Bar model: Kavin $1$ box, father $4$ boxes; difference $3$ boxes. After $12$ years the father is twice Kavin's age, so the difference equals Kavin's age then. $3$ boxes $=1$ box $+12$, so $2$ boxes $=12$, $1$ box $=6$. Kavin $6$, father $24$. Check: in $12$ years, $18:36=1:2$.\\
+(b) The difference is always $18$ years. For $2:3$ the difference is $1$ part, so $1$ part $=18$; Kavin $=36$, father $=54$. $36-6=30$ years from now.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\def\bw{1.0}
+\draw (0,1.4) rectangle (\bw,1.9);
+\node[anchor=east] at (-0.2,1.65) {Kavin};
+\foreach \i in {0,1,2,3}{\draw (\i*\bw,0.6) rectangle (\i*\bw+\bw,1.1);}
+\node[anchor=east] at (-0.2,0.85) {Father};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (\bw,0.45) -- (4*\bw,0.45) node[midway,below=8pt] {difference};
+\end{tikzpicture}
+\end{center}
+\answer (a) Kavin $6$ years, father $24$ years; (b) after $30$ years.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Jug A has $800$ mL of panakam with jaggery water and lemon juice in the ratio $3:1$. Jug B has $800$ mL of panakam with jaggery water and lemon juice in the ratio $5:3$. Both jugs are poured into one big vessel.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the ratio of jaggery water to lemon juice in the big vessel, in simplest form.
+\item Meena says, ``Just add the ratios: $(3+5):(1+3)=8:4=2:1$.'' Show that she is wrong, and explain where her thinking goes wrong.
+\item How much lemon juice must be added to the big vessel to make the ratio $2:1$?
+\end{enumerate}
+\begin{answerblock}
+\given Jug A has $800$ mL of panakam with jaggery water and lemon juice in the ratio $3:1$; jug B has $800$ mL of panakam with jaggery water and lemon juice in the ratio $5:3$; both jugs are poured into one big vessel.
+\tofind (a) the ratio of jaggery water to lemon juice in the big vessel, in simplest form; (b) a demonstration that Meena's way of adding the ratios is wrong, with an explanation of where her thinking goes wrong; (c) how much lemon juice must be added to the big vessel to make the ratio $2:1$.\par
+(a) A: $4$ parts of $200$ mL: jaggery water $600$, lemon $200$. B: $8$ parts of $100$ mL: jaggery water $500$, lemon $300$. Total $1100:500=11:5$.\\
+(b) $11:5$ is not $2:1$ ($11\times1=11$, $5\times2=10$). One part in jug A is $200$ mL but one part in jug B is $100$ mL. Ratio terms can be added only when the parts are the same size.\\
+(c) For $2:1$, lemon $=1100\div2=550$ mL. Add $550-500=50$ mL.
+\answer (a) $11:5$; (b) she is wrong; (c) $50$ mL.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item For a coconut sweet, Paati uses jaggery and coconut in the ratio $2:3$, and coconut and rice flour in the ratio $4:5$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Write the ratio jaggery : coconut : rice flour with whole numbers. (Hint: make the coconut number the same in both ratios.)
+\item She makes $700$ g of the mixture. How much of each does she use?
+\item Another day she has only $180$ g of coconut. How much jaggery and rice flour should she use with all of it?
+\end{enumerate}
+\begin{answerblock}
+\given For a coconut sweet, Paati uses jaggery and coconut in the ratio $2:3$, and coconut and rice flour in the ratio $4:5$.
+\tofind (a) the ratio jaggery : coconut : rice flour with whole numbers; (b) how much of each she uses in $700$ g of the mixture; (c) how much jaggery and rice flour she should use with $180$ g of coconut.\par
+(a) $2:3=8:12$ and $4:5=12:15$. So $8:12:15$.\\
+(b) $35$ parts; one part $=20$ g. Jaggery $160$ g, coconut $240$ g, rice flour $300$ g.\\
+(c) Coconut $12$ parts $=180$ g, one part $=15$ g. Jaggery $8\times15=120$ g, rice flour $15\times15=225$ g.
+\answer (a) $8:12:15$; (b) $160$ g, $240$ g, $300$ g; (c) $120$ g jaggery and $225$ g rice flour.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The angles of a triangle are in the ratio $2:3:4$.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the angles.
+\item Sanjay adds $20^\circ$ to the smallest angle and takes $20^\circ$ away from the largest angle. Is it still a triangle? What kind of triangle is it now?
+\item The angles of another triangle are in the ratio $2:3:x$. Find every whole number $x$ for which this triangle has a right angle.
+\end{enumerate}
+\begin{answerblock}
+\given The angles of a triangle are in the ratio $2:3:4$.
+\tofind (a) the angles; (b) whether it is still a triangle after Sanjay adds $20^\circ$ to the smallest angle and takes $20^\circ$ away from the largest, and what kind of triangle it is then; (c) every whole number $x$ for which a triangle with angles in the ratio $2:3:x$ has a right angle.\par
+(a) $9$ parts; one part $=20^\circ$. $40^\circ$, $60^\circ$, $80^\circ$.\\
+(b) $60^\circ$, $60^\circ$, $60^\circ$. Sum still $180^\circ$, so yes; equilateral.\\
+(c) A right angle is half of $180^\circ$, so the largest term must equal the sum of the other two. If $x$ is the largest: $x=2+3=5$ ($36^\circ$, $54^\circ$, $90^\circ$). If $3$ is the largest: $3=2+x$, so $x=1$ ($6$ parts, one part $30^\circ$: angles $60^\circ$, $90^\circ$, $30^\circ$). So $x=5$ or $x=1$.
+\answer (a) $40^\circ$, $60^\circ$, $80^\circ$; (b) yes, equilateral ($60^\circ$ each); (c) $x=1$ or $x=5$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The sides of a triangle are in the ratio $3:5:x$, where $x$ is a whole number.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find all the possible values of $x$. Explain.
+\item The triangle is isosceles, its perimeter is $66$ cm, and every side is a whole number of centimetres. Find the sides.
+\end{enumerate}
+\begin{answerblock}
+\given The sides of a triangle are in the ratio $3:5:x$, where $x$ is a whole number.
+\tofind (a) all the possible values of $x$, with an explanation; (b) the sides of the isosceles triangle with perimeter $66$ cm and every side a whole number of centimetres.\par
+(a) Any two sides together must be longer than the third. $3+5>x$ gives $x$ less than $8$. $3+x>5$ gives $x$ more than $2$. So $x=3,4,5,6$ or $7$.\\
+(b) Isosceles: $x=3$ or $x=5$. $x=3$: $11$ parts, one part $6$ cm: $18$, $30$, $18$ cm. $x=5$: $13$ parts, $66\div13$ is not a whole number. So $18$ cm, $30$ cm, $18$ cm. Check $18+18=36>30$.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw (0,0) -- (3,0) -- (1.5,1.0) -- cycle;
+\node[below=5pt] at (1.5,0) {$30$ cm};
+\node[above left=1pt] at (0.75,0.5) {$18$ cm};
+\node[above right=1pt] at (2.25,0.5) {$18$ cm};
+\end{tikzpicture}
+\end{center}
+\answer (a) $3,4,5,6,7$; (b) $18$ cm, $30$ cm, $18$ cm.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Asha, Banu and Charu have money in the ratio $2:3:5$. Charu gives \rupee300 to Asha. Now Asha and Charu have the same amount.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item How much did each sister have at first?
+\item Find the ratio of their money now, in simplest form.
+\end{enumerate}
+\begin{answerblock}
+\given Asha, Banu and Charu have money in the ratio $2:3:5$; Charu gives \rupee300 to Asha and then Asha and Charu have the same amount.
+\tofind (a) how much each sister had at first; (b) the ratio of their money now, in simplest form.\par
+(a) Bar model: Asha $2$ boxes, Charu $5$ boxes; difference $3$ boxes. After the gift, Charu has $300$ less and Asha $300$ more, so the gap of $3$ boxes is \rupee600. One box $=\text{\rupee}200$. Asha \rupee400, Banu \rupee600, Charu \rupee1000.\\
+(b) Asha $700$, Banu $600$, Charu $700$. $7:6:7$.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\def\bw{0.9}
+\foreach \i in {0,1}{\draw (\i*\bw,2.0) rectangle (\i*\bw+\bw,2.5);}
+\node[anchor=east] at (-0.2,2.25) {Asha};
+\foreach \i in {0,1,2}{\draw (\i*\bw,1.3) rectangle (\i*\bw+\bw,1.8);}
+\node[anchor=east] at (-0.2,1.55) {Banu};
+\foreach \i in {0,1,2,3,4}{\draw (\i*\bw,0.6) rectangle (\i*\bw+\bw,1.1);}
+\node[anchor=east] at (-0.2,0.85) {Charu};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (2*\bw,0.45) -- (5*\bw,0.45) node[midway,below=8pt] {\rupee600};
+\end{tikzpicture}
+\end{center}
+\answer (a) Asha \rupee400, Banu \rupee600, Charu \rupee1000; (b) $7:6:7$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Anu, Bala and Chitra start a small tailoring shop. Anu puts in \rupee6000 and Chitra puts in \rupee4000 at the start. Bala puts in \rupee8000, but only $3$ months later. After one year the shop makes a profit of \rupee12\,000.
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Bala says, ``I put in the most money, so I should get the biggest share.'' Why is this not fair to the others?
+\item Count \rupee1000 kept in the shop for one month as $1$ unit of help. How many units did each person give?
+\item Share the profit in the ratio of these units.
+\end{enumerate}
+\begin{answerblock}
+\given Anu, Bala and Chitra start a small tailoring shop; Anu puts in \rupee6000 and Chitra \rupee4000 at the start; Bala puts in \rupee8000 but only $3$ months later; after one year the profit is \rupee12\,000.
+\tofind (a) why Bala's claim that he should get the biggest share is not fair to the others; (b) the units of help each person gave, counting \rupee1000 kept in the shop for one month as $1$ unit; (c) the share of the profit in the ratio of these units.\par
+(a) Bala's money was in the shop for only $9$ months; the others' money worked for all $12$ months. Time also matters.\\
+(b) Anu $6\times12=72$, Bala $8\times9=72$, Chitra $4\times12=48$ units.\\
+(c) $72:72:48=3:3:2$. $8$ parts; one part $=\text{\rupee}1500$. Anu \rupee4500, Bala \rupee4500, Chitra \rupee3000.
+\answer (a) his money worked for fewer months; (b) $72$, $72$, $48$ units; (c) Anu \rupee4500, Bala \rupee4500, Chitra \rupee3000.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item An old farmer leaves $17$ goats to his three sons: half to the eldest, one-third to the second and one-ninth to the youngest. The sons cannot share them, so a wise neighbour lends them her own goat. Now there are $18$ goats. The eldest takes half ($9$), the second takes one-third ($6$) and the youngest takes one-ninth ($2$). One goat is left over, and the neighbour takes her goat back!
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Why could the sons not share the $17$ goats as the farmer said?
+\item Write the ratio $\dfrac{1}{2}:\dfrac{1}{3}:\dfrac{1}{9}$ with whole numbers in simplest form.
+\item Share $17$ goats in this ratio. What do you notice?
+\item Explain the trick: why was one goat left over?
+\end{enumerate}
+\begin{answerblock}
+\given An old farmer leaves $17$ goats to his three sons: half to the eldest, one-third to the second and one-ninth to the youngest; a neighbour lends them one goat so there are $18$, the eldest takes $9$, the second takes $6$ and the youngest takes $2$, one goat is left over, and the neighbour takes her goat back.
+\tofind (a) why the sons could not share the $17$ goats as the farmer said; (b) the ratio $\tfrac{1}{2}:\tfrac{1}{3}:\tfrac{1}{9}$ with whole numbers in simplest form; (c) the share of $17$ goats in this ratio, and what you notice; (d) why one goat was left over.\par
+(a) Half of $17$ is $8$ and a half; a goat cannot be cut.\\
+(b) Multiply each by $18$: $9:6:2$.\\
+(c) $17$ parts; one part $=1$ goat: $9$, $6$ and $2$. These are exactly the neighbour's shares.\\
+(d) \[\dfrac{1}{2}+\dfrac{1}{3}+\dfrac{1}{9}=\dfrac{9}{18}+\dfrac{6}{18}+\dfrac{2}{18}=\dfrac{17}{18},\]
+not the whole. The farmer's fractions do not use up all the goats. Sharing in the ratio $9:6:2$ uses all $17$.
+\answer (a) $17$ is not divisible by $2$, $3$ or $9$; (b) $9:6:2$; (c) $9$, $6$, $2$ goats, the same as the neighbour's way; (d) the fractions add up to only $\tfrac{17}{18}$.
+\end{answerblock}
+
+\end{enumerate}
+
+\end{document}
