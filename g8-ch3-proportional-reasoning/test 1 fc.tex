@@ -1,0 +1,311 @@
+\newif\ifteacher\teachertrue
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\newcommand{\mk}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill\textbf{[#1]}}
+\begin{document}
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent{\LARGE\bfseries Test 1}\hfill{\large Maximum marks: 25}\par
+\vspace{3pt}
+\noindent Name: \rule{6cm}{0.4pt}\hfill Date: \rule{3cm}{0.4pt}\par
+\vspace{3pt}
+\noindent\rule{\linewidth}{0.6pt}\par
+
+\smallskip
+{\small\itshape Answer all questions. Show your working. Draw a bar model or a rough figure wherever it helps. Marks are shown in brackets.\par}
+
+\ifteacher
+\medskip
+\begingroup\small\color{muted}
+\textbf{Paper design:}\par\smallskip
+\begin{tabularx}{\linewidth}{@{}c c X@{}}
+\toprule
+Q & Marks & Concepts assessed\\
+\midrule
+1 & 2 & same units, simplest form, ratio versus fraction of a whole\\
+2 & 2 & proportional ratios (multiplicative, not additive)\\
+3 & 2 & sharing in a three-term ratio, working back from a difference\\
+4 & 3 & map scale $1:n$, both directions, comparing scales\\
+5 & 3 & angles of a triangle in a ratio; equal ratios\\
+6 & 3 & sides in a ratio; triangle inequality\\
+7 & 3 & sharing fairly in a ratio; judging a claim\\
+8 & 3 & combining two ratios into one; sharing a total\\
+9 & 4 & before-and-after ratio with a fixed total; whether a ratio is possible\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+Questions 1--3 are approachable; questions 7--9 are the most demanding.\par
+\endgroup
+\fi
+
+\medskip
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=14pt, topsep=4pt]
+
+\needspace{6\baselineskip}
+\item In one day, Kavin spends 1 hour 30 minutes on his phone and 7 hours 30 minutes sleeping.\mk{2}
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Write the ratio of his phone time to his sleep time in simplest form.
+\item Kavin says, ``So my phone time is one-fifth of my day.'' Is he right? Explain.
+\end{enumerate}
+\begin{answerblock}
+\given phone time 1 hour 30 minutes and sleep time 7 hours 30 minutes in one day.
+\tofind (a) the ratio of phone time to sleep time in simplest form; (b) whether phone time is one-fifth of the day.\par
+(a) Same unit: $90$ min and $450$ min. $90:450=1:5$.\\
+(b) No. $1:5$ compares phone time with sleep time, not with the whole day. A day has $24$ h $=1440$ min, and $90:1440=1:16$. Phone time is one-sixteenth of his day.
+\answer (a) $1:5$; (b) no, it is one-sixteenth of the day.
+\textit{Marking:} (a) $1$ mark ($0$ if units not made the same). (b) $1$ mark for ``no'' with the comparison to the whole day.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Divya checks whether $6:8$ and $15:20$ are proportional. She writes: ``From 6 to 15 is 9 more, but from 8 to 20 is 12 more. The jumps are different, so they are not proportional.'' Find the mistake in Divya's thinking and give the correct conclusion with a check.\mk{2}
+\begin{answerblock}
+\given Divya checks whether $6:8$ and $15:20$ are proportional.
+\tofind the mistake in her thinking and the correct conclusion with a check.\par
+Ratios compare by multiplying, not by adding; she looked at differences. Check: cross-multiply $6\times20=120$ and $8\times15=120$; equal. (Or $6:8=3:4$ and $15:20=3:4$.) So they are proportional.
+\answer they are proportional.
+\textit{Marking:} $1$ mark for naming the mistake (adding instead of multiplying), $1$ mark for the correct check and conclusion.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A ribbon is cut into three pieces whose lengths are in the ratio $3:4:5$. The longest piece is $18$ cm longer than the shortest piece. How long was the ribbon?\mk{2}
+\begin{answerblock}
+\given three pieces of a ribbon in the ratio $3:4:5$; the longest piece is $18$ cm longer than the shortest.
+\tofind the original length of the ribbon.\par
+Longest $-$ shortest $=5-3=2$ parts $=18$ cm, so one part $=9$ cm. Total $=3+4+5=12$ parts $=12\times9=108$ cm.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\def\bw{0.7}
+\node[anchor=east] at (-0.2,2.35) {shortest};
+\foreach \i in {0,1,2}{\draw (\i*\bw,2.1) rectangle (\i*\bw+\bw,2.6);}
+\node[anchor=east] at (-0.2,1.65) {middle};
+\foreach \i in {0,1,2,3}{\draw (\i*\bw,1.4) rectangle (\i*\bw+\bw,1.9);}
+\node[anchor=east] at (-0.2,0.95) {longest};
+\foreach \i in {0,1,2,3,4}{\draw (\i*\bw,0.7) rectangle (\i*\bw+\bw,1.2);}
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (3*\bw,0.55) -- (5*\bw,0.55) node[midway,below=8pt] {$18$ cm};
+\end{tikzpicture}
+\end{center}
+\answer $108$ cm.
+\textit{Marking:} $1$ mark for one part $=9$ cm, $1$ mark for $108$ cm.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item On a district map, Madurai and Dindigul are $6$ cm apart. The real straight-line distance between them is $60$ km.\mk{3}
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the scale of the map in the form $1:n$.
+\item Theni is $70$ km from Madurai. How far apart are Madurai and Theni on this map?
+\item On a second map, Madurai and Dindigul are only $4$ cm apart. Find the scale of the second map. On which of the two maps do the towns and roads look bigger?
+\end{enumerate}
+\begin{answerblock}
+\given Madurai and Dindigul are $6$ cm apart on a map; the real distance is $60$ km.
+\tofind (a) the scale $1:n$; (b) the map distance from Madurai to Theni ($70$ km); (c) the scale of the second map and on which map things look bigger.\par
+(a) $60$ km $=6\,000\,000$ cm. $6:6\,000\,000=1:1\,000\,000$.\\
+(b) $1$ cm stands for $10$ km, so $70$ km is $7$ cm.\\
+(c) $4$ cm stands for $60$ km, so $1$ cm stands for $15$ km $=1\,500\,000$ cm: scale $1:1\,500\,000$. On the first map $1$ cm stands for less ground ($10$ km), so things look bigger there.
+\answer (a) $1:1\,000\,000$; (b) $7$ cm; (c) $1:1\,500\,000$; the first map.
+\textit{Marking:} $1$ mark each for (a), (b), (c) (scale and choice both needed in (c)).
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The angles of a triangle are in the ratio $1:3:5$.\mk{3}
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the three angles.
+\item Is the triangle acute-angled, right-angled or obtuse-angled? Give a reason.
+\item Meena says, ``If the ratio were $2:6:10$ instead, every angle would be twice as big.'' Is she right? Explain.
+\end{enumerate}
+\begin{answerblock}
+\given the angles of a triangle are in the ratio $1:3:5$.
+\tofind (a) the three angles; (b) whether it is acute-, right- or obtuse-angled, with a reason; (c) whether the angles double if the ratio is $2:6:10$.\par
+(a) $9$ parts $=180^\circ$, one part $=20^\circ$. Angles $20^\circ$, $60^\circ$, $100^\circ$.\\
+(b) Obtuse-angled, because one angle ($100^\circ$) is more than $90^\circ$.\\
+(c) No. $2:6:10=1:3:5$, the same ratio; the angles still add up to $180^\circ$, so they are the same: $20^\circ$, $60^\circ$, $100^\circ$. ($18$ parts, one part $=10^\circ$.)
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (4.13,1.5);
+\draw (A) -- (B) -- (C) -- cycle;
+\node at (1.15,0.2) {$20^\circ$};
+\node at (4.45,0.32) {$60^\circ$};
+\node[above=2pt] at (C) {$100^\circ$};
+\end{tikzpicture}
+\end{center}
+\answer (a) $20^\circ$, $60^\circ$, $100^\circ$; (b) obtuse-angled; (c) no, the angles stay the same.
+\textit{Marking:} $1$ mark each.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The sides of a triangle are in the ratio $2:3:4$. The longest side is $10$ cm longer than the shortest side.\mk{3}
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Find the three sides and the perimeter.
+\item Ravi says, ``With the same perimeter, I can make a triangle with sides in the ratio $1:2:6$.'' Is he right? Show your working.
+\end{enumerate}
+\begin{answerblock}
+\given the sides of a triangle are in the ratio $2:3:4$; the longest side is $10$ cm longer than the shortest.
+\tofind (a) the three sides and the perimeter; (b) whether a triangle with the same perimeter can have sides in the ratio $1:2:6$.\par
+(a) $4-2=2$ parts $=10$ cm, one part $=5$ cm. Sides $10$ cm, $15$ cm, $20$ cm. Perimeter $45$ cm.\\
+(b) $1+2+6=9$ parts, $45\div9=5$ cm. Sides $5$ cm, $10$ cm, $30$ cm. But $5+10=15$ is less than $30$: the two shorter sides cannot meet. He is not right.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (1.375,1.45);
+\draw (A) -- (B) -- (C) -- cycle;
+\node[below=3pt] at (2,0) {$20$ cm};
+\node[above left=1pt] at (0.69,0.73) {$10$ cm};
+\node[above right=1pt] at (2.69,0.73) {$15$ cm};
+\end{tikzpicture}
+\end{center}
+\answer (a) $10$ cm, $15$ cm, $20$ cm; perimeter $45$ cm; (b) no.
+\textit{Marking:} (a) $2$ marks ($1$ for one part $=5$ cm, $1$ for sides and perimeter). (b) $1$ mark for the sides and the reason.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Arun, Banu and Charan put in \rupee150, \rupee200 and \rupee250 to buy a cricket kit for \rupee600. At the end of the season they sell the kit for \rupee480.\mk{3}
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item They share the \rupee480 in the ratio of the money each put in. Find each person's share.
+\item Banu says, ``We lost \rupee120. Each of us should lose the same amount, \rupee40.'' Find what each would then get. Is Banu's way fair to Arun? Explain.
+\end{enumerate}
+\begin{answerblock}
+\given Arun, Banu and Charan put in \rupee150, \rupee200 and \rupee250 to buy a cricket kit for \rupee600; they sell it for \rupee480.
+\tofind (a) each person's share of \rupee480 in the ratio of the money put in; (b) what each would get if each lost the same \rupee40, and whether Banu's way is fair to Arun.\par
+(a) $150:200:250=3:4:5$. $12$ parts, one part $=480\div12=\text{\rupee}40$. Arun \rupee120, Banu \rupee160, Charan \rupee200.\\
+(b) Arun $150-40=\text{\rupee}110$, Banu \rupee160, Charan \rupee210. Not fair to Arun: he put in the least, so his share of the loss should be the least. In (a) the losses are \rupee30, \rupee40, \rupee50, in the same ratio $3:4:5$. Banu's way makes Arun lose \rupee10 more, and Charan \rupee10 less.
+\answer (a) Arun \rupee120, Banu \rupee160, Charan \rupee200; (b) \rupee110, \rupee160, \rupee210; not fair to Arun.
+\textit{Marking:} (a) $2$ marks ($1$ for $3:4:5$ and one part, $1$ for the shares). (b) $1$ mark for the amounts with a correct reason.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A shop's stock of grain has rice and wheat in the ratio $3:4$, and wheat and ragi in the ratio $6:5$, by weight.\mk{3}
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item Write the ratio rice : wheat : ragi with whole numbers. (Hint: make the wheat number the same in both ratios.)
+\item The shop has $620$ kg of grain in all (rice, wheat and ragi only). How much ragi does it have?
+\end{enumerate}
+\begin{answerblock}
+\given rice : wheat $=3:4$ and wheat : ragi $=6:5$ by weight.
+\tofind (a) the ratio rice : wheat : ragi with whole numbers; (b) the amount of ragi in $620$ kg of grain.\par
+(a) $3:4=9:12$ and $6:5=12:10$. So $9:12:10$.\\
+(b) $31$ parts, one part $=620\div31=20$ kg. Ragi $=10\times20=200$ kg.
+\answer (a) $9:12:10$; (b) $200$ kg.
+\textit{Marking:} (a) $2$ marks ($1$ for making the wheat terms equal, $1$ for the ratio). (b) $1$ mark.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A school library has two shelves, A and B. The numbers of books on shelf A and shelf B are in the ratio $5:3$. The librarian moves $12$ books from shelf A to shelf B. Now both shelves have the same number of books. (Books are only moved between the two shelves; none are added or taken away.)\mk{4}
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt, topsep=3pt]
+\item How many books were on each shelf at first?
+\item After this move, how many more books must be moved from shelf A to shelf B so that the ratio A : B becomes $3:5$?
+\item Still moving books only between the two shelves, can they ever be in the ratio $2:3$? Explain.
+\end{enumerate}
+\begin{answerblock}
+\given shelves A and B hold books in the ratio $5:3$; $12$ books move from A to B, after which both shelves are equal.
+\tofind (a) the books on each shelf at first; (b) how many more books move from A to B for the ratio $3:5$; (c) whether the ratio $2:3$ is ever possible by moving books between the shelves.\par
+(a) Total $8$ parts. Equal shelves have $4$ parts each, so moving $12$ books moved $1$ part: one part $=12$. A $=60$, B $=36$ (check: $48$ and $48$).\\
+(b) Total $96$. For $3:5$, $8$ parts of $12$: A $=36$, B $=60$. From $48$, move $48-36=12$ more books.\\
+(c) No. The total stays $96$. For $2:3$ the total must be $5$ equal parts, but $96\div5$ is not a whole number.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\def\bw{0.7}
+\node[anchor=east] at (-0.2,1.65) {A};
+\foreach \i in {0,1,2,3,4}{\draw (\i*\bw,1.4) rectangle (\i*\bw+\bw,1.9);}
+\node[anchor=east] at (-0.2,0.95) {B};
+\foreach \i in {0,1,2}{\draw (\i*\bw,0.7) rectangle (\i*\bw+\bw,1.2);}
+\draw[decorate,decoration={brace,amplitude=4pt},thick] (4*\bw,2.0) -- (5*\bw,2.0) node[midway,above=6pt] {$1$ box $=12$ books moved};
+\node[anchor=west] at (5.4*\bw,1.3) {after the move: $4$ boxes each};
+\end{tikzpicture}
+\end{center}
+\answer (a) A $60$, B $36$; (b) $12$ more books; (c) no, $96$ cannot be split into $5$ equal whole parts.
+\textit{Marking:} (a) $2$ marks ($1$ for one part $=12$ with reason, $1$ for both numbers). (b) $1$ mark. (c) $1$ mark for ``no'' with the divisibility reason.
+\end{answerblock}
+
+\end{enumerate}
+
+\end{document}
