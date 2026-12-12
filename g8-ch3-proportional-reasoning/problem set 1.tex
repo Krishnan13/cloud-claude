@@ -89,9 +89,15 @@
 \newcommand{\given}{\par\noindent\textbf{Given:}\ }
 \newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
 \newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
 \begin{document}
 
-\noindent{\LARGE\bfseries Problem Set}\hfill{\large Date: \rule{3cm}{0.4pt}}\par
+\noindent{\LARGE\bfseries Problem Set 1}\hfill{\large Date: \rule{3cm}{0.4pt}}\par
 \vspace{3pt}
 \noindent\rule{\linewidth}{0.6pt}\par
 
@@ -115,8 +121,8 @@
 \begin{answerblock}
 \given school day $=6$ h $=360$ min; assembly $=20$ min.
 \tofind (a) the ratio of the assembly time to the length of the school day in simplest form; (b) the length of the lunch break in minutes.\par
-(a) $6$ h $=360$ min (same unit). $20:360$, HCF $20$, so $1:18$.\\
-(b) $1:9::x:360$, so $9x=360$, $x=40$ min.
+\textbf{(a)}\ $6$ h $=360$ min (same unit). $20:360$, HCF $20$, so $1:18$.\\
+\textbf{(b)}\ $1:9::x:360$, so $9x=360$, $x=40$ min.
 \answer (a) $1:18$; (b) $40$ minutes.
 \end{answerblock}
 
@@ -129,8 +135,8 @@
 \begin{answerblock}
 \given $6$ people use $300$ g of rava and $600$ mL of water.
 \tofind (a) the rava and water needed for $10$ people; (b) the most people that $1$ kg of rava can feed.\par
-(a) $6:10::300:x$, $6x=3\,000$, $x=500$ g rava. Water is twice the rava ($600:300=2:1$), so $1\,000$ mL.\\
-(b) $1$ kg $=1\,000$ g. $6:y::300:1\,000$, $300y=6\,000$, $y=20$ people.
+\textbf{(a)}\ $6:10::300:x$, $6x=3\,000$, $x=500$ g rava. Water is twice the rava ($600:300=2:1$), so $1\,000$ mL.\\
+\textbf{(b)}\ Change kg to g: $1$ kg $=1\,000$ g. Then $6:y::300:1\,000$, $300y=6\,000$, $y=20$ people.
 \answer (a) $500$ g rava and $1\,000$ mL water; (b) $20$ people.
 \end{answerblock}
 
@@ -143,8 +149,8 @@
 \begin{answerblock}
 \given Shop A: $3$ notebooks for \rupee48, $5$ for \rupee80; shop B: $4$ for \rupee60.
 \tofind (a) whether the numbers of notebooks and their prices in shop A are in proportion; (b) the cost of $12$ notebooks in each shop and the cheaper shop.\par
-(a) $3:5$ and $48:80$. Cross-multiply: $3\times80=240$ and $5\times48=240$. Equal, so yes.\\
-(b) Shop A: $3:12::48:x$, $3x=576$, $x=\text{\rupee}192$. Shop B: $4:12::60:y$, $4y=720$, $y=\text{\rupee}180$. Shop B is cheaper by $\text{\rupee}12$.
+\textbf{(a)}\ $3:5$ and $48:80$. Cross-multiply: $3\times80=240$ and $5\times48=240$. Equal, so yes.\\
+\textbf{(b)}\ For shop A, $3:12::48:x$, $3x=576$, $x=\text{\rupee}192$. For shop B, $4:12::60:y$, $4y=720$, $y=\text{\rupee}180$. Shop B is cheaper by $\text{\rupee}12$.
 \answer (a) yes, they are in proportion; (b) shop A \rupee192, shop B \rupee180; shop B is cheaper by \rupee12.
 \end{answerblock}
 
@@ -158,9 +164,9 @@
 \begin{answerblock}
 \given the length and width of the flag are in the ratio $3:2$.
 \tofind (a) the width for a length of $90$ cm; (b) whether a $50$ cm by $30$ cm flag has the correct shape; (c) the length for a width of $30$ cm.\par
-(a) $3:2::90:w$, $3w=180$, $w=60$ cm.\\
-(b) $50:30=5:3$, not $3:2$ (check: $3\times30=90$, $2\times50=100$, not equal). No.\\
-(c) $3:2::l:30$, $2l=90$, $l=45$ cm.
+\textbf{(a)}\ $3:2::90:w$, $3w=180$, $w=60$ cm.\\
+\textbf{(b)}\ $50:30=5:3$, not $3:2$ (check: $3\times30=90$, $2\times50=100$, not equal). No.\\
+\textbf{(c)}\ $3:2::l:30$, $2l=90$, $l=45$ cm.
 \answer (a) $60$ cm; (b) no; (c) $45$ cm.
 \end{answerblock}
 \ifteacher
@@ -186,9 +192,9 @@
 \begin{answerblock}
 \given Anitha is $12$ years old; Ajay is $8$ years old.
 \tofind (a) the ratio of Anitha's age to Ajay's age; (b) whether the ratio stays the same after $4$ years; (c) whether the ratio of their ages can ever be $1:1$.\par
-(a) $12:8=3:2$.\\
-(b) In $4$ years: $16:12=4:3$, not $3:2$. He is wrong. Adding the same number to both terms changes a ratio; only multiplying or dividing both terms keeps it.\\
-(c) No. Anitha is always $4$ years older, so her age is always more than Ajay's. Their ages can never be equal.
+\textbf{(a)}\ $12:8=3:2$.\\
+\textbf{(b)}\ In $4$ years the ages are $16$ and $12$, and $16:12=4:3$, not $3:2$. He is wrong. Adding the same number to both terms changes a ratio; only multiplying or dividing both terms keeps it.\\
+\textbf{(c)}\ No. Anitha is always $4$ years older, so her age is always more than Ajay's. Their ages can never be equal.
 \answer (a) $3:2$; (b) no; (c) no, their ages can never be equal.
 \end{answerblock}
 
@@ -201,8 +207,8 @@
 \begin{answerblock}
 \given milk : rice $=3:1$; Leela uses $4$ cups of rice.
 \tofind (a) the mistake in Leela's thinking; (b) the milk she really needs.\par
-(a) She added the same amount instead of keeping the ratio. The ratio of milk to rice must stay $3:1$.\\
-(b) $3:1::m:4$, $m=12$ cups. (Her mix $6:4=3:2$ would be too thick.)
+\textbf{(a)}\ She added the same amount instead of keeping the ratio. The ratio of milk to rice must stay $3:1$.\\
+\textbf{(b)}\ $3:1::m:4$, $m=12$ cups. (Her mix $6:4=3:2$ would be too thick.)
 \answer (a) she added the same amount instead of keeping the ratio; (b) $12$ cups.
 \end{answerblock}
 
@@ -216,9 +222,9 @@
 \begin{answerblock}
 \given Meena scored $12$ baskets from $20$ shots; Divya scored $15$ baskets from $30$ shots.
 \tofind (a) each ratio of baskets to shots in simplest form; (b) the baskets each would score from $60$ shots; (c) whether Divya is right.\par
-(a) Meena $12:20=3:5$. Divya $15:30=1:2$.\\
-(b) Meena: $3:5::x:60$, $x=36$. Divya: $1:2::y:60$, $y=30$.\\
-(c) No. For the same number of shots, Meena scores more. Divya scored more baskets only because she took more shots.
+\textbf{(a)}\ Meena $12:20=3:5$. Divya $15:30=1:2$.\\
+\textbf{(b)}\ For Meena, $3:5::x:60$, so $x=36$. For Divya, $1:2::y:60$, so $y=30$.\\
+\textbf{(c)}\ No. For the same number of shots, Meena scores more. Divya scored more baskets only because she took more shots.
 \answer (a) Meena $3:5$, Divya $1:2$; (b) Meena $36$, Divya $30$; (c) no.
 \end{answerblock}
 
@@ -231,8 +237,8 @@
 \begin{answerblock}
 \given Arjun mixes white : blue $=3:2$; his brother mixes $5$ white with $4$ blue.
 \tofind (a) the blue tins for $15$ white tins; (b) whose paint is a darker blue.\par
-(a) $3:2::15:b$, $3b=30$, $b=10$ tins.\\
-(b) Make the white paint the same: Arjun $3:2=15:10$; brother $5:4=15:12$. With $15$ tins of white, the brother uses $12$ tins of blue and Arjun uses $10$. The brother's paint is darker.
+\textbf{(a)}\ $3:2::15:b$, $3b=30$, $b=10$ tins.\\
+\textbf{(b)}\ Make the white paint the same: Arjun $3:2=15:10$; brother $5:4=15:12$. With $15$ tins of white, the brother uses $12$ tins of blue and Arjun uses $10$. The brother's paint is darker.
 \answer (a) $10$ tins; (b) the brother's paint is darker.
 \end{answerblock}
 
@@ -245,8 +251,8 @@
 \begin{answerblock}
 \given scale $1:40$; toy length $30$ cm; real height $3$ m $20$ cm.
 \tofind (a) the real length in metres; (b) the toy height.\par
-(a) $1:40::30:L$, $L=1\,200$ cm $=12$ m.\\
-(b) $3$ m $20$ cm $=320$ cm. $1:40::h:320$, $40h=320$, $h=8$ cm.
+\textbf{(a)}\ $1:40::30:L$, $L=1\,200$ cm $=12$ m.\\
+\textbf{(b)}\ $3$ m $20$ cm $=320$ cm. $1:40::h:320$, $40h=320$, $h=8$ cm.
 \answer (a) $12$ m; (b) $8$ cm.
 \end{answerblock}
 
@@ -260,9 +266,9 @@
 \begin{answerblock}
 \given scale $1:1\,000\,000$; map distance $5$ cm; road distance $86$ km.
 \tofind (a) the straight-line distance; (b) why the road distance is more; (c) the map segment for $25$ km.\par
-(a) $1$ cm $=1\,000\,000$ cm $=10$ km. So $5$ cm $=50$ km.\\
-(b) The road climbs the hills and bends many times; the straight line is the shortest path.\\
-(c) $\dfrac{25}{10}=2.5$ cm; the segment is drawn below.
+\textbf{(a)}\ $1$ cm $=1\,000\,000$ cm $=10$ km. So $5$ cm $=50$ km.\\
+\textbf{(b)}\ The road climbs the hills and bends many times; the straight line is the shortest path.\\
+\textbf{(c)}\ $\dfrac{25}{10}=2.5$ cm; the segment is drawn below.
 \answer (a) $50$ km; (b) the straight line is the shortest path; (c) $2.5$ cm.
 \end{answerblock}
 \ifteacher
@@ -286,9 +292,9 @@
 \begin{answerblock}
 \given playground $120$ m by $80$ m; scale $1:2\,000$.
 \tofind (a) the length and width on the plan; (b) the plan; (c) the track length on the plan.\par
-(a) $1$ cm on the plan $=2\,000$ cm $=20$ m. Length $\dfrac{120}{20}=6$ cm, width $\dfrac{80}{20}=4$ cm.\\
-(b) The plan is the $6$ cm by $4$ cm rectangle drawn below.\\
-(c) $\dfrac{100}{20}=5$ cm.
+\textbf{(a)}\ $1$ cm on the plan $=2\,000$ cm $=20$ m. Length $\dfrac{120}{20}=6$ cm, width $\dfrac{80}{20}=4$ cm.\\
+\textbf{(b)}\ The plan is the $6$ cm by $4$ cm rectangle drawn below.\\
+\textbf{(c)}\ $\dfrac{100}{20}=5$ cm.
 \answer (a) $6$ cm by $4$ cm; (b) the plan drawn below; (c) $5$ cm.
 \end{answerblock}
 \ifteacher
@@ -313,9 +319,9 @@
 \begin{answerblock}
 \given girls : boys $=3:4$; $6$ more girls get in; then girls $=$ boys.
 \tofind (a) a bar model before the stop; (b) the number of boys; (c) the number of students after the stop.\par
-(a) Girls: $3$ equal boxes; boys: $4$ equal boxes of the same size.\\
-(b) After $6$ girls get in, girls $=$ boys, so $6$ girls fill the one extra box: $1$ box $=6$. Boys $=4\times6=24$. (Before: girls $18$.)\\
-(c) $24+24=48$.
+\textbf{(a)}\ Girls: $3$ equal boxes; boys: $4$ equal boxes of the same size.\\
+\textbf{(b)}\ After $6$ girls get in, girls $=$ boys, so $6$ girls fill the one extra box: $1$ box $=6$. Boys $=4\times6=24$. (Before: girls $18$.)\\
+\textbf{(c)}\ $24+24=48$.
 \answer (a) bar model below; (b) $24$ boys; (c) $48$ students.
 \end{answerblock}
 \ifteacher

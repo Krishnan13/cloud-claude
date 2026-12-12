@@ -89,6 +89,12 @@
 \newcommand{\given}{\par\noindent\textbf{Given:}\ }
 \newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
 \newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
 \begin{document}
 \usetikzlibrary{decorations.pathreplacing}
 
@@ -164,7 +170,7 @@ C (Chitra) & 4 spoons & 10 glasses\\
 \begin{answerblock}
 \ans{(b)} A: $30$ glasses $=6\times5$ glasses, so $6\times2=12$ spoons. B: $30=5\times6$, so $5\times3=15$ spoons. C: $30=3\times10$, so $3\times4=12$ spoons.
 \ans{(c)} B is the strongest (15 spoons for 30 glasses). A and C taste the same (12 spoons each).
-\ans{(d)} No. A and B have the same difference (3) but different tastes. The difference does not decide the taste; the comparison by division does: $2:5$ and $3:6$ are not equal.
+\ans{(d)} No. A and B have the same difference (3) but different tastes. The difference does not decide the taste; the comparison by division does, and the ratios $2:5$ and $3:6$ are not equal.
 \end{answerblock}
 
 \facilitatornote{Let students argue about (a) before they calculate. The key point of the part: we compare quantities like these by division, not by subtraction.}
@@ -173,7 +179,7 @@ Making the amount of water the same (30 glasses) let us compare fairly. We multi
 
 \section*{2. Ratio}
 
-In jug A there are 2 spoons of syrup for 5 glasses of water. We write this as $2:5$ and read it ``2 to 5''. This is the \textbf{ratio} of syrup to water. A ratio compares two quantities of the same kind by division: $2:5$ means the same as the fraction $\dfrac{2}{5}$.
+In jug A there are 2 spoons of syrup for 5 glasses of water. We write this as $2:5$ and read it ``2 to 5''. This is the \textbf{ratio} of syrup to water. A ratio compares two quantities of the same kind by division. The ratio $2:5$ means the same as the fraction $\dfrac{2}{5}$.
 
 In Section 1, multiplying both numbers by 6 changed $2:5$ into $12:30$, and the taste stayed the same. Dividing both numbers by the same number also keeps the ratio the same. So we can write any ratio with the smallest possible whole numbers: divide both numbers by their HCF. This is the ratio in its \textbf{simplest form}.
 
@@ -186,7 +192,7 @@ HCF of 75 and 125 is 25 ($75=3\times25$, $125=5\times25$).
 \[ 75:125=\dfrac{75}{125}=\dfrac{75\div25}{125\div25}=\dfrac{3}{5}=3:5. \]
 (Reason: dividing both terms by the same number keeps the ratio.)
 
-\answer $3:5$.
+\answer the ratio is $3:5$.
 \end{example}
 
 \begin{example}
@@ -211,16 +217,16 @@ The daily pocket money of Ravi and Sita is \rupee60 and \rupee75. Find the ratio
 HCF of 60 and 75 $=15$.\quad $60:75=(60\div15):(75\div15)=4:5$.\\
 The bar model shows it: Ravi has 4 equal parts of \rupee15 and Sita has 5.
 
-\answer $4:5$.
+\answer the ratio is $4:5$.
 \end{example}
 
 
 \begin{example}
 Express each ratio in its simplest form:
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
-\item $\dfrac{1}{4}:\dfrac{1}{6}$. LCM of 4 and 6 $=12$. Multiply both terms by 12: $\left(\dfrac{1}{4}\times12\right):\left(\dfrac{1}{6}\times12\right)=3:2$.
-\item $8\dfrac{1}{3}:6\dfrac{1}{4}=\dfrac{25}{3}:\dfrac{25}{4}$. LCM of 3 and 4 $=12$. Multiply by 12: $100:75$. HCF 25: $4:3$.
-\item $8.5:10$. Multiply by 10: $85:100$. HCF 5: $17:20$.
+\item $\dfrac{1}{4}:\dfrac{1}{6}$. LCM of 4 and 6 $=12$. Multiplying both terms by 12 gives $\left(\dfrac{1}{4}\times12\right):\left(\dfrac{1}{6}\times12\right)=3:2$.
+\item $8\dfrac{1}{3}:6\dfrac{1}{4}=\dfrac{25}{3}:\dfrac{25}{4}$. LCM of 3 and 4 $=12$. Multiplying by 12 gives $100:75$. Dividing by the HCF 25 gives $4:3$.
+\item $8.5:10$. Multiplying by 10 gives $85:100$. Dividing by the HCF 5 gives $17:20$.
 \end{enumerate}
 \answer (i) $3:2$ (ii) $4:3$ (iii) $17:20$.
 \end{example}
@@ -267,7 +273,7 @@ $6:15=10:25$ & $\ldots$ & $\ldots$\\
 Now try $2:5$ and $3:6$ (jugs A and B), which are not equal. What do you notice?
 
 \begin{answerblock}
-20, 20; 36, 36; 150, 150. For $2:5$ and $3:6$: $2\times6=12$ and $5\times3=15$, not equal. When two ratios are equal, the two products are equal; when they are not equal, the products differ.
+20, 20; 36, 36; 150, 150. For the ratios $2:5$ and $3:6$, the products are $2\times6=12$ and $5\times3=15$, not equal. When two ratios are equal, the two products are equal; when they are not equal, the products differ.
 \end{answerblock}
 
 Two ratios that are equal, like $2:5$ and $4:10$, are called \textbf{proportional}. We write $2:5::4:10$.
@@ -300,9 +306,9 @@ Check whether the two ratios are proportional.\quad (i) $22:33$ and $42:63$\qqua
 \end{example}
 
 \begin{example}
-If $x:18::5:3$, find $x$.
+Find $x$ if $x:18::5:3$.
 
-Cross-multiply: $x\times3=18\times5$ (the ratios are proportional, so the cross products are equal). $3x=90$, so $x=30$. Check: $30:18=5:3$.
+Cross-multiply: $x\times3=18\times5$ (the ratios are proportional, so the cross products are equal). $3x=90$, so $x=30$. Check: dividing by 6, $30:18=5:3$.
 
 \answer $x=30$.
 \end{example}
@@ -310,7 +316,7 @@ Cross-multiply: $x\times3=18\times5$ (the ratios are proportional, so the cross 
 \begin{example}
 The ratios $3:5$ and $21:x$ are proportional. Find $x$.
 
-Cross-multiply: $3\times x=5\times21=105$, so $x=35$. Check: $21:35=3:5$ (divide both by 7).
+Cross-multiply: $3\times x=5\times21=105$, so $x=35$. Check: dividing both terms by 7, $21:35=3:5$.
 
 \answer $x=35$.
 \end{example}
@@ -394,8 +400,8 @@ The distance between two cities on a map is 4.7 cm. The RF of the map is $1:8\,0
 \end{enumerate}
 \begin{answerblock}
 \ans{(a)} $12\times30=360$, $18\times20=360$. Yes.
-\ans{(b)} Example: $2:3::6:9$. Cross-multiply: $2\times9=18$ and $3\times6=18$. Equal.
-\ans{(c)} e.g. $2:6::3:9$, or $3:2::9:6$, or $3:9::2:6$. (In every correct order, 2 and 9 are multiplied together, and 3 and 6 are multiplied together.)
+\ans{(b)} One example is $2:3::6:9$. Cross-multiply: $2\times9=18$ and $3\times6=18$. Equal.
+\ans{(c)} For example, $2:6::3:9$, or $3:2::9:6$, or $3:9::2:6$. (In every correct order, 2 and 9 are multiplied together, and 3 and 6 are multiplied together.)
 \end{answerblock}
 
 \item Find the number $x$ so that $4:10$ and $6:x$ are proportional.
@@ -422,7 +428,7 @@ Cross-multiply: $4\times x=10\times6=60$, so $x=15$.
 \end{enumerate}
 \begin{answerblock}
 \ans{(a)} $60:140=3:7$, $90:210=3:7$. Or $60\times210=12\,600=140\times90$. Yes, equally strong.
-\ans{(b)} Raju $100:200=1:2$. Compare $3:7$ with $1:2$: make the milk the same: Amma $3:7=6:14$, Raju $1:2=7:14$. Raju uses more decoction for the same milk, so his coffee is stronger.
+\ans{(b)} Raju $100:200=1:2$. Compare $3:7$ with $1:2$ by making the milk the same. Amma $3:7=6:14$, Raju $1:2=7:14$. Raju uses more decoction for the same milk, so his coffee is stronger.
 \end{answerblock}
 
 \item A photograph is 10 cm wide and 15 cm tall. A studio enlarges it to 20 cm wide.
@@ -465,9 +471,9 @@ Cross-multiply: $4\times x=10\times6=60$, so $x=15$.
 \item A photograph of a bacterium enlarged 50\,000 times is 5 cm long. The actual length of the bacterium is\\ (i) 1000 cm\qquad (ii) $10^{-3}$ cm\qquad (iii) $10^{-4}$ cm\qquad (iv) $10^{-2}$ cm
 \end{enumerate}
 \begin{answerblock}
-\ans{(a)} $7\times45=35x$, $x=9$: (iii).
-\ans{(b)} 1 cm $=70$ km, $3.5\times70=245$ km: (iii).
-\ans{(c)} $50\,000\times L=5$, $L=\dfrac{5}{50\,000}=\dfrac{1}{10\,000}=10^{-4}$ cm: (iii).
+\ans{(a)} $7\times45=35x$, $x=9$, so the answer is (iii).
+\ans{(b)} 1 cm $=70$ km, $3.5\times70=245$ km, so the answer is (iii).
+\ans{(c)} $50\,000\times L=5$, $L=\dfrac{5}{50\,000}=\dfrac{1}{10\,000}=10^{-4}$ cm, so the answer is (iii).
 \end{answerblock}
 
 \item Ravi wants to check whether $4:6$ and $10:15$ are proportional. He works out $4\times6=24$ and $10\times15=150$. He says, ``The products are not equal, so the ratios are not proportional.''

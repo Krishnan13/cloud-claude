@@ -89,6 +89,12 @@
 \newcommand{\given}{\par\noindent\textbf{Given:}\ }
 \newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
 \newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
 \begin{document}
 \usetikzlibrary{decorations.pathreplacing}
 
@@ -149,12 +155,12 @@ Meena wants the same taste, but she has 12 red chillies, and she wants to use al
 \begin{answerblock}
 \ans{(a)} No. Adding the same amount changes the ratio. For example, coriander : chillies was $8:4=2:1$, but $16:12=4:3$.
 \ans{(b)} $12\div4=3$ times.
-\ans{(c)} Multiply every amount by 3: 24 spoons coriander, 12 chillies, 6 spoons toor dal, 3 spoons fenugreek.
+\ans{(c)} Multiplying every amount by 3 gives 24 spoons coriander, 12 chillies, 6 spoons toor dal, 3 spoons fenugreek.
 \end{answerblock}
 
 \facilitatornote{This repeats the class 1 idea with more than two quantities. Let students reject the brother's method by checking one pair.}
 
-Paati's recipe compares four quantities at once: coriander : chillies : toor dal : fenugreek $=8:4:2:1$. A ratio can have more than two terms. To keep the same taste, multiply (or divide) every term by the same number. Meena's amounts, $24:12:6:3$, are proportional to $8:4:2:1$. We write $8:4:2:1::24:12:6:3$.
+Paati's recipe compares four quantities at once. Coriander, chillies, toor dal and fenugreek are in the ratio $8:4:2:1$. A ratio can have more than two terms. To keep the same taste, multiply (or divide) every term by the same number. Meena's amounts, $24:12:6:3$, are proportional to $8:4:2:1$. We write $8:4:2:1::24:12:6:3$.
 
 A ratio with more terms is simplified the same way: divide every term by the HCF of all the terms. For example, $24:12:6:3=8:4:2:1$ (dividing by 3).
 
@@ -178,7 +184,7 @@ Concrete for pillars and beams is made by mixing cement, sand and gravel in the 
 
 \given cement : sand : gravel $=1:1.5:3$; 8 bags of cement.
 \tofind (i) the ratio with whole numbers (ii) bags of concrete mixture (iii) bags of gravel for 132 bags.\par
-(i) Multiply every term by 2: $1:1.5:3=2:3:6$.\\
+(i) Multiplying every term by 2 turns $1:1.5:3$ into $2:3:6$.\\
 (ii) Cement is 2 parts $=8$ bags, so 1 part $=4$ bags. Sand $=3\times4=12$ bags, gravel $=6\times4=24$ bags. Total $=8+12+24=44$ bags.\\
 (iii) Total parts $=2+3+6=11$. 1 part $=132\div11=12$ bags. Gravel $=6\times12=72$ bags.
 
@@ -233,7 +239,7 @@ At the school fair, Anu, Bala and Chitra run a lemonade stall. To buy lemons, su
 To share a quantity in a ratio, add the terms of the ratio to find the total number of equal parts. Divide the quantity by this number to find one part. Then multiply one part by each term.
 
 \begin{example}
-180 sweets are shared among three children in the ratio $3:2:4$. How many sweets does each child get?
+Three children share 180 sweets in the ratio $3:2:4$. How many sweets does each child get?
 
 \given 180 sweets shared in the ratio $3:2:4$.
 \tofind the number of sweets each child gets.\par
@@ -331,9 +337,9 @@ $3+4+3+5=15$ parts, 1 part $=150\div15=10$ min. 30, 40, 30, 50 minutes.
 \end{answerblock}
 
 \item Riya makes a juice by mixing apple, orange and mango juice in the ratio $6:3:2$. She has 9 cups of orange juice. How many cups of apple juice should she use?\\
-(a) 12 cups\qquad (b) 18 cups\qquad (c) 24 cups\qquad (d) 30 cups
+\textbf{(a)}\ 12 cups\qquad (b) 18 cups\qquad (c) 24 cups\qquad (d) 30 cups
 \begin{answerblock}
-Orange 3 parts $=9$ cups, so 1 part $=3$ cups. Apple $=6\times3=18$ cups: (b).
+Orange 3 parts $=9$ cups, so 1 part $=3$ cups. Apple $=6\times3=18$ cups, so the answer is (b).
 \end{answerblock}
 
 \item The speeds of three cars are in the ratio $5:3:7$. The slowest car is moving at 63 km/h. Find the speeds of the other two cars.
@@ -348,7 +354,7 @@ Slowest is 3 parts $=63$, so 1 part $=21$. Speeds: $5\times21=105$ km/h and $7\t
 
 \item The ratios $3:12:27$ and $7:x:y$ are proportional. Find $x$ and $y$. Explain how you know without cross-multiplying.
 \begin{answerblock}
-$7\div3$ is not a whole number, so first simplify: $3:12:27=1:4:9$. Then $7:x:y=7\times(1:4:9)=7:28:63$. $x=28$, $y=63$. (Each term of the second ratio is 7 times the matching term of $1:4:9$.)
+$7\div3$ is not a whole number, so first simplify $3:12:27$ to $1:4:9$. Then $7:x:y=7\times(1:4:9)=7:28:63$. $x=28$, $y=63$. (Each term of the second ratio is 7 times the matching term of $1:4:9$.)
 \end{answerblock}
 
 \item If $2:14:m$ and $3:n:39$ are proportional, find $m+n$.
@@ -394,7 +400,7 @@ Sand 3 parts $=24$ t, so 1 part $=8$ t. Cement $=1\times8=8$ t, gravel $=4\times
 \node at (5.75,0.70) {$60^\circ$};
 \end{tikzpicture}
 \end{center}
-\ans{(b)} $7+2+9+6=24$ parts, 1 part $=360^\circ\div24=15^\circ$. Difference $=(9-2)\times15=105^\circ$: (iii).
+\ans{(b)} $7+2+9+6=24$ parts, 1 part $=360^\circ\div24=15^\circ$. Difference $=(9-2)\times15=105^\circ$, so the answer is (iii).
 \end{answerblock}
 
 \item One angle of a quadrilateral is $84^\circ$. The other three angles are in the ratio $8:5:10$. Find the other three angles.
@@ -432,7 +438,7 @@ Remaining $360^\circ-84^\circ=276^\circ$. Parts $8+5+10=23$, so 1 part $=276^\ci
 \node at (2.3,1.85) {5 cm};
 \end{tikzpicture}
 \end{center}
-\ans{(b)} Yes: $6:8:10=3:4:5$ (divide by 2).
+\ans{(b)} Yes, because dividing by 2 gives $6:8:10=3:4:5$.
 \ans{(c)} No. Riya's triangle has the same shape but is bigger, so it is not congruent. Triangles with sides in the same ratio have the same shape, but they can have different sizes.
 \end{answerblock}
 \end{enumerate}

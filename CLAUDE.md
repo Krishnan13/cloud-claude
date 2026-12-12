@@ -57,6 +57,9 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - Stay within what has been taught. Do not repeat earlier questions.
 - Few rules and names: students should get the idea implicitly by solving, not by memorising labels and rule boxes (e.g. no antecedent/consequent, extremes/means). Name a term only when it is really needed (Shashi, 8 Dec 2026).
 - Build every chapter to keep students interested: real situations, puzzles and things they do or find out themselves, not a dry list of rules and drills (Shashi, 7 Dec 2026).
+- Number every sheet in its heading: "Problem Set 1", "Problem Set 2", "Test 1" (Shashi, 12 Dec 2026).
+- fc copies say "fc" at the top. Student copies never mention fc or teacher copies (Shashi, 12 Dec 2026).
+- Notation must never be misreadable (Shashi, 12 Dec 2026). Never put a ratio, number or expression straight after a colon or a label (e.g. "HCF 25: 4 : 3", "x = 3: 11 parts", "(a) 6 parts"). Put words between: "dividing by 25 gives 4 : 3", "Answer: the ratio is 3 : 5", "(a) There are 6 parts". Also: true minus signs (not hyphens), × not the letter x for multiplying, spaced ratios, thin spaces in big numbers.
 - Labels and lead-in lines end with a colon, never a full stop: "Try this:", "Example 6:", "Answers:", "Note for the teacher:", "Choose the correct answer:" (Shashi, 8 Dec 2026). The g8 preamble sets the theorem/example punctuation to a colon.
 - Student sheet: no difficulty labels, no question titles. Assignment heading: "Assignment" left, date right, one thin rule.
 - fc copy: for other teachers. Formal academic register ("Concepts assessed"), short sentences, active voice, no tool talk (TikZ, trap). A rough answer diagram for every question. "Common mistake" notes only when truly needed. Answers in smaller grey text.
