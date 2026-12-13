@@ -1,0 +1,22 @@
+\def\pcT{65}\def\pcF{\small}% sectors narrower than this many degrees get outside labels
+% Pie chart: \piechart[radius in cm]{angle/label, angle/label, ...}
+% Sectors go anticlockwise from the horizontal radius. Sectors under \pcT degrees get their label outside, with a short leader line.
+\newcommand{\piechart}[2][2]{%
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\foreach \pcA/\pcL [remember=\pcE as \pcS (initially 0)] in {#2}{%
+  \pgfmathsetmacro\pcE{\pcS+\pcA}%
+  \pgfmathsetmacro\pcM{(\pcS+\pcE)/2}%
+  \pgfmathsetmacro\pcC{cos(\pcM)}\pgfmathsetmacro\pcY{sin(\pcM)}%
+  \ifdim \pcC pt > 0.35pt \def\pcN{west}\else\ifdim \pcC pt < -0.35pt \def\pcN{east}\else\ifdim \pcY pt > 0pt \def\pcN{south}\else\def\pcN{north}\fi\fi\fi
+  \draw[line width=0.6pt] (0,0) -- (\pcS:#1) arc (\pcS:\pcE:#1) -- cycle;
+  \ifdim \pcA pt < \pcT pt
+    \draw[black!60] (\pcM:#1) -- (\pcM:#1+0.3);
+    \node[anchor=\pcN, font=\pcF, align=center, inner sep=1.5pt] at (\pcM:#1+0.34) {\pcL};
+  \else
+    \node[font=\pcF, align=center] at (\pcM:0.62*#1) {\pcL};
+  \fi
+}
+\fill (0,0) circle (0.8pt);
+\end{tikzpicture}}
+% Small pie chart for answers: radius 1.3 cm, every label outside
+\newcommand{\smallpie}[1]{{\def\pcT{361}\def\pcF{\footnotesize}\piechart[1.4]{#1}}}

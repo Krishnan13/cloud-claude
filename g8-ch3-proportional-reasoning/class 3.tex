@@ -1,0 +1,624 @@
+\newif\ifteacher\teacherfalse
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
+
+\def\pcT{65}\def\pcF{\small}% sectors narrower than this many degrees get outside labels
+% Pie chart: \piechart[radius in cm]{angle/label, angle/label, ...}
+% Sectors go anticlockwise from the horizontal radius. Sectors under \pcT degrees get their label outside, with a short leader line.
+\newcommand{\piechart}[2][2]{%
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\foreach \pcA/\pcL [remember=\pcE as \pcS (initially 0)] in {#2}{%
+  \pgfmathsetmacro\pcE{\pcS+\pcA}%
+  \pgfmathsetmacro\pcM{(\pcS+\pcE)/2}%
+  \pgfmathsetmacro\pcC{cos(\pcM)}\pgfmathsetmacro\pcY{sin(\pcM)}%
+  \ifdim \pcC pt > 0.35pt \def\pcN{west}\else\ifdim \pcC pt < -0.35pt \def\pcN{east}\else\ifdim \pcY pt > 0pt \def\pcN{south}\else\def\pcN{north}\fi\fi\fi
+  \draw[line width=0.6pt] (0,0) -- (\pcS:#1) arc (\pcS:\pcE:#1) -- cycle;
+  \ifdim \pcA pt < \pcT pt
+    \draw[black!60] (\pcM:#1) -- (\pcM:#1+0.3);
+    \node[anchor=\pcN, font=\pcF, align=center, inner sep=1.5pt] at (\pcM:#1+0.34) {\pcL};
+  \else
+    \node[font=\pcF, align=center] at (\pcM:0.62*#1) {\pcL};
+  \fi
+}
+\fill (0,0) circle (0.8pt);
+\end{tikzpicture}}
+% Small pie chart for answers: radius 1.3 cm, every label outside
+\newcommand{\smallpie}[1]{{\def\pcT{361}\def\pcF{\footnotesize}\piechart[1.4]{#1}}}
+\begin{document}
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Proportional Reasoning}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 3: Pie Charts}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims:} Students read a pie chart: they find a part from its central angle. They find the central angle of each part as $(\text{part}\div\text{whole})\times360^\circ$. They draw a pie chart with a protractor. They change percentages into angles. They decide when a pie chart is a sensible choice. They work backwards from an angle to an amount.\par\smallskip
+\textbf{Before the class:} Students should know that the angles round a point add up to $360^\circ$, how to measure and draw an angle with a protractor, fractions and percentages of a quantity, and class 2 (sharing a quantity in a ratio).\par\smallskip
+\textbf{How the class works:} Section 1 starts with a finished pie chart. Students read it before they learn how to make one, so the rule comes from their own answers. A pie chart shares $360^\circ$ in the ratio of the data: this is the class 2 method again.\par\smallskip
+\textbf{Textbook coverage:} Exercise questions 1 to 8 are Ex 3B questions 1 to 8. Questions 9 to 12 are Ex 3E questions 5, 6, 15(iv) and 16(iv). Question 13 is the Ex 3F case study (questions 9 to 12).\par\smallskip
+\textbf{Materials:} Protractor, compass and pencil for each student.\par}
+\smallskip}}
+\else
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. A day in Kavya's life}
+
+Kavya is in Class 8. She drew this chart to show how she spends one whole day of 24 hours. The whole circle stands for the whole day. The angle at the centre is marked on each part.
+
+\begin{center}
+\piechart[2.5]{120/Sleep\\$120^\circ$, 90/School\\$90^\circ$, 45/Homework\\$45^\circ$, 30/Play\\$30^\circ$, 75/Other\\$75^\circ$}\\[3pt]
+{\small Other: meals, travel, bath and helping at home.}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Which activity takes up exactly a quarter of Kavya's day? How can you tell from the angle?
+\item How many hours does Kavya spend at school?
+\item How many hours does Kavya sleep? Show how you found it.
+\item How many degrees of the circle stand for 1 hour?
+\item Kavya says, ``If I play for 1 hour more and spend 1 hour less on Other, the Play part becomes $31^\circ$.'' Is she right? Find the new angles of Play and Other.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} School. $90^\circ$ is a quarter of $360^\circ$, so school takes a quarter of the day.
+\ans{(b)} A quarter of 24 hours is 6 hours. Kavya spends 6 hours at school.
+\ans{(c)} Sleep takes $\dfrac{120}{360}=\dfrac{1}{3}$ of the circle. One third of 24 hours is 8 hours. Kavya sleeps for 8 hours.
+\ans{(d)} The whole circle, $360^\circ$, stands for 24 hours, so 1 hour stands for $360\div24=15^\circ$.
+\ans{(e)} No. One hour is $15^\circ$, not $1^\circ$. Play becomes $30^\circ+15^\circ=45^\circ$ and Other becomes $75^\circ-15^\circ=60^\circ$.
+\end{answerblock}
+
+\facilitatornote{Let students struggle with (c) before anyone explains. Some will see that $120^\circ$ is a third of the circle. Others will use (d) first and work out $120\div15=8$ hours. Both ways are correct; let both be shown on the board.}
+
+A chart like Kavya's is called a pie chart. The whole circle stands for the whole quantity. Each part of the quantity gets a sector of the circle. The angle of a sector at the centre is called its central angle.
+Each sector is the same fraction of the circle as its part is of the whole. For Kavya's sleep,
+\[\dfrac{120^\circ}{360^\circ}=\dfrac{8\text{ hours}}{24\text{ hours}}.\]
+So, to find the central angle of a part:
+
+\[
+\text{central angle}=\dfrac{\text{part}}{\text{whole}}\times360^\circ
+\]
+
+\section*{2. From data to angles}
+
+\begin{example}
+The 36 students of Class 8B chose one fruit each for the school trip. 12 chose banana, 9 chose apple, 10 chose guava and 5 chose orange. Find the central angle for each fruit, to draw a pie chart of their choices.
+
+\given 36 students; banana 12, apple 9, guava 10, orange 5.
+\tofind the central angle for each fruit.\par
+The whole circle, $360^\circ$, stands for all 36 students. So each student gets $360^\circ\div36=10^\circ$.
+
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{lcc}
+\toprule
+Fruit & Number of students & Central angle\\
+\midrule
+Banana & 12 & $\dfrac{12}{36}\times360^\circ=120^\circ$\\
+Apple & 9 & $\dfrac{9}{36}\times360^\circ=90^\circ$\\
+Guava & 10 & $\dfrac{10}{36}\times360^\circ=100^\circ$\\
+Orange & 5 & $\dfrac{5}{36}\times360^\circ=50^\circ$\\
+\midrule
+Total & 36 & $360^\circ$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Check: the angles add up to $120^\circ+90^\circ+100^\circ+50^\circ=360^\circ$.
+
+\answer the central angles are banana $120^\circ$, apple $90^\circ$, guava $100^\circ$ and orange $50^\circ$.
+\end{example}
+
+\medskip
+\noindent\textbf{Try this:} Class 8 students asked 40 families in their street how they get milk. 18 families buy packets, 12 buy from a dairy, 4 keep their own cow and 6 get it from a milkman.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How many degrees stand for one family?
+\item Find the central angle for each way of getting milk. Check that they add up to $360^\circ$.
+\item Write $18:12:4:6$ in its simplest form. Share $360^\circ$ in this ratio, as you shared money in class 2. Do you get the same angles?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} One family gets $360^\circ\div40=9^\circ$.
+\ans{(b)} Packet $18\times9^\circ=162^\circ$, dairy $12\times9^\circ=108^\circ$, own cow $4\times9^\circ=36^\circ$, milkman $6\times9^\circ=54^\circ$. The total is $162^\circ+108^\circ+36^\circ+54^\circ=360^\circ$.
+\ans{(c)} Dividing by 2 gives $9:6:2:3$, which has $20$ parts. One part is $360^\circ\div20=18^\circ$. The angles are $9\times18^\circ=162^\circ$, $6\times18^\circ=108^\circ$, $2\times18^\circ=36^\circ$ and $3\times18^\circ=54^\circ$, the same as in (b).
+\end{answerblock}
+
+\facilitatornote{Part (c) shows that a pie chart shares $360^\circ$ in the ratio of the data. Students who are comfortable with class 2 may prefer this way.}
+
+\section*{3. Drawing a pie chart}
+
+To draw the pie chart of Class 8B's fruit choices (Example 1):
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt]
+\item Draw a circle of a convenient radius, say 4 cm. Mark its centre O.
+\item Draw a horizontal radius OA.
+\item Place the protractor at O, along OA. Mark the first angle, $120^\circ$ for banana, going anticlockwise. Draw the radius OB.
+\item Place the protractor along OB, not OA. Mark the next angle, $90^\circ$ for apple, and draw the radius OC.
+\item Go on in the same way for guava ($100^\circ$).
+\item The last sector is what is left. Measure it: it should be $50^\circ$ for orange. If it is not, check your drawing.
+\item Write the name of each part in its sector. Shade the sectors in different ways.
+\end{enumerate}
+
+\begin{center}
+\piechart[2.5]{120/Banana\\$120^\circ$, 90/Apple\\$90^\circ$, 100/Guava\\$100^\circ$, 50/Orange\\$50^\circ$}
+\end{center}
+
+\medskip
+\noindent\textbf{Try this:} Draw a pie chart of the milk survey from Section 2. Use a circle of radius 4 cm.
+
+\ifteacher
+\begin{center}
+\smallpie{162/Packet $162^\circ$, 108/Dairy $108^\circ$, 36/Own cow $36^\circ$, 54/Milkman $54^\circ$}
+\end{center}
+\fi
+
+\facilitatornote{A common error is to measure every angle from OA. Step 6 catches this: the last sector will be the wrong size. A difference of $1^\circ$ or $2^\circ$ in the last sector is normal.}
+
+\section*{4. Percentages in a pie chart}
+
+Students of a school did a ``Save Water'' survey. They found how a family's daily water is used.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Use & Bathing & Toilet & Washing clothes & Cleaning & Cooking and drinking\\
+\midrule
+Share of water & 35\% & 30\% & 20\% & 10\% & 5\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The whole circle stands for 100\%. How many degrees stand for 10\%?
+\item How many degrees stand for 5\%? For 25\%? Find them without multiplying by 360.
+\item Find the central angle for each use of water. Check that they add up to $360^\circ$.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Ten per cent is one tenth of the circle, so it is $360^\circ\div10=36^\circ$.
+\ans{(b)} Five per cent is half of 10\%, so it is $18^\circ$. Twenty-five per cent is a quarter of the circle, so it is $90^\circ$.
+\ans{(c)} Bathing $3\times36^\circ+18^\circ=126^\circ$, toilet $3\times36^\circ=108^\circ$, washing clothes $2\times36^\circ=72^\circ$, cleaning $36^\circ$, cooking and drinking $18^\circ$. The total is $360^\circ$.
+\end{answerblock}
+
+When the data are given as percentages, the whole is 100. So the central angle is $\dfrac{\text{percentage}}{100}\times360^\circ$. It helps to remember that 10\% of the circle is $36^\circ$.
+
+\section*{5. Spot the mistake}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Ravi found the angles for the milk survey (Section 2). He got $162^\circ$, $108^\circ$, $36^\circ$ and $64^\circ$. Without drawing anything, how can you tell that Ravi made a mistake? Which angle is wrong?
+\item A newspaper printed a pie chart of a class's exam results: first division 40\%, second division 35\%, third division 20\%, failed 10\%. What is wrong with this data?
+\item Which of these can be shown by a pie chart? Give a reason for each.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item How a family spends its monthly income.
+\item The temperature in Madurai at 6 am on each day of one week.
+\item The number of students in a class who walk, cycle or come by bus to school.
+\item The heights of five friends.
+\end{enumerate}
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} The angles add up to $370^\circ$, but a full circle is $360^\circ$. The milkman angle is wrong: it should be $6\times9^\circ=54^\circ$.
+\ans{(b)} The percentages add up to 105\%. The parts of a whole must add up to 100\%.
+\ans{(c)} (i) and (iii) can be shown, because each is one whole split into parts. (ii) and (iv) cannot: adding seven temperatures or five heights does not give a whole that means anything.
+\end{answerblock}
+
+A pie chart shows how one whole is split into parts. The parts must add up to the whole, and the central angles must add up to $360^\circ$.
+
+\section*{6. Working backwards}
+
+\begin{example}
+This pie chart shows how a school spent its Sports Day budget. The school spent \rupee\,6000 on decoration. (a) Find the total budget. (b) Find the amount spent on prizes. (c) How much more was spent on snacks than on the sound system?
+
+\begin{center}
+\piechart[2.5]{135/Prizes\\$135^\circ$, 90/Snacks\\$90^\circ$, 45/Decoration\\$45^\circ$, 60/Sound system\\$60^\circ$, 30/Others\\$30^\circ$}
+\end{center}
+
+\given central angles prizes $135^\circ$, snacks $90^\circ$, decoration $45^\circ$, sound system $60^\circ$, others $30^\circ$; decoration cost \rupee\,6000.
+\tofind (a) the total budget, (b) the amount for prizes, (c) the difference between snacks and the sound system.\par
+(a) Decoration is $\dfrac{45}{360}=\dfrac{1}{8}$ of the budget. So the total budget is $8\times\text{\rupee}\,6000=\text{\rupee}\,48{,}000$.\\
+(b) Prizes $=\dfrac{135}{360}\times\text{\rupee}\,48{,}000=\text{\rupee}\,18{,}000$.\\
+(c) The difference in angle is $90^\circ-60^\circ=30^\circ$. This is $\dfrac{30}{360}=\dfrac{1}{12}$ of the budget, so the difference is $\text{\rupee}\,48{,}000\div12=\text{\rupee}\,4000$.
+
+\answer the total budget is \rupee\,48{,}000, prizes cost \rupee\,18{,}000, and snacks cost \rupee\,4000 more than the sound system.
+\end{example}
+
+\medskip
+\noindent\textbf{Try this:} A pie chart shows how the 600 students of a school come to school.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The sector for students who walk has a central angle of $72^\circ$. How many students walk?
+\item 210 students come by school bus. What is the central angle of the school bus sector?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} The sector is $\dfrac{72}{360}=\dfrac{1}{5}$ of the circle, and $\dfrac{1}{5}$ of 600 is 120. So 120 students walk.
+\ans{(b)} The central angle is $\dfrac{210}{600}\times360^\circ=126^\circ$.
+\end{answerblock}
+
+\begin{exercise}{3}
+
+\item[] Use a protractor and a circle of radius 4 cm wherever you are asked to draw a pie chart.
+
+\needspace{8\baselineskip}\item The monthly income of a family is \rupee\,28{,}800. This is how the family spends it:
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Item & Rent & Food & Clothing & Education & Savings\\
+\midrule
+Amount (in \rupee) & 8000 & 10{,}800 & 5600 & 3600 & 800\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the central angle for each item, and draw a pie chart.
+\item The savings sector is very thin. The family wants it to be $45^\circ$. How much would they have to save each month?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} The central angles are worked out below. Their total is $360^\circ$.\par\smallskip
+\begin{tabular}{@{\hspace{1.5em}}l@{\hspace{1em}}l}
+Rent & $\dfrac{8000}{28{,}800}\times360^\circ=100^\circ$\\[8pt]
+Food & $\dfrac{10{,}800}{28{,}800}\times360^\circ=135^\circ$\\[8pt]
+Clothing & $\dfrac{5600}{28{,}800}\times360^\circ=70^\circ$\\[8pt]
+Education & $\dfrac{3600}{28{,}800}\times360^\circ=45^\circ$\\[8pt]
+Savings & $\dfrac{800}{28{,}800}\times360^\circ=10^\circ$
+\end{tabular}
+\ans{(b)} The savings would be $\dfrac{45}{360}\times\text{\rupee}\,28{,}800=\text{\rupee}\,3600$. They would have to save \rupee\,3600 each month.
+\begin{center}
+\smallpie{100/Rent, 135/Food, 70/Clothing, 45/Education, 10/Savings}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item A zoo has 900 animals.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Animals & Large mammals & Other land animals & Birds & Water animals & Reptiles\\
+\midrule
+Number & 150 & 400 & 175 & 125 & 50\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Without finding any angle, say which sector will be larger than a right angle. Explain.
+\item Find the central angles, and draw a rough pie chart.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} A right angle is a quarter of the circle, and a quarter of 900 is 225. Only other land animals (400) is more than 225, so only its sector is larger than a right angle.
+\ans{(b)} The central angles are large mammals $60^\circ$, other land animals $160^\circ$, birds $70^\circ$, water animals $50^\circ$, reptiles $20^\circ$.
+\begin{center}
+\smallpie{60/Large mammals, 160/Other land, 70/Birds, 50/Water, 20/Reptiles}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item These are the ways 1260 students of a school come to school.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Way & School bus & Private bus & Bicycle & Auto-rickshaw & On foot\\
+\midrule
+Number of students & 350 & 245 & 210 & 175 & 280\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item All the numbers are multiples of 35. Use this to write the data as a ratio in simplest form.
+\item Share $360^\circ$ in this ratio to find the central angles. Draw the pie chart.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Dividing by 35 gives $10:7:6:5:8$.
+\ans{(b)} There are 36 parts, so one part is $10^\circ$. School bus $100^\circ$, private bus $70^\circ$, bicycle $60^\circ$, auto-rickshaw $50^\circ$, on foot $80^\circ$.
+\begin{center}
+\smallpie{100/School bus, 70/Private bus, 60/Bicycle, 50/Auto, 80/On foot}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item Sudhir's marks in an examination are given below.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Subject & English & Hindi & Mathematics & Science & Social Science\\
+\midrule
+Marks & 105 & 75 & 150 & 120 & 90\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the central angles and draw a pie chart. (The total is 540 marks.)
+\item Priya looks at the chart and says, ``Sudhir did best in Mathematics, because it has the biggest sector.'' Arun says, ``We cannot tell that. The chart does not show the maximum marks of each paper.'' Who is right? What does this pie chart actually show?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} English $70^\circ$, Hindi $50^\circ$, Mathematics $100^\circ$, Science $80^\circ$, Social Science $60^\circ$.
+\ans{(b)} Arun is right. The chart shows what share of Sudhir's total marks came from each subject. If the Mathematics paper was out of 200 and the Hindi paper out of 80, Sudhir did better in Hindi (75 out of 80) than in Mathematics (150 out of 200).
+\begin{center}
+\smallpie{70/English, 50/Hindi, 100/Maths, 80/Science, 60/Social Sc.}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item A fruit hamper has these fruits.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Fruit & Mangoes & Apples & Oranges & Coconuts & Pomegranates\\
+\midrule
+Number & 26 & 30 & 21 & 5 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How many degrees stand for one fruit? (The total is 90 fruits.)
+\item Find the central angles and draw a rough pie chart.
+\item Which fruit has a sector that is exactly one third of the circle? Explain without measuring.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} One fruit stands for $360^\circ\div90=4^\circ$.
+\ans{(b)} The central angles are mangoes $104^\circ$, apples $120^\circ$, oranges $84^\circ$, coconuts $20^\circ$, pomegranates $32^\circ$.
+\ans{(c)} Apples, because 30 is one third of 90.
+\begin{center}
+\smallpie{104/Mangoes, 120/Apples, 84/Oranges, 20/Coconuts, 32/Pomegranates}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item The table shows India's production of four food grains in one year.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Food grain & Rice & Wheat & Coarse cereals & Pulses\\
+\midrule
+Production (million tonnes) & 57 & 76 & 38 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Write $57:76:38:19$ in its simplest form.
+\item Use the ratio to find the central angles. Draw the pie chart.
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Dividing by 19 gives $3:4:2:1$.
+\ans{(b)} The ratio has 10 parts, so one part is $36^\circ$. The angles are rice $108^\circ$, wheat $144^\circ$, coarse cereals $72^\circ$, pulses $36^\circ$.
+\begin{center}
+\smallpie{108/Rice, 144/Wheat, 72/Coarse cereals, 36/Pulses}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item The result of a class in its annual examination is given below.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Result & First division & Second division & Third division & Failed\\
+\midrule
+Percentage of students & 25\% & 45\% & 20\% & 10\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the central angles without multiplying by 360. (Hint: what is 10\% of the circle?)
+\item Draw a rough pie chart.
+\item There are 40 students in the class. How many students got a first division?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Ten per cent of the circle is $36^\circ$, so the angles are first division $90^\circ$, second division $4\times36^\circ+18^\circ=162^\circ$, third division $72^\circ$, failed $36^\circ$.
+\ans{(b)} The rough pie chart is shown below.
+\ans{(c)} A quarter (25\%) of 40 students is 10 students, so 10 students got a first division.
+\begin{center}
+\smallpie{90/First, 162/Second, 72/Third, 36/Failed}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item The table shows the percentage of buyers of four brands of bathing soap in a town.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Brand & A & B & C & D\\
+\midrule
+Percentage of buyers & 20\% & 40\% & 25\% & 15\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Draw a pie chart.
+\item A shopkeeper says that brand B has twice as many buyers as brand A. How can you check this from the central angles alone?
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} The central angles are brand A $72^\circ$, brand B $144^\circ$, brand C $90^\circ$ and brand D $54^\circ$.
+\ans{(b)} The angle for B, $144^\circ$, is twice the angle for A, $72^\circ$. The angles are in the same ratio as the numbers of buyers, so the shopkeeper is right.
+\begin{center}
+\smallpie{72/A, 144/B, 90/C, 54/D}
+\end{center}
+\end{answerblock}
+
+\item[] Choose the correct answer:
+
+\needspace{8\baselineskip}\item Mr Raghavan's monthly expenses are \rupee\,24{,}000. He spends \rupee\,3000 of it on travel. In a pie chart of his expenses, the central angle of the travel sector is:\\
+(a)\ $30^\circ$\qquad (b)\ $40^\circ$\qquad (c)\ $45^\circ$\qquad (d)\ $60^\circ$
+
+\begin{answerblock}
+Travel is $\dfrac{3000}{24{,}000}=\dfrac{1}{8}$ of the expenses, and $\dfrac{1}{8}$ of $360^\circ$ is $45^\circ$. The answer is (c).
+\begin{center}
+\smallpie{45/Travel, 315/Other expenses}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item In a colony, 35\% of the families speak Telugu at home. In a pie chart of the languages spoken, the central angle of the Telugu sector is:\\
+(a)\ $108^\circ$\qquad (b)\ $115^\circ$\qquad (c)\ $126^\circ$\qquad (d)\ $135^\circ$
+
+\begin{answerblock}
+35\% is three times 10\% and one 5\%, so the angle is $3\times36^\circ+18^\circ=126^\circ$. The answer is (c).
+\begin{center}
+\smallpie{126/Telugu, 234/Other languages}
+\end{center}
+\end{answerblock}
+
+\needspace{8\baselineskip}\item Fill in the blank: The central angles of all the sectors of a pie chart add up to \underline{\hspace{2cm}}.
+
+\begin{answerblock}
+They add up to $360^\circ$.
+\end{answerblock}
+
+\needspace{8\baselineskip}\item True or false? Correct the statement if it is false: ``A sector with a central angle of $90^\circ$ stands for one half of the whole.''
+
+\begin{answerblock}
+False. $90^\circ$ is a quarter of $360^\circ$, so the sector stands for one quarter of the whole. A sector of $180^\circ$ stands for one half.
+\end{answerblock}
+
+\needspace{26\baselineskip}\item A building company is building 90 flats. Each flat costs \rupee\,6{,}00{,}000. The pie chart shows how the cost of one flat is split.
+
+\begin{center}
+\piechart[2.1]{90/Labour\\$90^\circ$, 54/Bricks\\$54^\circ$, 72/Cement\\$72^\circ$, 36/Timber\\$36^\circ$, 54/Supervision\\$54^\circ$, 54/Steel\\$54^\circ$}
+\end{center}
+
+Choose the correct answer:
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The amount spent on timber for each flat is:\\
+(i)\ \rupee\,30{,}000\qquad (ii)\ \rupee\,36{,}000\qquad (iii)\ \rupee\,60{,}000\qquad (iv)\ \rupee\,90{,}000
+\item The amount spent on labour is more than the amount spent on supervision by:\\
+(i)\ \rupee\,60{,}000\qquad (ii)\ \rupee\,36{,}000\qquad (iii)\ \rupee\,90{,}000\qquad (iv)\ \rupee\,1{,}00{,}000
+\item The percentage of the cost spent on cement, steel and supervision together is:\\
+(i)\ 50\%\qquad (ii)\ 55\%\qquad (iii)\ 60\%\qquad (iv)\ 65\%
+\item The fraction of the cost spent on cement and steel together is:\\
+(i)\ $\dfrac14$\qquad (ii)\ $\dfrac{3}{10}$\qquad (iii)\ $\dfrac{7}{20}$\qquad (iv)\ $\dfrac{8}{15}$
+\end{enumerate}
+
+\begin{answerblock}
+\ans{(a)} Timber is $\dfrac{36}{360}=\dfrac{1}{10}$ of the cost, and $\dfrac{1}{10}$ of \rupee\,6{,}00{,}000 is \rupee\,60{,}000. The answer is (iii).
+\ans{(b)} The difference is $90^\circ-54^\circ=36^\circ$, which is again $\dfrac{1}{10}$ of the cost, so \rupee\,60{,}000. The answer is (i).
+\ans{(c)} The three angles add up to $72^\circ+54^\circ+54^\circ=180^\circ$, which is half the circle, so 50\%. The answer is (i).
+\ans{(d)} Cement and steel together take $72^\circ+54^\circ=126^\circ$, and $\dfrac{126}{360}=\dfrac{7}{20}$. The answer is (iii).
+\end{answerblock}
+
+\end{exercise}
+
+\end{document}
