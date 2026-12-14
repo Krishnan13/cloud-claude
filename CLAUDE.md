@@ -65,7 +65,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - Use only words a Grade 8 student knows today. Avoid old or exam-board terms (e.g. "first division"); say it plainly ("scored 80 to 100") (Shashi, 14 Dec 2026).
 - Labels and lead-in lines end with a colon, never a full stop: "Try this:", "Example 6:", "Answers:", "Note for the teacher:", "Choose the correct answer:" (Shashi, 8 Dec 2026). The g8 preamble sets the theorem/example punctuation to a colon.
 - Student sheet: no difficulty labels, no question titles. Assignment heading: "Assignment" left, date right, one thin rule.
-- fc copy: for other teachers. Formal academic register ("Concepts assessed"), short sentences, active voice, no tool talk (TikZ, trap). A rough answer diagram for every question. "Common mistake" notes only when truly needed. Answers in smaller grey text.
+- fc copy: for other teachers. Formal academic register ("Concepts assessed"), short sentences, active voice, no tool talk (TikZ, trap). A rough answer diagram for every question. "Common mistake" notes only when truly needed. Answers in smaller grey text. Put each answer directly under its own question part, in sections and Try this too, never grouped at the end of a section (Shashi, 14 Dec 2026).
 
 ## 6. House design and LaTeX (handbook 5, preambles in Appendix E)
 
