@@ -118,6 +118,12 @@
 \end{tikzpicture}}
 % Small pie chart for answers: radius 1.3 cm, every label outside
 \newcommand{\smallpie}[1]{{\def\pcT{361}\def\pcF{\footnotesize}\piechart[1.4]{#1}}}
+% Answer placed directly under a question part (fc copy only)
+\ifteacher
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answer:} #1\par}\smallskip}
+\else
+\newcommand{\ansin}[1]{}
+\fi
 \begin{document}
 \usetikzlibrary{decorations.pathreplacing}
 
@@ -162,19 +168,16 @@ Kavya is in Class 8. She drew this chart to show how she spends one whole day of
 
 \begin{enumerate}[label=(\alph*),leftmargin=*]
 \item Which activity takes up exactly a quarter of Kavya's day? How can you tell from the angle?
+\ansin{School takes a quarter of the day, because its angle, $90^\circ$, is a quarter of $360^\circ$.}
 \item How many hours does Kavya spend at school?
+\ansin{School takes a quarter of the day, and a quarter of 24 hours is 6 hours. Kavya spends 6 hours at school.}
 \item How many hours does Kavya sleep? Show how you found it.
+\ansin{Sleep takes $\dfrac{120}{360}=\dfrac{1}{3}$ of the circle. One third of 24 hours is 8 hours. Kavya sleeps for 8 hours.}
 \item How many degrees of the circle stand for 1 hour?
+\ansin{The whole circle, $360^\circ$, stands for 24 hours, so 1 hour stands for $360\div24=15^\circ$.}
 \item Kavya says, ``If I play for 1 hour more and spend 1 hour less on Other, the Play part becomes $31^\circ$.'' Is she right? Find the new angles of Play and Other.
+\ansin{No. One hour is $15^\circ$, not $1^\circ$. The new Play angle is $30^\circ+15^\circ=45^\circ$ and the new Other angle is $75^\circ-15^\circ=60^\circ$.}
 \end{enumerate}
-
-\begin{answerblock}
-\ans{(a)} School. $90^\circ$ is a quarter of $360^\circ$, so school takes a quarter of the day.
-\ans{(b)} A quarter of 24 hours is 6 hours. Kavya spends 6 hours at school.
-\ans{(c)} Sleep takes $\dfrac{120}{360}=\dfrac{1}{3}$ of the circle. One third of 24 hours is 8 hours. Kavya sleeps for 8 hours.
-\ans{(d)} The whole circle, $360^\circ$, stands for 24 hours, so 1 hour stands for $360\div24=15^\circ$.
-\ans{(e)} No. One hour is $15^\circ$, not $1^\circ$. Play becomes $30^\circ+15^\circ=45^\circ$ and Other becomes $75^\circ-15^\circ=60^\circ$.
-\end{answerblock}
 
 \facilitatornote{Let students struggle with (c) before anyone explains. Some will see that $120^\circ$ is a third of the circle. Others will use (d) first and work out $120\div15=8$ hours. Both ways are correct; let both be shown on the board.}
 
@@ -237,15 +240,12 @@ Total & 40\\
 
 \begin{enumerate}[label=(\alph*),leftmargin=*]
 \item How many degrees stand for one family?
+\ansin{The 40 families share $360^\circ$, so one family gets $360^\circ\div40=9^\circ$.}
 \item Find the central angle for each way of getting milk. Check that they add up to $360^\circ$.
+\ansin{Each family gets $9^\circ$. The angle for shop packets is $18\times9^\circ=162^\circ$, for the milk society $12\times9^\circ=108^\circ$, for own cow $4\times9^\circ=36^\circ$ and for the milkman $6\times9^\circ=54^\circ$. The total is $162^\circ+108^\circ+36^\circ+54^\circ=360^\circ$.}
 \item Write $18:12:4:6$ in its simplest form. Share $360^\circ$ in this ratio, as you shared money in class 2. Do you get the same angles?
+\ansin{Dividing by 2 gives $9:6:2:3$, which has $20$ parts. One part is $360^\circ\div20=18^\circ$. The angles are $9\times18^\circ=162^\circ$, $6\times18^\circ=108^\circ$, $2\times18^\circ=36^\circ$ and $3\times18^\circ=54^\circ$, the same as in (b).}
 \end{enumerate}
-
-\begin{answerblock}
-\ans{(a)} One family gets $360^\circ\div40=9^\circ$.
-\ans{(b)} Shop packets $18\times9^\circ=162^\circ$, milk society $12\times9^\circ=108^\circ$, own cow $4\times9^\circ=36^\circ$, milkman $6\times9^\circ=54^\circ$. The total is $162^\circ+108^\circ+36^\circ+54^\circ=360^\circ$.
-\ans{(c)} Dividing by 2 gives $9:6:2:3$, which has $20$ parts. One part is $360^\circ\div20=18^\circ$. The angles are $9\times18^\circ=162^\circ$, $6\times18^\circ=108^\circ$, $2\times18^\circ=36^\circ$ and $3\times18^\circ=54^\circ$, the same as in (b).
-\end{answerblock}
 
 \facilitatornote{Part (c) shows that a pie chart shares $360^\circ$ in the ratio of the data. Students who are comfortable with class 2 may prefer this way.}
 
@@ -294,15 +294,12 @@ Share of water & 35\% & 30\% & 20\% & 10\% & 5\%\\
 
 \begin{enumerate}[label=(\alph*),leftmargin=*]
 \item The whole circle stands for 100\%. How many degrees stand for 10\%?
+\ansin{Ten per cent is one tenth of the circle, so it is $360^\circ\div10=36^\circ$.}
 \item How many degrees stand for 5\%? For 25\%? Find them without multiplying by 360.
+\ansin{Five per cent is half of 10\%, so it is half of $36^\circ$, which is $18^\circ$. Twenty-five per cent is a quarter of the circle, so it is $90^\circ$.}
 \item Find the central angle for each use of water. Check that they add up to $360^\circ$.
+\ansin{Using $10\% = 36^\circ$ and $5\% = 18^\circ$: bathing (35\%) gets $3\times36^\circ+18^\circ=126^\circ$, the toilet (30\%) gets $3\times36^\circ=108^\circ$, washing clothes (20\%) gets $2\times36^\circ=72^\circ$, cleaning (10\%) gets $36^\circ$, and cooking and drinking (5\%) gets $18^\circ$. The total is $126^\circ+108^\circ+72^\circ+36^\circ+18^\circ=360^\circ$.}
 \end{enumerate}
-
-\begin{answerblock}
-\ans{(a)} Ten per cent is one tenth of the circle, so it is $360^\circ\div10=36^\circ$.
-\ans{(b)} Five per cent is half of 10\%, so it is $18^\circ$. Twenty-five per cent is a quarter of the circle, so it is $90^\circ$.
-\ans{(c)} Bathing $3\times36^\circ+18^\circ=126^\circ$, toilet $3\times36^\circ=108^\circ$, washing clothes $2\times36^\circ=72^\circ$, cleaning $36^\circ$, cooking and drinking $18^\circ$. The total is $360^\circ$.
-\end{answerblock}
 
 When the data are given as percentages, the whole is 100. So the central angle is $\dfrac{\text{percentage}}{100}\times360^\circ$. It helps to remember that 10\% of the circle is $36^\circ$.
 
@@ -310,7 +307,9 @@ When the data are given as percentages, the whole is 100. So the central angle i
 
 \begin{enumerate}[label=(\alph*),leftmargin=*]
 \item In a milk survey of 40 families, 18 families buy milk packets at a shop, 12 buy loose milk at the milk society centre, 4 keep their own cow, and 6 get milk from a milkman at the door. Ravi worked out the central angles for a pie chart. He got shop packets $162^\circ$, milk society $108^\circ$, own cow $36^\circ$ and milkman $64^\circ$. Without drawing anything, how can you tell that Ravi made a mistake? Check each angle. Which angles are wrong, and what should they be?
+\ansin{Ravi's angles add up to $162^\circ+108^\circ+36^\circ+64^\circ=370^\circ$. A full circle is only $360^\circ$, so at least one angle is wrong. The total alone does not tell us how many are wrong, so we check every angle. There are 40 families, so each family gets $360^\circ\div40=9^\circ$. Checking each angle gives shop packets $18\times9^\circ=162^\circ$, milk society $12\times9^\circ=108^\circ$ and own cow $4\times9^\circ=36^\circ$, which are all correct. The milkman sector is for 6 families, so its angle should be $6\times9^\circ=54^\circ$, not $64^\circ$. So only the milkman angle is wrong. With $54^\circ$, the total is $360^\circ$.}
 \item A teacher wants to show last term's exam results of Class 8C in a pie chart. The teacher noted what percentage of the class scored in each range of marks (out of 100): 40\% of the students scored 80 to 100, 35\% scored 60 to 79, 20\% scored 40 to 59 and 10\% scored below 40. What is wrong with this data?
+\ansin{Every student in the class is in exactly one of the four groups, so the four percentages must add up to 100\%. Here they add up to $40\% + 35\% + 20\% + 10\% = 105\%$. So at least one percentage is wrong, and the teacher must check the results again before drawing the chart.}
 \item Meena wants to draw a pie chart for each of these. For each one, say what the full circle would stand for. If there is no sensible answer, a pie chart is the wrong choice. Which of these can be shown by a pie chart?
 \begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
 \item How a family spends its monthly income.
@@ -318,15 +317,9 @@ When the data are given as percentages, the whole is 100. So the central angle i
 \item The number of students in a class who walk, cycle or come by bus to school.
 \item The heights of five friends.
 \end{enumerate}
+\ansin{In (i) the full circle stands for the family's whole monthly income, and each slice is the share spent on one thing, so a pie chart works. In (ii) the full circle would stand for seven temperatures added together, which is not an amount of anything, so a pie chart is the wrong choice; a bar graph shows the temperatures better. In (iii) the full circle stands for all the students in the class, and each slice is one way of coming to school, so a pie chart works. In (iv) the full circle would stand for five heights added together, which also means nothing, so a pie chart is the wrong choice; a bar graph is better. So only (i) and (iii) can be shown by a pie chart.}
 \end{enumerate}
 
-\begin{answerblock}
-\ans{(a)} Ravi's angles add up to $162^\circ+108^\circ+36^\circ+64^\circ=370^\circ$. A full circle is only $360^\circ$, so at least one angle is wrong. The total alone does not tell us how many are wrong, so we check every angle.
-There are 40 families, so each family gets $360^\circ\div40=9^\circ$. Checking each angle gives shop packets $18\times9^\circ=162^\circ$, milk society $12\times9^\circ=108^\circ$ and own cow $4\times9^\circ=36^\circ$, which are all correct.
-The milkman sector is for 6 families, so its angle should be $6\times9^\circ=54^\circ$, not $64^\circ$. So only the milkman angle is wrong. With $54^\circ$, the total is $360^\circ$.
-\ans{(b)} Every student in the class is in exactly one of the four groups, so the four percentages must add up to 100\%. Here they add up to $40\% + 35\% + 20\% + 10\% = 105\%$. So at least one percentage is wrong, and the teacher must check the results again before drawing the chart.
-\ans{(c)} In (i) the full circle stands for the family's whole monthly income, and each slice is the share spent on one thing, so a pie chart works. In (ii) the full circle would stand for seven temperatures added together, which is not an amount of anything, so a pie chart is the wrong choice; a bar graph shows the temperatures better. In (iii) the full circle stands for all the students in the class, and each slice is one way of coming to school, so a pie chart works. In (iv) the full circle would stand for five heights added together, which also means nothing, so a pie chart is the wrong choice; a bar graph is better. So only (i) and (iii) can be shown by a pie chart.
-\end{answerblock}
 
 A pie chart shows how one whole is split into parts. The parts must add up to the whole, and the central angles must add up to $360^\circ$.
 
@@ -353,13 +346,11 @@ This pie chart shows how a school spent its Sports Day budget. The school spent 
 
 \begin{enumerate}[label=(\alph*),leftmargin=*]
 \item The sector for students who walk has a central angle of $72^\circ$. How many students walk?
+\ansin{The sector is $\dfrac{72}{360}=\dfrac{1}{5}$ of the circle, and $\dfrac{1}{5}$ of 600 students is 120 students. So 120 students walk.}
 \item 210 students come by school bus. What is the central angle of the school bus sector?
+\ansin{The bus students are $\dfrac{210}{600}$ of the school, so the central angle is $\dfrac{210}{600}\times360^\circ=126^\circ$.}
 \end{enumerate}
 
-\begin{answerblock}
-\ans{(a)} The sector is $\dfrac{72}{360}=\dfrac{1}{5}$ of the circle, and $\dfrac{1}{5}$ of 600 is 120. So 120 students walk.
-\ans{(b)} The central angle is $\dfrac{210}{600}\times360^\circ=126^\circ$.
-\end{answerblock}
 
 \needspace{16\baselineskip}
 \begin{exercise}{3}
