@@ -1,0 +1,275 @@
+\section*{3. Filling a cylinder}
+
+A one-rupee coin is a very short cylinder. Stack coins one on top of another and you get a taller cylinder.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  % stack of ten thin coins
+  \fill[black!8] (-0.9,3.0) -- (-0.9,0) arc[start angle=180,end angle=360,x radius=0.9,y radius=0.27] -- (0.9,3.0) -- cycle;
+  \draw[dashed] (0.9,0) arc[start angle=0,end angle=180,x radius=0.9,y radius=0.27];
+  \foreach \k in {1,...,9}{\draw[thin] (-0.9,{0.3*\k}) arc[start angle=180,end angle=360,x radius=0.9,y radius=0.27];}
+  \draw (-0.9,0) arc[start angle=180,end angle=360,x radius=0.9,y radius=0.27];
+  \draw (-0.9,0) -- (-0.9,3.0);
+  \draw (0.9,0) -- (0.9,3.0);
+  \filldraw[fill=black!16,draw=black] (0,3.0) ellipse[x radius=0.9,y radius=0.27];
+  \node[left=3pt] at (-0.9,1.5) {$h$};
+  % one coin separately, face shaded
+  \fill[black!8] (2.2,0.3) -- (2.2,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (3.8,0.3) -- cycle;
+  \draw[dashed] (3.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
+  \draw (2.2,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
+  \draw (2.2,0) -- (2.2,0.3);
+  \draw (3.8,0) -- (3.8,0.3);
+  \filldraw[fill=black!16,draw=black] (3.0,0.3) ellipse[x radius=0.8,y radius=0.24];
+  \node at (3.0,1.2) {face area $\pi r^2$};
+  \draw[-{Latex[length=1.5mm]},thin] (3.0,0.93) -- (3.0,0.60);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A one-rupee coin has a circular face of radius $14$ mm and is $2$ mm thick. Find the area of its face. Then find the volume of one coin (face area $\times$ thickness).
+\ansin{The face is a circle of radius $14$ mm:
+\[ \text{Face area}=\dfrac{22}{7}\times14\times14=616\ \text{mm}^2. \]
+The coin is a very short cylinder of face area $616$ mm$^2$ and thickness $2$ mm, so
+\[ \text{Volume of one coin}=616\times2=1232\ \text{mm}^3. \]}
+
+\item Find the volume of a stack of $10$ such coins in two ways: (i) $10\times$ volume of one coin, (ii) face area $\times$ height of the stack. (Each coin has face area $616$ mm$^2$, thickness $2$ mm and volume $1232$ mm$^3$.)
+\ansin{(i) Ten coins of volume $1232$ mm$^3$ each:
+\[ 10\times1232=12\,320\ \text{mm}^3. \]
+(ii) The stack is $10$ coins of thickness $2$ mm, so its height is
+\[ 10\times2=20\ \text{mm}. \]
+Face area $\times$ height of the stack:
+\[ 616\times20=12\,320\ \text{mm}^3. \]
+Both ways agree.}
+\end{enumerate}
+
+Any cylinder is like a stack of thin circles. So:
+
+\begin{definition}
+For a cylinder of base radius $r$ and height $h$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Volume $=$ area of base $\times$ height $=\pi r^2h$.
+\end{itemize}
+This is the same idea as for a cuboid: area of base $\times$ height. Capacity in litres: $1000$ cm$^3=1$ litre.
+\end{definition}
+
+Back to the two tubes from Section 1.
+
+\begin{enumerate}[label=(\alph*),start=3,leftmargin=*]
+\item Tube A from Section 1 has radius $7$ cm and height $22$ cm. Tube B has radius $3.5$ cm and height $44$ cm. Find the volume of each tube. Was your guess right?
+\ansin{Tube A, radius $7$ cm and height $22$ cm:
+\[ \text{Volume}=\dfrac{22}{7}\times7\times7\times22=3388\ \text{cm}^3. \]
+Tube B, radius $3.5$ cm and height $44$ cm:
+\[ \text{Volume}=\dfrac{22}{7}\times3.5\times3.5\times44=1694\ \text{cm}^3. \]
+Tube A holds $3388$ cm$^3$ and Tube B holds $1694$ cm$^3$. Tube A holds twice as much, although both tubes use the same paper ($968$ cm$^2$).}
+
+\item Tube A is twice as wide as Tube B but only half as tall. Why does Tube A still hold more?
+\ansin{In $\pi r^2h$ the radius is used twice (as $r\times r$) but the height only once. Doubling $r$ makes the base area $4$ times larger; halving $h$ only halves the volume. So Tube A's volume is $4\div2=2$ times Tube B's volume.}
+\end{enumerate}
+
+\facilitatornote{Ask students to compare (c) with their guess from Section 1(a) before you explain (d).}
+
+\begin{example}
+A cylindrical oil drum has radius $35$ cm and height $1$ m. How many litres of oil can it hold?
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
+  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) -- (-0.8,2.4);
+  \draw (0.8,0) -- (0.8,2.4);
+  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
+  \draw (0,2.4) -- (0.8,2.4);
+  \node[right=2pt] at (0.8,2.4) {$35$ cm};
+  \node[left=3pt] at (-0.8,1.2) {$1$ m};
+\end{tikzpicture}
+\end{center}
+
+\given Radius $r=35$ cm; height $h=1$ m $=100$ cm (both in the same unit).
+\tofind the capacity of the drum in litres.
+
+Volume of the cylinder:
+\[ V=\dfrac{22}{7}\times35\times35\times100=385\,000\ \text{cm}^3. \]
+Since $1000$ cm$^3=1$ litre:
+\[ \text{Capacity}=\dfrac{385\,000}{1000}=385\ \text{litres}. \]
+
+\answer $385$ litres.
+\end{example}
+
+\begin{exercise}{2}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item A cylindrical water tank on a house in Madurai has radius $70$ cm and height $2$ m. How many litres of water can it hold?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
+  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) -- (-0.8,2.4);
+  \draw (0.8,0) -- (0.8,2.4);
+  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
+  \draw (0,2.4) -- (0.8,2.4);
+  \node[right=2pt] at (0.8,2.4) {$70$ cm};
+  \node[left=3pt] at (-0.8,1.2) {$200$ cm};
+\end{tikzpicture}
+\end{center}
+\given Radius $r=70$ cm; height $h=2$ m.
+\tofind the capacity of the tank in litres.
+
+The height is changed to centimetres so that both measurements are in the same unit:
+\[ h=2\ \text{m}=200\ \text{cm}. \]
+Volume of the cylindrical tank:
+\[ V=\dfrac{22}{7}\times70\times70\times200=3\,080\,000\ \text{cm}^3. \]
+Since $1000$ cm$^3=1$ litre:
+\[ \text{Capacity}=\dfrac{3\,080\,000}{1000}=3080\ \text{litres}. \]
+\answer $3080$ litres.
+\end{answerblock}
+
+\item A milk can is a cylinder of radius $14$ cm. It holds $15.4$ litres of milk when full. Find its height.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
+  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) -- (-0.8,2.4);
+  \draw (0.8,0) -- (0.8,2.4);
+  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
+  \draw (0,2.4) -- (0.8,2.4);
+  \node[right=2pt] at (0.8,2.4) {$14$ cm};
+  \node[left=3pt] at (-0.8,1.2) {$h$};
+\end{tikzpicture}
+\end{center}
+\given Radius $r=14$ cm; capacity $=15.4$ litres.
+\tofind the height $h$ of the can.
+
+The capacity in cubic centimetres is
+\[ 15.4\ \text{litres}=15.4\times1000=15\,400\ \text{cm}^3. \]
+Area of the circular base:
+\[ \text{Base area}=\dfrac{22}{7}\times14\times14=616\ \text{cm}^2. \]
+Since volume $=$ base area $\times$ height, the height is
+\[ h=\dfrac{15\,400}{616}=25\ \text{cm}. \]
+\answer $h=25$ cm.
+\end{answerblock}
+
+\item A school gives milk to its students in cylindrical glasses of diameter $7$ cm. Each glass is filled to a height of $12$ cm. How many litres of milk are needed for $1600$ students?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.7,2.4) -- (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21] -- (0.7,2.4) -- cycle;
+  \draw[dashed] (0.7,0) arc[start angle=0,end angle=180,x radius=0.7,y radius=0.21];
+  \draw (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21];
+  \draw (-0.7,0) -- (-0.7,2.4);
+  \draw (0.7,0) -- (0.7,2.4);
+  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.7,y radius=0.21];
+  \draw (0,2.4) -- (0.7,2.4);
+  \node[right=2pt] at (0.7,2.4) {$3.5$ cm};
+  \node[left=3pt] at (-0.7,1.2) {$12$ cm};
+\end{tikzpicture}
+\end{center}
+\given Diameter of a glass $=7$ cm, so radius $=3.5$ cm; height filled $=12$ cm; number of students $=1600$.
+\tofind the total milk needed in litres.
+
+The radius is half of the diameter $7$ cm, that is $3.5$ cm. Volume of one glass:
+\[ V=\dfrac{22}{7}\times3.5\times3.5\times12=462\ \text{cm}^3. \]
+Milk for $1600$ students:
+\[ 462\times1600=739\,200\ \text{cm}^3. \]
+Converting to litres:
+\[ \dfrac{739\,200}{1000}=739.2\ \text{litres}. \]
+\answer $739.2$ litres.
+\end{answerblock}
+
+\item A solid metal cube of side $12$ cm is melted and made into solid rods, each a cylinder of radius $2$ cm and height $12$ cm. Find (a) the volume of the cube, (b) the volume of one rod, (c) the number of complete rods that can be made.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.7,2.4) -- (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21] -- (0.7,2.4) -- cycle;
+  \draw[dashed] (0.7,0) arc[start angle=0,end angle=180,x radius=0.7,y radius=0.21];
+  \draw (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21];
+  \draw (-0.7,0) -- (-0.7,2.4);
+  \draw (0.7,0) -- (0.7,2.4);
+  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.7,y radius=0.21];
+  \draw (0,2.4) -- (0.7,2.4);
+  \node[right=2pt] at (0.7,2.4) {$2$ cm};
+  \node[left=3pt] at (-0.7,1.2) {$12$ cm};
+\end{tikzpicture}
+\end{center}
+\given Cube of side $12$ cm; each rod is a cylinder of radius $2$ cm and height $12$ cm.
+\tofind (a) the volume of the cube, (b) the volume of one rod, (c) the number of complete rods.
+
+\ans{(a)} Volume of the cube:
+\[ V=12\times12\times12=1728\ \text{cm}^3. \]
+
+\ans{(b)} Volume of one rod:
+\[ V=\dfrac{22}{7}\times2\times2\times12=\dfrac{1056}{7}\approx150.9\ \text{cm}^3. \]
+
+\ans{(c)} The number of rods is the volume of the cube divided by the volume of one rod:
+\[ 1728\div\dfrac{1056}{7}=1728\times\dfrac{7}{1056}\approx11.4. \]
+So $11$ complete rods can be made; the metal left over is not enough for a $12$th rod.
+\answer (a) $1728$ cm$^3$; (b) about $150.9$ cm$^3$; (c) $11$ complete rods.
+\end{answerblock}
+
+\item A thirsty crow finds a glass jar shaped like a cylinder of radius $7$ cm. The water is too low. The crow drops in small stones, each a cube of side $2$ cm, which sink to the bottom. How many stones must it drop to raise the water by $4$ cm?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
+  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
+  \draw (-0.8,0) -- (-0.8,2.4);
+  \draw (0.8,0) -- (0.8,2.4);
+  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
+  \draw (0,2.4) -- (0.8,2.4);
+  \node[right=2pt] at (0.8,2.4) {$7$ cm};
+  \node[left=3pt] at (-0.8,1.2) {$4$ cm};
+\end{tikzpicture}
+\end{center}
+\given Jar radius $r=7$ cm; water rises by $4$ cm; each stone is a cube of side $2$ cm.
+\tofind the number of stones the crow must drop.
+
+The water pushed up forms a cylinder of radius $7$ cm and height $4$ cm:
+\[ V=\dfrac{22}{7}\times7\times7\times4=616\ \text{cm}^3. \]
+Each stone pushes up water equal to its own volume. Volume of one stone:
+\[ 2\times2\times2=8\ \text{cm}^3. \]
+Number of stones:
+\[ \dfrac{616}{8}=77. \]
+\answer $77$ stones.
+\end{answerblock}
+
+\item An iron pipe is $70$ cm long. Its outer radius is $5$ cm and its inner radius is $2$ cm. Draw a rough diagram of the pipe and mark the measurements. Find the volume of iron in the pipe.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!25,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.9,2.05) {$5$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.35,1.93) -- (-0.70,1.83);
+  \node at (-1.95,0.95) {$2$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.42,0.98) -- (-0.47,0.95);
+  % length
+  \node[below=6pt] at (0.5,0) {$70$ cm};
+\end{tikzpicture}
+\end{center}
+\given Pipe length $=70$ cm; outer radius $=5$ cm; inner radius $=2$ cm.
+\tofind the volume of iron in the pipe.
+
+The iron is the outer cylinder minus the hollow inner cylinder. Outer cylinder:
+\[ V_{\text{outer}}=\dfrac{22}{7}\times5\times5\times70=5500\ \text{cm}^3. \]
+Inner hollow cylinder:
+\[ V_{\text{inner}}=\dfrac{22}{7}\times2\times2\times70=880\ \text{cm}^3. \]
+Volume of iron:
+\[ V=5500-880=4620\ \text{cm}^3. \]
+Equivalently,
+\[ \dfrac{22}{7}\times(5^2-2^2)\times70=\dfrac{22}{7}\times21\times70=4620\ \text{cm}^3. \]
+\answer $4620$ cm$^3$.
+\end{answerblock}
+\end{exercise}

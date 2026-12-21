@@ -1,0 +1,296 @@
+\section*{4. Slicing a cylinder}
+
+Amma slices a cucumber (shaped like a cylinder) in two ways: across, into round pieces, and along its length, through the middle.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % across: cylinder with horizontal slice
+  \fill[black!8] (-1,0) -- (-1,2.3) -- (1,2.3) -- (1,0) -- cycle;
+  \fill[black!8] (0,0) ellipse [x radius=1, y radius=0.33];
+  \filldraw[fill=black!16,draw=black] (0,2.3) ellipse [x radius=1, y radius=0.33];
+  \draw (-1,0) -- (-1,2.3);
+  \draw (1,0) -- (1,2.3);
+  \draw (-1,0) arc[start angle=180, end angle=360, x radius=1, y radius=0.33];
+  \draw[dashed] (1,0) arc[start angle=0, end angle=180, x radius=1, y radius=0.33];
+  \filldraw[fill=black!25,draw=black] (0,1.15) ellipse [x radius=1, y radius=0.33];
+  \node[below=2pt] at (0,-0.33) {across};
+
+  % slice as a circle
+  \filldraw[fill=black!16,draw=black] (2.5,1.3) circle (0.75);
+  \draw (2.5,1.3) -- (3.25,1.3);
+  \node[right=2pt] at (3.25,1.3) {$r$};
+
+  % along: cylinder with vertical slice through the axis
+  \fill[black!8] (4,0) -- (4,2.3) -- (6,2.3) -- (6,0) -- cycle;
+  \fill[black!8] (5,0) ellipse [x radius=1, y radius=0.33];
+  \filldraw[fill=black!16,draw=black] (5,2.3) ellipse [x radius=1, y radius=0.33];
+  \fill[black!20,opacity=0.8] (4,0) rectangle (6,2.3);
+  \draw (4,0) -- (4,2.3);
+  \draw (6,0) -- (6,2.3);
+  \draw (4,2.3) -- (6,2.3);
+  \draw[dashed] (5,1.97) -- (5,2.63);
+  \draw (4,0) arc[start angle=180, end angle=360, x radius=1, y radius=0.33];
+  \draw[dashed] (6,0) arc[start angle=0, end angle=180, x radius=1, y radius=0.33];
+  \draw (5,2.3) ellipse [x radius=1, y radius=0.33];
+  \node[below=2pt] at (5,-0.33) {along};
+
+  % slice as a rectangle
+  \filldraw[fill=black!16,draw=black] (7.0,0) rectangle (8.8,2.3);
+  \node[below=3pt] at (7.9,0) {$2r$};
+  \node[right=3pt] at (8.8,1.15) {$h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item What shape is a slice cut across (parallel to the base)?
+\ansin{A circle, the same size as the base.}
+\item What shape is a slice cut along the length through the centre? What are its length and width?
+\ansin{A rectangle, $h$ long and $2r$ (the diameter) wide.}
+\item A cylinder has radius $7$ cm and height $20$ cm. Find the area of each kind of slice.
+\ansin{Across (a circle):
+\[ \dfrac{22}{7}\times7\times7=154\ \text{cm}^2. \]
+Along (a rectangle):
+\[ 14\times20=280\ \text{cm}^2. \]}
+\item Can the slice along the length ever be a square? When?
+\ansin{Yes, when the height equals the diameter, $h=2r$.}
+\end{enumerate}
+
+A slice like this is called a \textbf{cross-section}. The cross-section parallel to the base is used for volume: volume $=$ area of cross-section $\times$ height.
+
+\section*{5. What if the radius or the height changes?}
+
+Cylinder A has radius $7$ cm and height $20$ cm. Cylinder B has twice the radius of A and half its height.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the radius and height of B. Then find the curved surface area of A and of B.
+\ansin{B: $r=14$ cm, $h=10$ cm. CSA of A:
+\[ 2\times\dfrac{22}{7}\times7\times20=880\ \text{cm}^2, \]
+CSA of B:
+\[ 2\times\dfrac{22}{7}\times14\times10=880\ \text{cm}^2. \]}
+\item Find the volume of A and of B.
+\ansin{A:
+\[ \dfrac{22}{7}\times7\times7\times20=3080\ \text{cm}^3, \]
+B:
+\[ \dfrac{22}{7}\times14\times14\times10=6160\ \text{cm}^3. \]}
+\item Write the ratio CSA of A : CSA of B and volume of A : volume of B.
+\ansin{CSA $1:1$. Volume $1:2$.}
+\item Would the ratios be the same for any cylinder A, if B has twice its radius and half its height? Explain using $r$ and $h$.
+\ansin{Yes. For a cylinder of radius $r$ and height $h$,
+\[ \text{CSA of B}=2\pi(2r)\left(\dfrac{h}{2}\right)=2\pi rh, \]
+\[ \text{Volume of B}=\pi(2r)^2\left(\dfrac{h}{2}\right)=2\pi r^2h. \]
+So the curved surface area is the same as A and the volume is twice that of A.}
+\end{enumerate}
+
+\noindent\textbf{Radius affects volume as $r\times r$, so changing the radius changes the volume much more than changing the height.}
+
+\begin{exercise}{3}
+\item[]{\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\item The radii of two cylinders are in the ratio $2:3$, and their heights are in the ratio $3:2$. Find (a) the ratio of their volumes, (b) the ratio of their curved surface areas.
+\begin{answerblock}
+\given Radii $r_1:r_2=2:3$; heights $h_1:h_2=3:2$.
+\tofind (a) $V_1:V_2$, (b) $\text{CSA}_1:\text{CSA}_2$.
+Let $r_1=2k$, $r_2=3k$, $h_1=3m$, $h_2=2m$.
+\ans{(a)} Volume is proportional to $r^2h$:
+\[ V_1:V_2=(2k)^2(3m):(3k)^2(2m)=12:18=2:3. \]
+\ans{(b)} Curved surface area is proportional to $rh$:
+\[ \text{CSA}_1:\text{CSA}_2=(2k)(3m):(3k)(2m)=6:6=1:1. \]
+\answer (a) $2:3$; (b) $1:1$.
+\end{answerblock}
+
+\item A cube has edge $14$ cm. The largest possible cylinder is cut out of it. Draw a rough diagram. Find (a) the radius and height of the cylinder, (b) its volume, (c) what fraction of the cube's volume it is.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % oblique cube, edge 14 cm, with the largest cylinder inside it
+  \fill[black!12] (0,2.6) -- (2.6,2.6) -- (3.4,3.0) -- (0.8,3.0) -- cycle;
+  \fill[black!12] (2.6,0) -- (2.6,2.6) -- (3.4,3.0) -- (3.4,0.4) -- cycle;
+  \fill[black!8]  (0,0) -- (2.6,0) -- (2.6,2.6) -- (0,2.6) -- cycle;
+  % hidden edges of the cube
+  \draw[dashed] (0,0) -- (0.8,0.4);
+  \draw[dashed] (0.8,0.4) -- (3.4,0.4);
+  \draw[dashed] (0.8,0.4) -- (0.8,3.0);
+  % visible edges of the cube
+  \draw (0,0) rectangle (2.6,2.6);
+  \draw (0,2.6) -- (0.8,3.0) -- (3.4,3.0);
+  \draw (2.6,2.6) -- (3.4,3.0);
+  \draw (2.6,0) -- (3.4,0.4) -- (3.4,3.0);
+  % cylinder: circle inscribed in the front face, back circle hidden
+  \filldraw[fill=black!25,draw=black] (1.3,1.3) circle (1.3);
+  \draw[dashed] (2.1,1.7) circle (1.3);
+  \draw[dashed] (0.719,2.462) -- (1.519,2.862);
+  \draw[dashed] (1.881,0.138) -- (2.681,0.538);
+  % radius and edge labels
+  \draw (1.3,1.3) -- (2.6,1.3);
+  \node[above=3pt] at (1.95,1.3) {$7$ cm};
+  \node[below=4pt] at (1.3,0) {$14$ cm};
+\end{tikzpicture}
+\end{center}
+\given Cube of edge $14$ cm; the largest possible cylinder is cut out of it.
+\tofind (a) its radius and height, (b) its volume, (c) the fraction of the cube's volume it is.
+\ans{(a)} The largest circle that fits on a face has diameter equal to the cube's edge, so $2r=14$, giving $r=7$ cm. The cylinder runs the full edge of the cube, so $h=14$ cm.
+\ans{(b)}
+\[ V=\dfrac{22}{7}\times7\times7\times14=2156\ \text{cm}^3. \]
+\ans{(c)} Volume of the cube $=14^3=2744$ cm$^3$.
+\[ \text{Fraction}=\dfrac{2156}{2744}=\dfrac{11}{14}. \]
+\answer (a) $r=7$ cm, $h=14$ cm; (b) $2156$ cm$^3$; (c) $\dfrac{11}{14}$ of the cube's volume.
+\end{answerblock}
+
+\item The edge of a cube is $r$ cm. The largest possible cylinder is cut out of it. Find the volume of the cylinder in terms of $r$.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % oblique cube, edge r, with the largest cylinder inside it
+  \fill[black!12] (0,2.6) -- (2.6,2.6) -- (3.4,3.0) -- (0.8,3.0) -- cycle;
+  \fill[black!12] (2.6,0) -- (2.6,2.6) -- (3.4,3.0) -- (3.4,0.4) -- cycle;
+  \fill[black!8]  (0,0) -- (2.6,0) -- (2.6,2.6) -- (0,2.6) -- cycle;
+  % hidden edges of the cube
+  \draw[dashed] (0,0) -- (0.8,0.4);
+  \draw[dashed] (0.8,0.4) -- (3.4,0.4);
+  \draw[dashed] (0.8,0.4) -- (0.8,3.0);
+  % visible edges of the cube
+  \draw (0,0) rectangle (2.6,2.6);
+  \draw (0,2.6) -- (0.8,3.0) -- (3.4,3.0);
+  \draw (2.6,2.6) -- (3.4,3.0);
+  \draw (2.6,0) -- (3.4,0.4) -- (3.4,3.0);
+  % cylinder: circle inscribed in the front face, back circle hidden
+  \filldraw[fill=black!25,draw=black] (1.3,1.3) circle (1.3);
+  \draw[dashed] (2.1,1.7) circle (1.3);
+  \draw[dashed] (0.719,2.462) -- (1.519,2.862);
+  \draw[dashed] (1.881,0.138) -- (2.681,0.538);
+  % radius and edge labels
+  \draw (1.3,1.3) -- (2.6,1.3);
+  \node[above=3pt] at (1.95,1.3) {$\dfrac{r}{2}$};
+  \node[below=4pt] at (1.3,0) {$r$};
+\end{tikzpicture}
+\end{center}
+\given Cube of edge $r$ cm; the largest possible cylinder is cut out of it.
+\tofind the volume of the cylinder in terms of $r$.
+The largest circle on a face of side $r$ has diameter $r$, so its radius is $r/2$. The height of the cylinder is the edge of the cube, $r$.
+\[ V=\pi\left(\dfrac{r}{2}\right)^2\times r=\pi\times\dfrac{r^2}{4}\times r=\dfrac{\pi r^3}{4}\ \text{cm}^3. \]
+\answer $\dfrac{\pi r^3}{4}$ cm$^3$.
+\end{answerblock}
+
+\item Priya says, ``If I double the radius of a cylinder and keep the height the same, its volume doubles.'' Is she right? Explain with an example.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (0.05,0) -- (0.05,2.0) -- (1.75,2.0) -- (1.75,0) -- cycle;
+  \fill[black!8] (0.9,0) ellipse [x radius=0.85, y radius=0.28];
+  \filldraw[fill=black!16,draw=black] (0.9,2.0) ellipse [x radius=0.85, y radius=0.28];
+  \draw (0.05,0) -- (0.05,2.0);
+  \draw (1.75,0) -- (1.75,2.0);
+  \draw (0.05,0) arc[start angle=180, end angle=360, x radius=0.85, y radius=0.28];
+  \draw[dashed] (1.75,0) arc[start angle=0, end angle=180, x radius=0.85, y radius=0.28];
+  \draw (0.9,2.0) -- (1.75,2.0);
+  \node[right=2pt] at (1.75,2.0) {$7$ cm};
+  \node[left=3pt] at (0.05,1.0) {$10$ cm};
+
+  \fill[black!8] (3.1,0) -- (3.1,2.0) -- (5.9,2.0) -- (5.9,0) -- cycle;
+  \fill[black!8] (4.5,0) ellipse [x radius=1.4, y radius=0.46];
+  \filldraw[fill=black!16,draw=black] (4.5,2.0) ellipse [x radius=1.4, y radius=0.46];
+  \draw (3.1,0) -- (3.1,2.0);
+  \draw (5.9,0) -- (5.9,2.0);
+  \draw (3.1,0) arc[start angle=180, end angle=360, x radius=1.4, y radius=0.46];
+  \draw[dashed] (5.9,0) arc[start angle=0, end angle=180, x radius=1.4, y radius=0.46];
+  \draw (4.5,2.0) -- (5.9,2.0);
+  \node[right=2pt] at (5.9,2.0) {$14$ cm};
+  \node[left=3pt] at (3.1,1.0) {$10$ cm};
+\end{tikzpicture}
+\end{center}
+\given A cylinder of radius $r$ and height $h$. Example: $r=7$ cm, $h=10$ cm, and then radius doubled to $14$ cm with the same height $10$ cm.
+\tofind whether doubling the radius doubles the volume.
+\[ V=\pi r^2h. \]
+With radius $2r$ and the same height,
+\[ V'=\pi(2r)^2h=4\pi r^2h=4V. \]
+So the volume becomes four times, not two times.
+Example:
+With radius $7$ cm and height $10$ cm, the volume is
+\[ \dfrac{22}{7}\times7\times7\times10=1540\ \text{cm}^3. \]
+With radius $14$ cm and the same height, the volume is
+\[ \dfrac{22}{7}\times14\times14\times10=6160\ \text{cm}^3, \]
+which is $4\times1540$.
+\answer No. The volume becomes four times, because the radius is squared: $V=\pi r^2h$.
+\end{answerblock}
+\end{exercise}
+
+\section*{6. The road roller}
+
+A road roller is a heavy cylinder that rolls over the road. In one full turn, its curved surface touches the ground once.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % flattened strip on the ground behind the roller
+  \filldraw[fill=black!12,draw=black] (-4.75,0) -- (0.35,0) -- (1.35,0.5) -- (-3.75,0.5) -- cycle;
+  % ground line
+  \draw[line width=0.8pt] (-5.9,0) -- (4.5,0);
+  % roller: cylinder with its axis going into the page, resting on the ground
+  \fill[black!8] (1.998,1.705) -- (2.998,2.205) -- (3.802,0.595) -- (2.802,0.095) -- cycle;
+  \fill[black!8] (3.4,1.4) circle (0.9);
+  \draw[dashed] (3.4,1.4) circle (0.9);
+  \draw (1.998,1.705) -- (2.998,2.205);
+  \draw (2.802,0.095) -- (3.802,0.595);
+  \filldraw[fill=black!16,draw=black] (2.4,0.9) circle (0.9);
+  % labels
+  \node[below=4pt] at (-2.2,0) {one turn $=2\pi r$};
+  \node[left=3pt,align=right] at (-4.6,0.5) {length\\of roller};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Explain why the area flattened in one turn equals the curved surface area of the roller.
+\ansin{In one turn every point of the curved surface touches the ground once. The flattened strip is the curved surface opened out flat: $2\pi r$ long and as wide as the roller, so its area is $2\pi rh$.}
+\item A roller has diameter $1.4$ m and length $2$ m. Find the area it flattens in $100$ turns.
+\ansin{$r=0.7$ m. In one turn the area is the curved surface:
+\[ 2\times\dfrac{22}{7}\times0.7\times2=8.8\ \text{m}^2. \]
+In $100$ turns: $100\times8.8=880$ m$^2$.}
+\end{enumerate}
+
+\begin{exercise}{4}
+\item[]{\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\item A garden roller has radius $35$ cm and length $1$ m. How many turns does it need to roll a lawn of area $66$ m$^2$?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (0,0) -- (1.8,0) arc[start angle=-90, end angle=90, x radius=0.3, y radius=0.75] -- (0,1.5) -- cycle;
+  \filldraw[fill=black!16,draw=black] (1.8,0.75) ellipse [x radius=0.3, y radius=0.75];
+  \draw (0,1.5) -- (1.8,1.5);
+  \draw (0,0) -- (1.8,0);
+  \draw (0,1.5) arc[start angle=90, end angle=270, x radius=0.3, y radius=0.75];
+  \draw[dashed] (0,0) arc[start angle=-90, end angle=90, x radius=0.3, y radius=0.75];
+  \draw (1.8,0.75) -- (2.1,0.75);
+  \node[right=2pt] at (2.1,0.75) {$r$};
+  \node[below=3pt] at (0.9,0) {$1$ m};
+\end{tikzpicture}
+\end{center}
+\given Roller radius $35$ cm $=0.35$ m, length $1$ m; lawn area $=66$ m$^2$.
+\tofind the number of turns.
+In one full turn the roller flattens its curved surface:
+\[ \text{One turn}=2\pi rh=2\times\dfrac{22}{7}\times0.35\times1=2.2\ \text{m}^2. \]
+\[ \text{Turns}=\dfrac{66}{2.2}=30. \]
+\answer $30$ turns.
+\end{answerblock}
+
+\item A paint roller is a cylinder of radius $2$ cm and length $21$ cm. Draw a rough diagram. How many full turns does it need to paint a wall section of $5280$ cm$^2$?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (0,0) -- (1.8,0) arc[start angle=-90, end angle=90, x radius=0.3, y radius=0.75] -- (0,1.5) -- cycle;
+  \filldraw[fill=black!16,draw=black] (1.8,0.75) ellipse [x radius=0.3, y radius=0.75];
+  \draw (0,1.5) -- (1.8,1.5);
+  \draw (0,0) -- (1.8,0);
+  \draw (0,1.5) arc[start angle=90, end angle=270, x radius=0.3, y radius=0.75];
+  \draw[dashed] (0,0) arc[start angle=-90, end angle=90, x radius=0.3, y radius=0.75];
+  \draw (1.8,0.75) -- (2.1,0.75);
+  \node[right=2pt] at (2.1,0.75) {$r$};
+  \node[below=3pt] at (0.9,0) {$21$ cm};
+\end{tikzpicture}
+\end{center}
+\given Paint roller radius $2$ cm, length $21$ cm; wall area $=5280$ cm$^2$.
+\tofind the number of full turns.
+In one full turn the roller paints its curved surface:
+\[ \text{One turn}=2\pi rh=2\times\dfrac{22}{7}\times2\times21=264\ \text{cm}^2. \]
+\[ \text{Turns}=\dfrac{5280}{264}=20. \]
+\answer $20$ turns.
+\end{answerblock}
+\end{exercise}
+
