@@ -56,6 +56,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - Some questions: tell students to draw a rough diagram; sometimes make drawing a marked part.
 - Stay within what has been taught. Do not repeat earlier questions.
 - Few rules and names: students should get the idea implicitly by solving, not by memorising labels and rule boxes (e.g. no antecedent/consequent, extremes/means). Name a term only when it is really needed (Shashi, 8 Dec 2026).
+- Exercises: no drill for its own sake. Some repetition for practice is fine, but each question should show the idea from a new angle; merge or drop look-alike questions. Claude judges the count (Shashi, 21 Dec 2026).
 - Build every chapter to keep students interested: real situations, puzzles and things they do or find out themselves, not a dry list of rules and drills (Shashi, 7 Dec 2026).
 - Number every sheet in its heading: "Problem Set 1", "Problem Set 2", "Test 1" (Shashi, 12 Dec 2026).
 - fc copies say "fc" at the top. Student copies never mention fc or teacher copies (Shashi, 12 Dec 2026).
