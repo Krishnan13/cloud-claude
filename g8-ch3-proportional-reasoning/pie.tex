@@ -22,7 +22,7 @@
 \newcommand{\smallpie}[1]{{\def\pcT{361}\def\pcF{\footnotesize}\piechart[1.4]{#1}}}
 % Answer placed directly under a question part (fc copy only)
 \ifteacher
-\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answer:} #1\par}\smallskip}
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answer:} #1\par}\smallskip}
 \else
 \newcommand{\ansin}[1]{}
 \fi

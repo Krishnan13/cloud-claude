@@ -29,7 +29,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
       bash /usr/local/bin/delegate.sh -m <model> -d <folder> -t <turns> "task"
 
   - `deepseek/deepseek-v4.1-flash` (or fast: `deepseek/deepseek-v4.1-flash-fast`): routine work.
-  - `meta/muse-spark-1.3-contributor`: independent re-solve of every answer (never show it the answers).
+  - `meta/muse-spark-1.3`: independent re-solve of every answer (never show it the answers).
   - Snippet jobs: `-t 3`, a scratch `-d`, and say "output only ..., do not create files". Strip DeepSeek's ```latex fence.
   - It runs with full tools: point `-d` only at a scratch or target folder.
   - Big papers: 2-3 DeepSeek jobs in parallel, one section each, then assemble.

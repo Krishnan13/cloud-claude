@@ -1,0 +1,515 @@
+\newif\ifteacher\teacherfalse
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
+
+\def\pcT{65}\def\pcF{\small}% sectors narrower than this many degrees get outside labels
+% Pie chart: \piechart[radius in cm]{angle/label, angle/label, ...}
+% Sectors go anticlockwise from the horizontal radius. Sectors under \pcT degrees get their label outside, with a short leader line.
+\newcommand{\piechart}[2][2]{%
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\foreach \pcA/\pcL [remember=\pcE as \pcS (initially 0)] in {#2}{%
+  \pgfmathsetmacro\pcE{\pcS+\pcA}%
+  \pgfmathsetmacro\pcM{(\pcS+\pcE)/2}%
+  \pgfmathsetmacro\pcC{cos(\pcM)}\pgfmathsetmacro\pcY{sin(\pcM)}%
+  \ifdim \pcC pt > 0.35pt \def\pcN{west}\else\ifdim \pcC pt < -0.35pt \def\pcN{east}\else\ifdim \pcY pt > 0pt \def\pcN{south}\else\def\pcN{north}\fi\fi\fi
+  \draw[line width=0.6pt] (0,0) -- (\pcS:#1) arc (\pcS:\pcE:#1) -- cycle;
+  \ifdim \pcA pt < \pcT pt
+    \draw[black!60] (\pcM:#1) -- (\pcM:#1+0.3);
+    \node[anchor=\pcN, font=\pcF, align=center, inner sep=1.5pt] at (\pcM:#1+0.34) {\pcL};
+  \else
+    \node[font=\pcF, align=center] at (\pcM:0.62*#1) {\pcL};
+  \fi
+}
+\fill (0,0) circle (0.8pt);
+\end{tikzpicture}}
+% Small pie chart for answers: radius 1.3 cm, every label outside
+\newcommand{\smallpie}[1]{{\def\pcT{361}\def\pcF{\footnotesize}\piechart[1.4]{#1}}}
+% Answer placed directly under a question part (fc copy only)
+\ifteacher
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answer:} #1\par}\smallskip}
+\else
+\newcommand{\ansin}[1]{}
+\fi
+
+% ---- class 4 figures ----
+% \shadowfig[scale]{pole height cm}{shadow length cm}{pole label}{shadow label}
+\newcommand{\shadowfig}[5][1]{%
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.center)]
+\draw[black!60, line width=0.5pt] (-0.4,0) -- (#3+0.6,0);
+\draw[line width=1.6pt] (0,0) -- (0,#2);
+\draw[line width=2.2pt, black!45] (0,0) -- (#3,0);
+\draw[densely dashed, black!70] (0,#2) -- (#3,0);
+\node[left, font=\small, align=right] at (-0.08,#2/2) {#4};
+\node[below, font=\small] at (#3/2,-0.08) {#5};
+\end{tikzpicture}}
+% \shipfig[scale]{mast cm}{hull length cm}{mast label}{length label}{caption}
+\newcommand{\shipfig}[6][1]{%
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.south)]
+\draw[line width=0.8pt, fill=black!12] (0,0) -- (#3,0) -- (#3+0.35*#2,0.35*#2) -- (-0.25*#2,0.35*#2) -- cycle;
+\draw[line width=1.2pt] (#3/2,0.35*#2) -- (#3/2,1.35*#2);
+\draw[line width=0.6pt, fill=black!5] (#3/2+0.05,1.25*#2) -- (#3/2+0.05,0.5*#2) -- (#3/2+0.55*#2,0.5*#2) -- cycle;
+\draw[|<->|, black!70] (#3/2-0.35*#2-0.25,0.35*#2) -- node[left, font=\small, align=right]{#4} (#3/2-0.35*#2-0.25,1.35*#2);
+\draw[|<->|, black!70] (0,-0.3) -- node[below, font=\small]{#5} (#3,-0.3);
+\node[font=\small\bfseries] at (#3/2,1.35*#2+0.35) {#6};
+\end{tikzpicture}}
+\begin{document}
+
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Proportional Reasoning}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 4: Direct Proportion}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims:} Students decide whether two quantities are in direct proportion. They check that one quantity divided by the other gives the same number every time. They find a missing quantity in three ways: through one unit, through ``how many times as much'', and with a proportion. They use direct proportion for speed, scale models and shadows. They name the assumption behind each answer, and they notice when real life breaks direct proportion.\par\smallskip
+\textbf{Before the class:} Students should know class 1 (ratio, proportion and the cross-multiplying check), how to change minutes into hours, and how to divide by a decimal.\par\smallskip
+\textbf{How the class works:} Section 1 is a sorting puzzle. Students meet situations that are in direct proportion and situations that only ``go up together'', before any rule. The check in Section 2 comes from their own working. No new symbols are needed; the textbook's $x_1/y_1=x_2/y_2$ form is the same check.\par\smallskip
+\textbf{Textbook coverage:} Ex 3C questions 1 to 14 all appear. Question 1 is in Section 2, questions 6, 7 and 8 are in Section 3, questions 10 and 11 are in Section 4, question 9 is Example 3, and questions 13 and 14 are in Section 6. Exercise questions 1 to 5 are Ex 3C questions 2, 3, 4, 5 and 12. Exercise questions 8 to 11 are Ex 3E questions 7 to 10. Question 12 is Ex 3E question 16(ii). Questions 13 and 14 are Ex 3F questions 1 and 4. The textbook's Example 6 (shadows) is in Section 5. Ex 3C question 15 and Example 8 (working together) are in class 5.\par\smallskip
+\textbf{Materials:} No extra materials.\par}
+\smallskip}}
+\else
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. Which ones grow together?}
+
+For each pair below, imagine that the first quantity becomes 2 times as much. Does the second quantity also become exactly 2 times as much? Answer Yes or No, and give a reason.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The weight of rice you buy at \rupee\,60 per kg, and the amount you pay.
+\ansin{Yes. The cost of 2 kg is \rupee\,120 and the cost of 4 kg is \rupee\,240, so twice the weight costs twice as much.}
+\item The distance you travel in an auto, and the fare. The auto charges \rupee\,20 to start, and then \rupee\,15 for every km.
+\ansin{No. The fare for 2 km is $\text{\rupee}\,20+\text{\rupee}\,30=\text{\rupee}\,50$. The fare for 4 km is $\text{\rupee}\,20+\text{\rupee}\,60=\text{\rupee}\,80$, which is not $2\times\text{\rupee}\,50=\text{\rupee}\,100$.}
+\item Meena's age and her brother Ravi's age. Ravi is 3 years older than Meena.
+\ansin{No. When Meena is 5, Ravi is 8. When Meena is 10, Ravi is 13, not 16.}
+\item The number of idlis Amma makes, and the amount of batter she uses.
+\ansin{Yes, if every idli uses the same amount of batter. Then twice as many idlis need twice as much batter.}
+\item The number of people in a family, and the monthly rent of their house.
+\ansin{No. The rent stays the same when one more person joins the family.}
+\item In (b), the fare goes up when the distance goes up. Why is the fare still not 2 times as much when the distance is 2 times as much?
+\ansin{The \rupee\,20 starting charge is paid only once. It does not double when the distance doubles.}
+\end{enumerate}
+
+\facilitatornote{Let students argue about (d). It is direct proportion only if every idli uses the same amount of batter. This kind of assumption comes back in Section 6.}
+
+When two quantities change so that 2 times one gives 2 times the other, 3 times one gives 3 times the other, and half of one gives half of the other, we say that the two quantities are in direct proportion.
+Going up together is not enough. The auto fare goes up with the distance, but the fare is not in direct proportion to the distance.
+
+\section*{2. Checking with a table}
+
+Rice costs \rupee\,60 per kg. This table shows the cost of different weights.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Weight of rice (kg) & 1 & 2 & 5 & 10\\
+\midrule
+Cost (\rupee) & 60 & 120 & 300 & 600\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An auto charges \rupee\,20 to start, and then \rupee\,15 for every km. This table shows its fares.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Distance (km) & 1 & 2 & 4\\
+\midrule
+Fare (\rupee) & 35 & 50 & 80\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For the rice, divide the cost by the weight in each column. What do you notice? What does this number mean in the shop?
+\ansin{Each column gives $60\div1=120\div2=300\div5=600\div10=60$. The number is always 60. It is the price of 1 kg of rice in rupees.}
+\item For the auto, divide the fare by the distance in each column. What do you notice?
+\ansin{The columns give $35\div1=35$, $50\div2=25$ and $80\div4=20$. The number changes, so the fare is not in direct proportion to the distance.}
+\item Raju looked at this table. He checked only the first two columns and said, ``$y$ is in direct proportion to $x$.'' Is he right? Explain.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$x$ & 2 & 4 & 5 & 8\\
+\midrule
+$y$ & 6 & 12 & 16 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ansin{No. The first two columns give $6\div2=3$ and $12\div4=3$. But $3\times5=15$, not 16, so the third column does not fit. Every column must be checked.}
+\end{enumerate}
+
+Two quantities are in direct proportion when one divided by the other gives the same number in every column. For rice, this number is the price of 1 kg.
+
+\medskip
+\needspace{22\baselineskip}\noindent\textbf{Try this:} For each table, find out whether $x$ and $y$ are in direct proportion. Show your check for each column.
+
+\begin{center}
+(i)\\[3pt]
+\begin{tabular}{lccccc}
+\toprule
+$x$ & 3 & 5 & 8 & 11 & 26\\
+\midrule
+$y$ & 9 & 15 & 24 & 33 & 78\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+(ii)\\[3pt]
+\begin{tabular}{lccccc}
+\toprule
+$x$ & 2.5 & 4 & 7.5 & 10 & 14\\
+\midrule
+$y$ & 10 & 16 & 30 & 40 & 42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+(iii)\\[3pt]
+\begin{tabular}{lcccccc}
+\toprule
+$x$ & 5 & 7 & 9 & 15 & 18 & 25\\
+\midrule
+$y$ & 15 & 21 & 27 & 60 & 72 & 75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\ansin{In (i), every column gives $y\div x=3$, so $x$ and $y$ are in direct proportion. In (ii), the first four columns give $y\div x=4$, but $42\div14=3$, so they are not in direct proportion. In (iii), the first three columns give 3, but $60\div15=4$, so they are not in direct proportion.}
+
+\section*{3. Finding the missing number}
+
+\begin{example}
+At a fruit stall, 12 mangoes cost \rupee\,180. Find the cost of 20 mangoes of the same kind.
+
+\given the price of 12 mangoes is \rupee\,180, and every mango has the same price.
+\tofind the cost of 20 mangoes.\par
+Twice as many mangoes cost twice as much, so the cost is in direct proportion to the number of mangoes. There are three ways to find the answer.
+
+\textbf{Way 1, through one mango:} One mango costs $\text{\rupee}\,180\div12=\text{\rupee}\,15$. So 20 mangoes cost $20\times\text{\rupee}\,15=\text{\rupee}\,300$.
+
+\textbf{Way 2, through ``how many times'':} Four mangoes are one third of 12 mangoes, so they cost $\text{\rupee}\,180\div3=\text{\rupee}\,60$. Twenty mangoes are 5 times 4 mangoes, so they cost $5\times\text{\rupee}\,60=\text{\rupee}\,300$.
+
+\textbf{Way 3, with a proportion:} Let 20 mangoes cost \rupee\,$c$. The number of mangoes and the cost are in the same ratio, so
+\[\dfrac{12}{180}=\dfrac{20}{c},\quad\text{so }12\times c=180\times20=3600\text{ and }c=3600\div12=300.\]
+
+\answer the cost of 20 mangoes is \rupee\,300. All three ways give the same answer.
+\end{example}
+
+\facilitatornote{Ask students which way they would use for 13 mangoes, and which for 24 mangoes. Way 1 suits 13 mangoes; Way 2 suits 24 mangoes, which is 2 times 12. No way is always best.}
+
+\medskip
+\noindent\textbf{Try this:} Each question below is easiest by a different way. Solve each one. Say which way you used and why.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item In a toy shop, 18 dolls cost \rupee\,630. How many dolls can be bought for \rupee\,455?
+\ansin{One doll costs $\text{\rupee}\,630\div18=\text{\rupee}\,35$ (Way 1). So \rupee\,455 buys $455\div35=13$ dolls.}
+\item In a grocery shop, 9 kg of sugar costs \rupee\,238.50. How much sugar can be bought for \rupee\,371?
+\ansin{One kg costs $\text{\rupee}\,238.50\div9=\text{\rupee}\,26.50$ (Way 1). So \rupee\,371 buys $371\div26.50=14$ kg of sugar.}
+\item In a cloth shop, 15 metres of a cloth cost \rupee\,981. What length of this cloth can be bought for \rupee\,1308?
+\ansin{One metre costs \rupee\,65.40, which is awkward, so Way 2 is easier. Here $981=3\times327$ and $1308=4\times327$, so \rupee\,1308 is $\dfrac{4}{3}$ times \rupee\,981. The length is $\dfrac{4}{3}\times15=20$ metres.}
+\end{enumerate}
+
+\section*{4. Speed, time and distance}
+
+When a vehicle moves at the same speed all the time, the distance it covers is in direct proportion to the time it takes.
+
+\begin{example}
+A train moves at the same speed all the time. It covers 75 km in 60 minutes. (a) How far does it travel in 24 minutes? (b) How long does it take to cover 175 km?
+
+\given the train covers 75 km in 60 minutes, at the same speed all the time.
+\tofind (a) the distance in 24 minutes, (b) the time for 175 km.\par
+Dividing both 75 and 60 by 15 shows that the train covers 5 km in 4 minutes.\\
+(a) The time 24 minutes is $6\times4$ minutes, so the train travels $6\times5=30$ km.\\
+(b) The distance 175 km is $35\times5$ km, so it takes $35\times4=140$ minutes, which is 2 hours 20 minutes.
+
+\answer the train travels 30 km in 24 minutes, and it takes 2 hours 20 minutes to cover 175 km.
+\end{example}
+
+\medskip
+\noindent\textbf{Try this:}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A car travels at 50 km per hour. How far does it travel in 1 hour 12 minutes?
+\ansin{One hour 12 minutes is 72 minutes. The car covers 50 km in 60 minutes, so it covers 5 km in 6 minutes. 72 minutes is $12\times6$ minutes, so the car travels $12\times5=60$ km.}
+\item Ravi walks at 5 km per hour. Meera works out how far he walks in 2 hours 24 minutes. She writes, ``2 hours 24 minutes is 2.24 hours, so Ravi walks $5\times2.24=11.2$ km.'' What is wrong with her working? Find the correct distance.
+\ansin{Meera treated 24 minutes as 0.24 hour. In fact 24 minutes is $\dfrac{24}{60}=\dfrac{2}{5}$ hour, so 2 hours 24 minutes is $2\dfrac{2}{5}$ hours, or 144 minutes. Ravi walks 1 km in 12 minutes, so in 144 minutes he walks $144\div12=12$ km.}
+\end{enumerate}
+
+\section*{5. Models and shadows}
+
+A good model of a ship has the same shape as the real ship. Every length on the model is in direct proportion to the same length on the real ship.
+
+\needspace{24\baselineskip}\begin{example}
+In a model of a ship, the mast is 9 cm high. The mast of the real ship is 15 m high. The real ship is 35 m long. How long is the model ship?
+
+\begin{center}
+\shipfig[0.55]{2.2}{4}{mast\\9 cm}{length ?}{Model}\qquad\shipfig[0.55]{3.3}{7.6}{mast\\15 m}{length 35 m}{Real ship}
+\end{center}
+
+\given model mast 9 cm, real mast 15 m, real ship 35 m long.
+\tofind the length of the model ship.\par
+Every 15 m of the real ship is 9 cm on the model. Dividing both by 3, every 5 m of the real ship is 3 cm on the model.
+The real ship is 35 m long, which is $7\times5$ m. So the model is $7\times3=21$ cm long.
+
+\answer the model ship is 21 cm long.
+\end{example}
+
+At one time of day, the sun's rays fall at the same slant on everything nearby. So, at that time, the length of a shadow is in direct proportion to the height of the object.
+
+\begin{center}
+\shadowfig[0.5]{5.6}{3.2}{5 m 60 cm}{3 m 20 cm}
+\end{center}
+
+\medskip
+\noindent\textbf{Try this:} A pole 5 m 60 cm high casts a shadow 3 m 20 cm long.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item At the same time, how long is the shadow of another pole that is 10 m 50 cm high?
+\ansin{The pole is 560 cm and its shadow is 320 cm. Dividing both by 80 gives $560:320=7:4$, so every 7 cm of height gives 4 cm of shadow. 1050 cm is $150\times7$ cm, so the shadow is $150\times4=600$ cm, which is 6 m.}
+\item At the same time, a pole casts a shadow 5 m long. How high is the pole?
+\ansin{Every 4 cm of shadow comes from 7 cm of height. 500 cm is $125\times4$ cm, so the pole is $125\times7=875$ cm high, which is 8 m 75 cm.}
+\item Why must the two shadows be measured at the same time of day?
+\ansin{The slant of the sun's rays changes during the day. Shadows are long in the morning and evening, and short at noon. Only at the same time is shadow length in direct proportion to height.}
+\end{enumerate}
+
+\section*{6. What are we assuming?}
+
+Every answer in this class rests on something we assumed. For example, we assumed that the price per kg stays the same, or that the speed stays the same. In real life, this is not always true.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Reenu types 540 words in half an hour. How many words would she type in 8 minutes? What are you assuming?
+\ansin{Half an hour is 30 minutes, so Reenu types $540\div30=18$ words a minute. In 8 minutes she types $8\times18=144$ words. We assume that she types at the same speed all the time.}
+\item Ravi says, ``In 8 hours, Reenu will type $540\times16=8640$ words.'' Why might the real number be smaller?
+\ansin{In 8 hours Reenu will get tired and slow down, and she will take breaks. Her speed will not stay the same, so the number of words is not in direct proportion to the time any more.}
+\item A shop sells notebooks at \rupee\,40 each. A box of 12 notebooks costs \rupee\,420. Is the cost in direct proportion to the number of notebooks? Explain.
+\ansin{No. At \rupee\,40 each, 12 notebooks would cost $12\times\text{\rupee}\,40=\text{\rupee}\,480$, but the box costs only \rupee\,420. The shop gives a discount for a box, so the price of one notebook does not stay the same.}
+\item A team of 11 workers can dig a trench $6\dfrac{3}{4}$ m long in one day. How many workers are needed to dig a trench 27 m long in one day? What are you assuming about the workers?
+\ansin{A length of $6\dfrac{3}{4}$ m is $\dfrac{27}{4}$ m, and 27 m is 4 times $\dfrac{27}{4}$ m. So 4 times as many workers are needed, which is $4\times11=44$ workers. We assume that every worker digs at the same speed, and that the extra workers do not get in each other's way.}
+\end{enumerate}
+
+\facilitatornote{Part (d) is direct proportion only because the time is fixed at one day: more trench needs more workers. In class 5, the trench stays the same and the number of days changes, which is a different kind of proportion.}
+\begin{exercise}{4}
+
+\needspace{8\baselineskip}\item $x$ and $y$ are in direct proportion. Some numbers in this table are missing.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$x$ & 3 & $a$ & $b$ & 10\\
+$y$ & 72 & 120 & 192 & $c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find $y\div x$ from the first column.
+\ansin{The first column gives $72\div3=24$.}
+\item Find the missing numbers $a$, $b$ and $c$.
+\ansin{Every column gives $y\div x=24$. So $a=120\div24=5$, $b=192\div24=8$ and $c=10\times24=240$.}
+\end{enumerate}
+
+\needspace{8\baselineskip}\item A truck covers 510 km on 34 litres of diesel.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How far can it travel on 20 litres of diesel?
+\ansin{The truck covers $510\div34=15$ km on 1 litre, so on 20 litres it covers $20\times15=300$ km.\par\smallskip{\centering\begin{tabular}{lcc}\toprule Diesel (litres) & 34 & 20\\ Distance (km) & 510 & 300\\\bottomrule\end{tabular}\par}}
+\item The truck has 20 litres of diesel left. It must still travel 280 km. Will it reach without filling up? Explain.
+\ansin{Yes. On 20 litres the truck can go 300 km, which is 20 km more than the 280 km it must travel.}
+\end{enumerate}
+
+\needspace{8\baselineskip}\item A taxi charges \rupee\,2550 for a journey of 150 km.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How much would it charge for a journey of 124 km, if the fare is in direct proportion to the distance?
+\ansin{The taxi charges $\text{\rupee}\,2550\div150=\text{\rupee}\,17$ per km, so 124 km costs $124\times\text{\rupee}\,17=\text{\rupee}\,2108$.\par\smallskip{\centering\begin{tabular}{lcc}\toprule Distance (km) & 150 & 124\\ Fare (\rupee) & 2550 & 2108\\\bottomrule\end{tabular}\par}}
+\item Many taxis charge a fixed amount to start, and then a rate for every km. If this taxi did that, would your answer to (a) be correct? Explain.
+\ansin{No. With a fixed starting charge, doubling the distance does not double the fare, so the fare is not in direct proportion to the distance. The method in (a) would then give a wrong fare.}
+\end{enumerate}
+
+\needspace{8\baselineskip}\item A loaded truck covers 16 km in 25 minutes, at the same speed all the time.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How far can it travel in 5 hours?
+\ansin{Five hours is 300 minutes, which is $12\times25$ minutes. So the truck travels $12\times16=192$ km.}
+\item How long does it take to cover 80 km? Give your answer in hours and minutes.
+\ansin{The distance 80 km is $5\times16$ km, so it takes $5\times25=125$ minutes, which is 2 hours 5 minutes.\par\smallskip{\centering\begin{tabular}{lccc}\toprule Time (minutes) & 25 & 300 & 125\\ Distance (km) & 16 & 192 & 80\\\bottomrule\end{tabular}\par}}
+\end{enumerate}
+
+\needspace{8\baselineskip}\item A pile of 12 cardboard sheets is 65 mm thick. All the sheets are the same.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How thick is a pile of 312 such sheets? Give your answer in mm, and also in metres and centimetres.
+\ansin{The pile has $312\div12=26$ times as many sheets as the pile of 12. So the pile is $26\times65=1690$ mm thick, which is 169 cm, or 1 m 69 cm.\par\smallskip{\centering\begin{tabular}{lcc}\toprule Number of sheets & 12 & 312\\ Thickness (mm) & 65 & 1690\\\bottomrule\end{tabular}\par}}
+\item Most Class 8 students are between 140 cm and 160 cm tall. Would this pile be taller than most of them?
+\ansin{Yes. The pile is 169 cm high, which is more than 160 cm.}
+\end{enumerate}
+
+\needspace{8\baselineskip}\item At a shop, 8 kg of rice costs \rupee\,480. Arjun wants the cost of 6 kg. He writes $\dfrac{8}{480}=\dfrac{x}{6}$ and gets $x=0.1$, so he says 6 kg costs 10 paise.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How can you tell, without any working, that his answer is wrong?
+\ansin{Six kg is only a little less than 8 kg, so it must cost a little less than \rupee\,480. Ten paise is far too little.}
+\item Find his mistake, and find the correct cost.
+\ansin{Arjun put kilograms over rupees on the left, but rupees over kilograms on the right. Both sides must be the same way round, $\dfrac{8}{480}=\dfrac{6}{x}$. This gives $8\times x=480\times6=2880$, so $x=360$. This means that 6 kg of rice costs \rupee\,360.\par\smallskip{\centering\begin{tabular}{lcc}\toprule Rice (kg) & 8 & 6\\ Cost (\rupee) & 480 & 360\\\bottomrule\end{tabular}\par}}
+\end{enumerate}
+
+\needspace{8\baselineskip}\item
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Write one pair of quantities from your home or school that are in direct proportion. Explain why.
+\ansin{Answers vary. One example is the number of identical notebooks bought at one price and the total cost: twice the notebooks cost twice as much.}
+\item Write one pair of quantities that go up together but are not in direct proportion. Explain why.
+\ansin{Answers vary. One example is a person's height and age: both go up, but a child who is twice as old is not twice as tall.}
+\end{enumerate}
+
+\needspace{10\baselineskip}\item[] Try to rule out some options before you work out the exact answer. Choose the correct answer:
+
+\needspace{8\baselineskip}\item If 14 kg of pulses cost \rupee\,882, the cost of 22 kg of pulses is:\\
+(a)\ \rupee\,1254\qquad (b)\ \rupee\,1298\qquad (c)\ \rupee\,1342\qquad (d)\ \rupee\,1386
+\ansin{The answer is (d). One kg costs $\text{\rupee}\,882\div14=\text{\rupee}\,63$, so 22 kg cost $22\times\text{\rupee}\,63=\text{\rupee}\,1386$. A quick check of the last digit also helps: $2\times3$ ends in 6, and only (d) ends in 6.}
+
+\needspace{8\baselineskip}\item If 8 oranges cost \rupee\,52, the number of oranges that can be bought for \rupee\,169 is:\\
+(a)\ 13\qquad (b)\ 18\qquad (c)\ 26\qquad (d)\ 24
+\ansin{The answer is (c). Here $52=4\times13$ and $169=13\times13$, so \rupee\,169 is $\dfrac{13}{4}$ times \rupee\,52. The number of oranges is $\dfrac{13}{4}\times8=26$.}
+
+\needspace{8\baselineskip}\item A stack of 12 sheets of a thick paper weighs 40 grams. The number of sheets that weigh 1 kg is:\\
+(a)\ 480\qquad (b)\ 360\qquad (c)\ 300\qquad (d)\ none of these
+\ansin{The answer is (c). One kg is 1000 grams, which is $1000\div40=25$ times 40 grams. So the number of sheets is $25\times12=300$.}
+
+\needspace{8\baselineskip}\item A pole 14 m high casts a shadow 10 m long. At the same time, a tree casts a shadow 7 m long. Draw a rough diagram first. The height of the tree is:\\
+(a)\ 20 m\qquad (b)\ 9.8 m\qquad (c)\ 5 m\qquad (d)\ none of these
+\ansin{The answer is (b). The shadow of the tree is $\dfrac{7}{10}$ of the shadow of the pole, so the tree is $\dfrac{7}{10}\times14=9.8$ m high.
+
+\begin{center}
+\shadowfig[0.45]{7}{5}{14 m}{10 m}\qquad\shadowfig[0.45]{4.9}{3.5}{height ?}{7 m}
+\end{center}}
+
+\needspace{8\baselineskip}\item Write True or False, and give a reason. If $x$ and $y$ are in direct proportion, then $x\div y$ gives the same number for every pair of values of $x$ and $y$.
+\ansin{True. If $y\div x$ is always the same number, then $x\div y$ is always 1 divided by that number, which is also the same every time.}
+
+\item[] In questions 13 and 14, choose:\\
+\hspace*{1.5em}(a)\ Both A and R are true, and R is the correct reason for A.\\
+\hspace*{1.5em}(b)\ Both A and R are true, but R is not the correct reason for A.\\
+\hspace*{1.5em}(c)\ A is true, but R is false.\\
+\hspace*{1.5em}(d)\ A is false, but R is true.
+
+\needspace{8\baselineskip}\item Assertion (A): The heights and weights of people are in direct proportion.\\
+Reason (R): The ratio of height to weight is different for different people.
+\ansin{The answer is (d). A is false: a person who is twice as tall is not always twice as heavy. R is true, and it shows why A is false.}
+
+\needspace{8\baselineskip}\item Assertion (A): If $x$ and $y$ are in direct proportion, then $\dfrac{1}{x}$ and $\dfrac{1}{y}$ are also in direct proportion.\\
+Reason (R): If $x$ increases, then $\dfrac{1}{x}$ decreases, and if $y$ increases, then $\dfrac{1}{y}$ decreases.
+\ansin{The answer is (b). A is true: when $x$ becomes 2 times as much, so does $y$, so $\dfrac{1}{x}$ and $\dfrac{1}{y}$ both become half as much. R is also true, but it does not explain A. Two quantities that only go down together need not be in direct proportion, just as an auto fare with a fixed starting charge goes up with the distance but is not in direct proportion to it.}
+
+\end{exercise}
+
+\end{document}

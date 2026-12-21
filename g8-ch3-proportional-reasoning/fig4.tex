@@ -1,0 +1,21 @@
+% ---- class 4 figures ----
+% \shadowfig[scale]{pole height cm}{shadow length cm}{pole label}{shadow label}
+\newcommand{\shadowfig}[5][1]{%
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.center)]
+\draw[black!60, line width=0.5pt] (-0.4,0) -- (#3+0.6,0);
+\draw[line width=1.6pt] (0,0) -- (0,#2);
+\draw[line width=2.2pt, black!45] (0,0) -- (#3,0);
+\draw[densely dashed, black!70] (0,#2) -- (#3,0);
+\node[left, font=\small, align=right] at (-0.08,#2/2) {#4};
+\node[below, font=\small] at (#3/2,-0.08) {#5};
+\end{tikzpicture}}
+% \shipfig[scale]{mast cm}{hull length cm}{mast label}{length label}{caption}
+\newcommand{\shipfig}[6][1]{%
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.south)]
+\draw[line width=0.8pt, fill=black!12] (0,0) -- (#3,0) -- (#3+0.35*#2,0.35*#2) -- (-0.25*#2,0.35*#2) -- cycle;
+\draw[line width=1.2pt] (#3/2,0.35*#2) -- (#3/2,1.35*#2);
+\draw[line width=0.6pt, fill=black!5] (#3/2+0.05,1.25*#2) -- (#3/2+0.05,0.5*#2) -- (#3/2+0.55*#2,0.5*#2) -- cycle;
+\draw[|<->|, black!70] (#3/2-0.35*#2-0.25,0.35*#2) -- node[left, font=\small, align=right]{#4} (#3/2-0.35*#2-0.25,1.35*#2);
+\draw[|<->|, black!70] (0,-0.3) -- node[below, font=\small]{#5} (#3,-0.3);
+\node[font=\small\bfseries] at (#3/2,1.35*#2+0.35) {#6};
+\end{tikzpicture}}
