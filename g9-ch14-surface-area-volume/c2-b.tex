@@ -97,6 +97,42 @@ Let $r_1=2k$, $r_2=3k$, $h_1=3m$, $h_2=2m$.
 \answer (a) $2:3$; (b) $1:1$.
 \end{answerblock}
 
+\item The radius of the base and the height of a cylinder are in the ratio $2:3$. If its volume is $1617$ cm$^3$, find the total surface area of the cylinder.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$7$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$10.5$ cm};
+\end{tikzpicture}
+\end{center}
+\given The radius of the base and the height of a cylinder are in the ratio $2:3$. Its volume is $1617$ cm$^3$.
+\tofind the total surface area of the cylinder.
+Let the radius be $r=2k$ and the height be $h=3k$.
+Volume of the cylinder:
+\[ \pi r^2h=\dfrac{22}{7}\times(2k)^2\times3k=1617. \]
+Expanding the left side:
+\[ \dfrac{22}{7}\times4k^2\times3k=\dfrac{264k^3}{7}=1617. \]
+Solving for $k^3$:
+\[ k^3=\dfrac{1617\times7}{264}=\dfrac{11319}{264}=42.875. \]
+Taking the cube root:
+\[ k=\sqrt[3]{42.875}=\dfrac{7}{2}=3.5. \]
+Then the radius and the height are:
+\[ r=2k=7\ \text{cm},\qquad h=3k=10.5\ \text{cm}. \]
+Total surface area of the cylinder:
+\[ \text{TSA}=2\pi r(h+r)=2\times\dfrac{22}{7}\times7\times(10.5+7). \]
+Simplifying:
+\[ \text{TSA}=44\times17.5=770\ \text{cm}^2. \]
+\answer The total surface area of the cylinder is $770$ cm$^2$.
+\end{answerblock}
+
 \item A cube has edge $14$ cm. The largest possible cylinder is cut out of it. Draw a rough diagram. Find (a) the radius and height of the cylinder, (b) its volume, (c) what fraction of the cube's volume it is.
 \begin{answerblock}
 \begin{center}

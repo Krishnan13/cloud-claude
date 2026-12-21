@@ -100,85 +100,103 @@ Since $1000$ cm$^3=1$ litre:
 \item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
 \setcounter{enumi}{0}
 
-\item A cylindrical water tank on a house in Madurai has radius $70$ cm and height $2$ m. How many litres of water can it hold?
+\item A soft drink is available in two packs: (i) a tin can with a rectangular base of length $5$ cm, breadth $4$ cm and height $15$ cm, and (ii) a plastic cylinder with circular base of diameter $7$ cm and height $10$ cm. Which container has greater capacity and by how much?
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
-  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) -- (-0.8,2.4);
-  \draw (0.8,0) -- (0.8,2.4);
-  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
-  \draw (0,2.4) -- (0.8,2.4);
-  \node[right=2pt] at (0.8,2.4) {$70$ cm};
-  \node[left=3pt] at (-0.8,1.2) {$200$ cm};
+  \fill[black!8] (-2.1,0) rectangle (-1.1,1.5);
+  \fill[black!12] (-2.1,1.5) -- (-1.1,1.5) -- (-0.85,1.75) -- (-1.85,1.75) -- cycle;
+  \fill[black!16] (-1.1,0) -- (-0.85,0.25) -- (-0.85,1.75) -- (-1.1,1.5) -- cycle;
+  \draw (-2.1,0) rectangle (-1.1,1.5);
+  \draw (-2.1,1.5) -- (-1.85,1.75) -- (-0.85,1.75) -- (-1.1,1.5);
+  \draw (-0.85,1.75) -- (-0.85,0.25) -- (-1.1,0);
+  \node[left=2pt,inner sep=0pt,font=\scriptsize] at (-2.1,0.75) {$15$ cm};
+  \node[below=2pt,inner sep=0pt,font=\scriptsize] at (-1.6,0) {$5$ cm};
+  \node[below right=1pt,inner sep=0pt,font=\scriptsize] at (-0.95,0.1) {$4$ cm};
+  \begin{scope}[xshift=1.9cm]
+    \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+    \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+    \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+    \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+    \draw (-0.65,0) -- (-0.65,1.9);
+    \draw (0.65,0) -- (0.65,1.9);
+    \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+    \draw (0,1.9) -- (0.65,1.9);
+    \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$3.5$ cm};
+    \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$10$ cm};
+  \end{scope}
 \end{tikzpicture}
 \end{center}
-\given Radius $r=70$ cm; height $h=2$ m.
-\tofind the capacity of the tank in litres.
-
-The height is changed to centimetres so that both measurements are in the same unit:
-\[ h=2\ \text{m}=200\ \text{cm}. \]
-Volume of the cylindrical tank:
-\[ V=\dfrac{22}{7}\times70\times70\times200=3\,080\,000\ \text{cm}^3. \]
-Since $1000$ cm$^3=1$ litre:
-\[ \text{Capacity}=\dfrac{3\,080\,000}{1000}=3080\ \text{litres}. \]
-\answer $3080$ litres.
+\given Two packs. (i) A tin can with length $5$ cm, breadth $4$ cm and height $15$ cm. (ii) A plastic cylinder with circular base of diameter $7$ cm, so radius $r=3.5$ cm, and height $10$ cm.
+\tofind which container has greater capacity and by how much.
+Capacity of the tin can, which is a cuboid:
+\[ \text{Volume of tin}=l\times b\times h=5\times4\times15=300\ \text{cm}^3. \]
+Capacity of the plastic cylinder:
+\[ \text{Volume of plastic cylinder}=\pi r^2h=\dfrac{22}{7}\times3.5\times3.5\times10=385\ \text{cm}^3. \]
+The plastic cylinder holds more. Difference in capacity:
+\[ 385-300=85\ \text{cm}^3. \]
+\answer The plastic cylinder has greater capacity, by $85$ cm$^3$.
 \end{answerblock}
 
-\item A milk can is a cylinder of radius $14$ cm. It holds $15.4$ litres of milk when full. Find its height.
+\item A cylindrical bucket, $28$ cm in diameter and $72$ cm high, is full of water. The water is emptied into a rectangular tank, $66$ cm long and $28$ cm wide. Find the height of the water level in the tank.
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
-  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) -- (-0.8,2.4);
-  \draw (0.8,0) -- (0.8,2.4);
-  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
-  \draw (0,2.4) -- (0.8,2.4);
-  \node[right=2pt] at (0.8,2.4) {$14$ cm};
-  \node[left=3pt] at (-0.8,1.2) {$h$};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$14$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$72$ cm};
 \end{tikzpicture}
 \end{center}
-\given Radius $r=14$ cm; capacity $=15.4$ litres.
-\tofind the height $h$ of the can.
-
-The capacity in cubic centimetres is
-\[ 15.4\ \text{litres}=15.4\times1000=15\,400\ \text{cm}^3. \]
-Area of the circular base:
-\[ \text{Base area}=\dfrac{22}{7}\times14\times14=616\ \text{cm}^2. \]
-Since volume $=$ base area $\times$ height, the height is
-\[ h=\dfrac{15\,400}{616}=25\ \text{cm}. \]
-\answer $h=25$ cm.
+\given A cylindrical bucket with diameter $28$ cm, so radius $r=14$ cm, and height $h=72$ cm. It is full of water. The water is poured into a rectangular tank of length $66$ cm and width $28$ cm.
+\tofind the height of the water level in the tank.
+Volume of water in the bucket:
+\[ V=\pi r^2h=\dfrac{22}{7}\times14\times14\times72=44352\ \text{cm}^3. \]
+The same volume fills the rectangular tank. Let the height of water in the tank be $h$ cm.
+Volume of water in the tank:
+\[ 66\times28\times h=1848h. \]
+Equating the two volumes:
+\[ 1848h=44352. \]
+Dividing both sides by $1848$:
+\[ h=\dfrac{44352}{1848}=24. \]
+\answer The height of the water level in the tank is $24$ cm.
 \end{answerblock}
 
-\item A school gives milk to its students in cylindrical glasses of diameter $7$ cm. Each glass is filled to a height of $12$ cm. How many litres of milk are needed for $1600$ students?
+\item A juiceseller has a large cylindrical vessel of base radius $15$ cm filled up to a height of $32$ cm with orange juice. The juice is filled in small cylindrical glasses of radius $3$ cm up to a height of $8$ cm, and sold for \rupee15 each. How much money does he receive by selling the juice completely?
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.7,2.4) -- (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21] -- (0.7,2.4) -- cycle;
-  \draw[dashed] (0.7,0) arc[start angle=0,end angle=180,x radius=0.7,y radius=0.21];
-  \draw (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21];
-  \draw (-0.7,0) -- (-0.7,2.4);
-  \draw (0.7,0) -- (0.7,2.4);
-  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.7,y radius=0.21];
-  \draw (0,2.4) -- (0.7,2.4);
-  \node[right=2pt] at (0.7,2.4) {$3.5$ cm};
-  \node[left=3pt] at (-0.7,1.2) {$12$ cm};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$15$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$32$ cm};
 \end{tikzpicture}
 \end{center}
-\given Diameter of a glass $=7$ cm, so radius $=3.5$ cm; height filled $=12$ cm; number of students $=1600$.
-\tofind the total milk needed in litres.
-
-The radius is half of the diameter $7$ cm, that is $3.5$ cm. Volume of one glass:
-\[ V=\dfrac{22}{7}\times3.5\times3.5\times12=462\ \text{cm}^3. \]
-Milk for $1600$ students:
-\[ 462\times1600=739\,200\ \text{cm}^3. \]
-Converting to litres:
-\[ \dfrac{739\,200}{1000}=739.2\ \text{litres}. \]
-\answer $739.2$ litres.
+\given A large cylindrical vessel with base radius $15$ cm, filled with juice up to a height of $32$ cm. Small cylindrical glasses each have radius $3$ cm and are filled up to a height of $8$ cm. Each glass is sold for \rupee15.
+\tofind the money received by selling the juice completely.
+Volume of juice in the large vessel:
+\[ V=\pi\times15\times15\times32. \]
+Volume of juice in one glass:
+\[ v=\pi\times3\times3\times8. \]
+Number of glasses:
+\[ N=\dfrac{\pi\times15\times15\times32}{\pi\times3\times3\times8}. \]
+After cancelling $\pi$ and simplifying:
+\[ N=\dfrac{15\times15\times32}{3\times3\times8}=\dfrac{7200}{72}=100. \]
+Money received from selling 100 glasses at \rupee15 each:
+\[ 100\times15=1500. \]
+\answer He receives \rupee1500.
 \end{answerblock}
 
 \item A solid metal cube of side $12$ cm is melted and made into solid rods, each a cylinder of radius $2$ cm and height $12$ cm. Find (a) the volume of the cube, (b) the volume of one rod, (c) the number of complete rods that can be made.
@@ -238,38 +256,76 @@ Number of stones:
 \answer $77$ stones.
 \end{answerblock}
 
-\item An iron pipe is $70$ cm long. Its outer radius is $5$ cm and its inner radius is $2$ cm. Draw a rough diagram of the pipe and mark the measurements. Find the volume of iron in the pipe.
+\item The capacity of a closed cylindrical vessel of height $1$ m is $15.4$ litres. Find the area of the metal sheet needed to make it.
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  % horizontal pipe: ring face at the front, body receding up-right
-  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
-  \fill[black!8] (0.9,1.45) circle (1.0);
-  \draw[dashed] (0.9,1.45) circle (1.0);
-  \draw (-0.447,1.894) -- (0.453,2.344);
-  \draw (0.447,0.106) -- (1.347,0.556);
-  \filldraw[fill=black!25,draw=black] (0,1.0) circle (1.0);
-  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
-  % radius labels outside the circles, with short leader lines
-  \node at (-1.9,2.05) {$5$ cm};
-  \draw[-{Latex[length=1.5mm]},thin] (-1.35,1.93) -- (-0.70,1.83);
-  \node at (-1.95,0.95) {$2$ cm};
-  \draw[-{Latex[length=1.5mm]},thin] (-1.42,0.98) -- (-0.47,0.95);
-  % length
-  \node[below=6pt] at (0.5,0) {$70$ cm};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$7$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$100$ cm};
 \end{tikzpicture}
 \end{center}
-\given Pipe length $=70$ cm; outer radius $=5$ cm; inner radius $=2$ cm.
-\tofind the volume of iron in the pipe.
-
-The iron is the outer cylinder minus the hollow inner cylinder. Outer cylinder:
-\[ V_{\text{outer}}=\dfrac{22}{7}\times5\times5\times70=5500\ \text{cm}^3. \]
-Inner hollow cylinder:
-\[ V_{\text{inner}}=\dfrac{22}{7}\times2\times2\times70=880\ \text{cm}^3. \]
-Volume of iron:
-\[ V=5500-880=4620\ \text{cm}^3. \]
-Equivalently,
-\[ \dfrac{22}{7}\times(5^2-2^2)\times70=\dfrac{22}{7}\times21\times70=4620\ \text{cm}^3. \]
-\answer $4620$ cm$^3$.
+\given A closed cylindrical vessel. Height $h=1$ m, which is $100$ cm. Capacity is $15.4$ litres, which is $15400$ cm$^3$.
+\tofind the area of the metal sheet needed to make the vessel.
+Capacity is the volume of the cylinder:
+\[ \pi r^2h=\dfrac{22}{7}\times r^2\times100=15400. \]
+Solving for $r^2$:
+\[ r^2=\dfrac{15400\times7}{22\times100}=\dfrac{15400\times7}{2200}=49. \]
+So the radius is:
+\[ r=\sqrt{49}=7\ \text{cm}. \]
+Total surface area of the closed vessel:
+\[ \text{TSA}=2\pi r(h+r)=2\times\dfrac{22}{7}\times7\times(100+7). \]
+Simplifying:
+\[ \text{TSA}=44\times107=4708\ \text{cm}^2. \]
+\answer The area of the metal sheet needed is $4708$ cm$^2$.
 \end{answerblock}
+
+\item The total surface area of a solid cylinder is $231$ cm$^2$ and its curved surface area is $\dfrac{2}{3}$ of the total surface area. Find the volume of the cylinder.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$3.5$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$7$ cm};
+\end{tikzpicture}
+\end{center}
+\given The total surface area of a solid cylinder is $231$ cm$^2$. Its curved surface area is two-thirds of the total surface area.
+\tofind the volume of the cylinder.
+Curved surface area of the cylinder:
+\[ \text{CSA}=\dfrac{2}{3}\times231=154\ \text{cm}^2. \]
+Area of the two ends:
+\[ \text{Two ends}=231-154=77\ \text{cm}^2. \]
+Area of one circular end:
+\[ \pi r^2=\dfrac{77}{2}=38.5\ \text{cm}^2. \]
+Solving for the radius:
+\[ r^2=\dfrac{38.5\times7}{22}=12.25. \]
+So the radius is:
+\[ r=\sqrt{12.25}=3.5\ \text{cm}. \]
+Using the curved surface area to find the height:
+\[ 2\pi rh=154. \]
+Substituting $r=3.5$ cm:
+\[ 2\times\dfrac{22}{7}\times3.5\times h=154. \]
+Simplifying:
+\[ 22h=154. \]
+Dividing by $22$:
+\[ h=\dfrac{154}{22}=7\ \text{cm}. \]
+Volume of the cylinder:
+\[ V=\pi r^2h=\dfrac{22}{7}\times3.5\times3.5\times7=269.5\ \text{cm}^3. \]
+\answer The volume of the cylinder is $269.5$ cm$^3$.
+\end{answerblock}
+
 \end{exercise}

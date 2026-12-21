@@ -1,0 +1,249 @@
+\section*{7. Pipes: hollow cylinders}
+
+A drinking straw, a water pipe and a steel rod are all shaped like cylinders. The steel rod is solid all the way through. The water pipe, like the straw, is a cylinder with a thinner cylinder taken out of the middle.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.9,2.05) {$R$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.55,1.95) -- (-0.78,1.78);
+  \node at (-1.9,0.9) {$r$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.35,0.92) -- (-0.48,0.99);
+  % length
+  \node[below=6pt] at (0.5,0) {$h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A pipe has outer radius $R$, inner radius $r$ and length $h$. Which surfaces does it have?
+\ansin{The outer curved surface, the inner curved surface, and two rings at the ends.}
+
+\item Write the area of the outer curved surface and of the inner curved surface.
+\ansin{The outer curved surface is a cylinder of radius $R$ and length $h$:
+\[ \text{Outer curved surface area}=2\pi Rh. \]
+The inner curved surface is a cylinder of radius $r$ and length $h$:
+\[ \text{Inner curved surface area}=2\pi rh. \]}
+
+\item The end of the pipe is a ring. Write its area.
+\ansin{The end is the outer circle minus the inner circle:
+\[ \text{Area of one ring}=\pi R^2-\pi r^2=\pi(R^2-r^2). \]}
+
+\item Write the volume of the material of the pipe.
+\ansin{The material is the outer cylinder minus the hole:
+\[ \text{Volume of material}=\pi R^2h-\pi r^2h=\pi(R^2-r^2)h. \]}
+\end{enumerate}
+
+\begin{definition}
+For a pipe of outer radius $R$, inner radius $r$ and length $h$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Volume of material $=\pi(R^2-r^2)h$.
+\item Outer curved surface area $=2\pi Rh$.
+\item Inner curved surface area $=2\pi rh$.
+\item Area of each end ring $=\pi(R^2-r^2)$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+An iron pipe is $70$ cm long. Its outer radius is $5$ cm and its inner radius is $2$ cm. Find (a) the volume of iron in the pipe, (b) the total surface area of the pipe (outside, inside and the two end rings).
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.9,2.05) {$5$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.45,1.95) -- (-0.78,1.78);
+  \node at (-1.9,0.9) {$2$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.42,0.93) -- (-0.48,0.99);
+  % length
+  \node[below=6pt] at (0.5,0) {$70$ cm};
+\end{tikzpicture}
+\end{center}
+
+\given Outer radius $R=5$ cm; inner radius $r=2$ cm; length $h=70$ cm.
+\tofind (a) the volume of iron in the pipe; (b) the total surface area of the pipe.
+
+\par\noindent\textbf{(a)}\  Volume of iron:
+\[ V=\dfrac{22}{7}\times(5^2-2^2)\times70=\dfrac{22}{7}\times(25-4)\times70=\dfrac{22}{7}\times21\times70=4620\ \text{cm}^3. \]
+
+\par\noindent\textbf{(b)}\  Outer curved surface:
+\[ \text{Outer curved surface}=2\times\dfrac{22}{7}\times5\times70=2200\ \text{cm}^2. \]
+Inner curved surface:
+\[ \text{Inner curved surface}=2\times\dfrac{22}{7}\times2\times70=880\ \text{cm}^2. \]
+One end ring:
+\[ \text{Area of one ring}=\dfrac{22}{7}\times(5^2-2^2)=\dfrac{22}{7}\times21=66\ \text{cm}^2. \]
+Two end rings:
+\[ 2\times66=132\ \text{cm}^2. \]
+Total surface area:
+\[ \text{Total surface area}=2200+880+132=3212\ \text{cm}^2. \]
+\answer (a) $4620$ cm$^3$; (b) $3212$ cm$^2$.
+\end{example}
+
+\begin{exercise}{5}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item A cylindrical tube, open at both ends, is made of metal. The internal diameter of the tube is $10.4$ cm and its length is $25$ cm. The thickness of the metal is $8$ mm everywhere. Calculate the volume of the metal.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.5);
+  % thickness label with short leader line
+  \node at (-1.95,2.05) {$8$ mm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.5,1.95) -- (-0.78,1.78);
+  % length
+  \node[below=6pt] at (0.5,0) {$25$ cm};
+\end{tikzpicture}
+\end{center}
+\given Internal diameter $=10.4$ cm; length $h=25$ cm; thickness $=8$ mm.
+\tofind the volume of the metal.
+
+The thickness is changed to centimetres so that all measurements are in the same unit:
+\[ \text{Thickness}=8\ \text{mm}=0.8\ \text{cm}. \]
+Internal radius:
+\[ r=\dfrac{10.4}{2}=5.2\ \text{cm}. \]
+Outer radius:
+\[ R=5.2+0.8=6\ \text{cm}. \]
+Difference of the squares of the radii:
+\[ R^2-r^2=6^2-5.2^2=36-27.04=8.96\ \text{cm}^2. \]
+Volume of the metal:
+\[ V=\dfrac{22}{7}\times8.96\times25=704\ \text{cm}^3. \]
+\answer $704$ cm$^3$.
+\end{answerblock}
+
+\item The inner diameter of a cylindrical wooden pipe is $24$ cm and its outer diameter is $28$ cm. The length of the pipe is $35$ cm. Find the mass of the pipe, if $1$ cm$^3$ of wood has a mass of $0.6$ g.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.85);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.95,2.05) {$14$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.5,1.95) -- (-0.78,1.78);
+  \node at (-1.95,0.3) {$12$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.5,0.37) -- (-0.68,0.42);
+  % length
+  \node[below=6pt] at (0.5,0) {$35$ cm};
+\end{tikzpicture}
+\end{center}
+\given Inner diameter $=24$ cm; outer diameter $=28$ cm; length $h=35$ cm; mass of $1$ cm$^3$ of wood $=0.6$ g.
+\tofind the mass of the pipe.
+
+Inner radius:
+\[ r=\dfrac{24}{2}=12\ \text{cm}. \]
+Outer radius:
+\[ R=\dfrac{28}{2}=14\ \text{cm}. \]
+Volume of the wood:
+\[ V=\dfrac{22}{7}\times(14^2-12^2)\times35=\dfrac{22}{7}\times(196-144)\times35=\dfrac{22}{7}\times52\times35=5720\ \text{cm}^3. \]
+Mass of the pipe:
+\[ \text{Mass}=5720\times0.6=3432\ \text{g}. \]
+In kilograms:
+\[ 3432\ \text{g}=3.432\ \text{kg}. \]
+\answer $3.432$ kg.
+\end{answerblock}
+
+\item A well with inside diameter $10$ m is dug $8.4$ m deep. Earth taken out of it is spread all around it to a width of $7.5$ m to form an embankment. Find the height of the embankment.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % top view: inner circle and outer circle, ring shaded
+  \fill[black!20] (0,0) circle (2.0);
+  \filldraw[fill=white,draw=black] (0,0) circle (0.8);
+  \draw (0,0) circle (2.0);
+  % radius labels outside the circles, with short leader lines
+  \node at (-2.7,1.1) {$5$ m};
+  \draw[-{Latex[length=1.5mm]},thin] (-2.2,0.98) -- (-0.78,0.48);
+  \node at (2.7,1.6) {$12.5$ m};
+  \draw[-{Latex[length=1.5mm]},thin] (2.3,1.5) -- (1.6,1.3);
+\end{tikzpicture}
+\end{center}
+\given Inside diameter $=10$ m; depth $h=8.4$ m; width of the embankment all around $=7.5$ m.
+\tofind the height of the embankment.
+
+Inside radius of the well:
+\[ r=\dfrac{10}{2}=5\ \text{m}. \]
+Volume of earth taken out:
+\[ V=\dfrac{22}{7}\times5\times5\times8.4=660\ \text{m}^3. \]
+Outer radius of the embankment:
+\[ R=5+7.5=12.5\ \text{m}. \]
+Area of the ring-shaped base of the embankment:
+\[ \text{Area}=\dfrac{22}{7}\times(12.5^2-5^2)=\dfrac{22}{7}\times(156.25-25)=\dfrac{22}{7}\times131.25=412.5\ \text{m}^2. \]
+Height of the embankment:
+\[ \text{Height}=\dfrac{660}{412.5}=1.6\ \text{m}. \]
+\answer $1.6$ m.
+\end{answerblock}
+
+\item The difference between inside and outside surfaces of a cylindrical tube $14$ cm long is $88$ cm$^2$. If the volume of the tube is $176$ cm$^3$, find the inner and outer radii of the tube.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.9,2.05) {$R$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.55,1.95) -- (-0.78,1.78);
+  \node at (-1.9,0.9) {$r$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.35,0.92) -- (-0.48,0.99);
+  % length
+  \node[below=6pt] at (0.5,0) {$14$ cm};
+\end{tikzpicture}
+\end{center}
+\given Length $h=14$ cm; difference between inside and outside surfaces $=88$ cm$^2$; volume of the tube $=176$ cm$^3$.
+\tofind the inner radius and the outer radius of the tube.
+
+The difference between the outside and inside curved surfaces is
+\[ 2\pi(R-r)h=88. \]
+Substituting $\pi=\dfrac{22}{7}$ and $h=14$:
+\[ 2\times\dfrac{22}{7}\times(R-r)\times14=88. \]
+\[ 88(R-r)=88. \]
+\[ R-r=1. \]
+Volume of the tube means volume of the metal:
+\[ \pi(R^2-r^2)h=176. \]
+Substituting $\pi=\dfrac{22}{7}$ and $h=14$:
+\[ \dfrac{22}{7}\times(R^2-r^2)\times14=176. \]
+\[ 44(R^2-r^2)=176. \]
+\[ R^2-r^2=4. \]
+Since $R^2-r^2=(R-r)(R+r)$:
+\[ (R-r)(R+r)=4. \]
+Using $R-r=1$:
+\[ 1\times(R+r)=4. \]
+\[ R+r=4. \]
+Adding and subtracting the two equations:
+\[ R=\dfrac{4+1}{2}=2.5\ \text{cm}. \]
+\[ r=\dfrac{4-1}{2}=1.5\ \text{cm}. \]
+\answer Inner radius $1.5$ cm; outer radius $2.5$ cm.
+\end{answerblock}
+\end{exercise}

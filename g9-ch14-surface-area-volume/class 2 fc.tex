@@ -111,7 +111,7 @@
 \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
 \smallskip
 {\small
-\textbf{Aims:} Students see the curved surface of a cylinder as a rectangle and find its area. They find the total surface area of closed and open cylinders. They find the volume as base area $\times$ height and change it to litres. They describe slices of a cylinder, and reason about how area and volume change when the radius or height changes.\par\smallskip
+\textbf{Aims:} Students see the curved surface of a cylinder as a rectangle and find its area. They find the total surface area of closed and open cylinders. They find the volume as base area $\times$ height and change it to litres. They describe slices of a cylinder, reason about how area and volume change when the radius or height changes, and find the surfaces and the volume of material of a pipe.\par\smallskip
 \textbf{Before the class:} Students should know the circumference and area of a circle, class 1 (cuboids), and $1$ litre $=1000$ cm$^3$.\par\smallskip
 \textbf{Materials:} One A4 sheet for every student.\par\smallskip
 \textbf{How the class works:} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par}
@@ -288,29 +288,31 @@ The tumbler has no top, so it has the curved surface and one circular base:
 
 \begin{exercise}{1}
 \item[]{\small\itshape Take $\pi=\dfrac{22}{7}$.}
-\item A temple hall has 10 round pillars. Each pillar has diameter 70 cm and height 3 m. The curved surfaces of the pillars are to be painted at \rupee50 per m$^2$. Find the cost.
+\item There are $20$ cylindrical pillars in a building, each having a diameter of $50$ cm and height $4$ m. Find the cost of cleaning them at \rupee14 per m$^2$.
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.7,0) rectangle (0.7,2.0);
-  \fill[black!8] (0,0) ellipse (0.7 and 0.24);
-  \draw (-0.7,0) arc (180:360:0.7 and 0.24);
-  \draw[dashed] (-0.7,0) arc (180:0:0.7 and 0.24);
-  \draw (-0.7,0) -- (-0.7,2.0);
-  \draw (0.7,0) -- (0.7,2.0);
-  \filldraw[fill=black!16,draw=black] (0,2.0) ellipse (0.7 and 0.24);
-  \draw (0,2.0) -- (0.7,2.0);
-  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.7,2.0) {$35$ cm};
-  \node[left=3pt,inner sep=0pt] at (-0.7,1.0) {$3$ m};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$0.25$ m};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$4$ m};
 \end{tikzpicture}
 \end{center}
-\given 10 round pillars; each has diameter $70$ cm and height $3$ m. Painting rate \rupee50 per m$^2$.
-\tofind the cost of painting the curved surfaces of the 10 pillars.
-\[ r=\dfrac{70}{2}=35\ \text{cm}=0.35\ \text{m}. \]
-\[ \text{CSA of one pillar}=2\times\dfrac{22}{7}\times0.35\times3=6.6\ \text{m}^2. \]
-\[ \text{CSA of 10 pillars}=10\times6.6=66\ \text{m}^2. \]
-\[ \text{Cost}=66\times50=\text{\rupee}3300. \]
-\answer \rupee3300.
+\given $20$ cylindrical pillars. Each pillar has diameter $50$ cm, which is $0.5$ m, so radius $r=0.25$ m. Height $h=4$ m. The rate of cleaning is \rupee14 per m$^2$.
+\tofind the cost of cleaning all the pillars.
+Only the curved surface of each pillar is cleaned.
+\[ \text{Curved surface of one pillar}=2\pi rh=2\times\dfrac{22}{7}\times0.25\times4=\dfrac{44}{7}\ \text{m}^2. \]
+Curved surface of 20 pillars:
+\[ 20\times\dfrac{44}{7}=\dfrac{880}{7}\ \text{m}^2. \]
+Cost of cleaning at \rupee14 per m$^2$:
+\[ \dfrac{880}{7}\times14=880\times2=1760. \]
+\answer The cost of cleaning the pillars is \rupee1760.
 \end{answerblock}
 
 \item Ravi wants to cover a closed tin completely with coloured paper. The tin has radius 7 cm and height 10 cm. He writes: ``Paper needed $=2\pi rh=440$ cm$^2$.'' What has he forgotten? Find the correct area of paper.
@@ -338,31 +340,29 @@ Ravi used only the curved surface. A closed tin also has a top and a bottom, eac
 \answer He forgot the top and the bottom; the correct area is $748$ cm$^2$.
 \end{answerblock}
 
-\item The curved surface area of a cylinder is 880 cm$^2$ and its height is 20 cm. Find (a) the radius of its base, (b) its total surface area.
+\item It is required to make a closed cylindrical tank of height $1$ m and base diameter $140$ cm from a metal sheet. How many square metres of the sheet are required for the same?
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.6,0) rectangle (0.6,2.0);
-  \fill[black!8] (0,0) ellipse (0.6 and 0.21);
-  \draw (-0.6,0) arc (180:360:0.6 and 0.21);
-  \draw[dashed] (-0.6,0) arc (180:0:0.6 and 0.21);
-  \draw (-0.6,0) -- (-0.6,2.0);
-  \draw (0.6,0) -- (0.6,2.0);
-  \filldraw[fill=black!16,draw=black] (0,2.0) ellipse (0.6 and 0.21);
-  \draw (0,2.0) -- (0.6,2.0);
-  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.6,2.0) {$r$};
-  \node[left=3pt,inner sep=0pt] at (-0.6,1.0) {$20$ cm};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$0.7$ m};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$1$ m};
 \end{tikzpicture}
 \end{center}
-\given A cylinder has curved surface area $880$ cm$^2$ and height $h=20$ cm.
-\tofind (a) the radius of its base, (b) its total surface area.
-\ans{(a)} Curved surface area $=2\pi rh=880$:
-\[ 2\times\dfrac{22}{7}\times r\times20=880 \;\Rightarrow\; 2\pi r=44. \]
-\[ 2\times\dfrac{22}{7}\times r=44 \;\Rightarrow\; \dfrac{44}{7}r=44 \;\Rightarrow\; r=7\ \text{cm}. \]
-\ans{(b)} The two circular faces have area $\pi r^2$ each:
-\[ \pi r^2=\dfrac{22}{7}\times7\times7=154\ \text{cm}^2. \]
-\[ \text{TSA}=880+2\times154=880+308=1188\ \text{cm}^2. \]
-\answer (a) $r=7$ cm; (b) TSA $=1188$ cm$^2$.
+\given A closed cylindrical tank. Height $h=1$ m. Base diameter $140$ cm, which is $1.4$ m, so radius $r=0.7$ m.
+\tofind the area of metal sheet needed, which is the total surface area.
+Total surface area of a closed cylinder:
+\[ \text{TSA}=2\pi r(h+r)=2\times\dfrac{22}{7}\times0.7\times(1+0.7). \]
+Simplifying:
+\[ \text{TSA}=2\times\dfrac{22}{7}\times0.7\times1.7=4.4\times1.7=7.48\ \text{m}^2. \]
+\answer The sheet required is $7.48$ m$^2$.
 \end{answerblock}
 
 \item Meena has two tins. Tin A has radius 7 cm and height 10 cm. Tin B has radius 14 cm and height 5 cm. She says, ``Tin B is wider, so its label needs more paper.'' Do you agree? Find the label area of each tin and explain.
@@ -533,85 +533,103 @@ Since $1000$ cm$^3=1$ litre:
 \item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
 \setcounter{enumi}{0}
 
-\item A cylindrical water tank on a house in Madurai has radius $70$ cm and height $2$ m. How many litres of water can it hold?
+\item A soft drink is available in two packs: (i) a tin can with a rectangular base of length $5$ cm, breadth $4$ cm and height $15$ cm, and (ii) a plastic cylinder with circular base of diameter $7$ cm and height $10$ cm. Which container has greater capacity and by how much?
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
-  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) -- (-0.8,2.4);
-  \draw (0.8,0) -- (0.8,2.4);
-  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
-  \draw (0,2.4) -- (0.8,2.4);
-  \node[right=2pt] at (0.8,2.4) {$70$ cm};
-  \node[left=3pt] at (-0.8,1.2) {$200$ cm};
+  \fill[black!8] (-2.1,0) rectangle (-1.1,1.5);
+  \fill[black!12] (-2.1,1.5) -- (-1.1,1.5) -- (-0.85,1.75) -- (-1.85,1.75) -- cycle;
+  \fill[black!16] (-1.1,0) -- (-0.85,0.25) -- (-0.85,1.75) -- (-1.1,1.5) -- cycle;
+  \draw (-2.1,0) rectangle (-1.1,1.5);
+  \draw (-2.1,1.5) -- (-1.85,1.75) -- (-0.85,1.75) -- (-1.1,1.5);
+  \draw (-0.85,1.75) -- (-0.85,0.25) -- (-1.1,0);
+  \node[left=2pt,inner sep=0pt,font=\scriptsize] at (-2.1,0.75) {$15$ cm};
+  \node[below=2pt,inner sep=0pt,font=\scriptsize] at (-1.6,0) {$5$ cm};
+  \node[below right=1pt,inner sep=0pt,font=\scriptsize] at (-0.95,0.1) {$4$ cm};
+  \begin{scope}[xshift=1.9cm]
+    \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+    \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+    \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+    \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+    \draw (-0.65,0) -- (-0.65,1.9);
+    \draw (0.65,0) -- (0.65,1.9);
+    \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+    \draw (0,1.9) -- (0.65,1.9);
+    \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$3.5$ cm};
+    \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$10$ cm};
+  \end{scope}
 \end{tikzpicture}
 \end{center}
-\given Radius $r=70$ cm; height $h=2$ m.
-\tofind the capacity of the tank in litres.
-
-The height is changed to centimetres so that both measurements are in the same unit:
-\[ h=2\ \text{m}=200\ \text{cm}. \]
-Volume of the cylindrical tank:
-\[ V=\dfrac{22}{7}\times70\times70\times200=3\,080\,000\ \text{cm}^3. \]
-Since $1000$ cm$^3=1$ litre:
-\[ \text{Capacity}=\dfrac{3\,080\,000}{1000}=3080\ \text{litres}. \]
-\answer $3080$ litres.
+\given Two packs. (i) A tin can with length $5$ cm, breadth $4$ cm and height $15$ cm. (ii) A plastic cylinder with circular base of diameter $7$ cm, so radius $r=3.5$ cm, and height $10$ cm.
+\tofind which container has greater capacity and by how much.
+Capacity of the tin can, which is a cuboid:
+\[ \text{Volume of tin}=l\times b\times h=5\times4\times15=300\ \text{cm}^3. \]
+Capacity of the plastic cylinder:
+\[ \text{Volume of plastic cylinder}=\pi r^2h=\dfrac{22}{7}\times3.5\times3.5\times10=385\ \text{cm}^3. \]
+The plastic cylinder holds more. Difference in capacity:
+\[ 385-300=85\ \text{cm}^3. \]
+\answer The plastic cylinder has greater capacity, by $85$ cm$^3$.
 \end{answerblock}
 
-\item A milk can is a cylinder of radius $14$ cm. It holds $15.4$ litres of milk when full. Find its height.
+\item A cylindrical bucket, $28$ cm in diameter and $72$ cm high, is full of water. The water is emptied into a rectangular tank, $66$ cm long and $28$ cm wide. Find the height of the water level in the tank.
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.8,2.4) -- (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24] -- (0.8,2.4) -- cycle;
-  \draw[dashed] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.24];
-  \draw (-0.8,0) -- (-0.8,2.4);
-  \draw (0.8,0) -- (0.8,2.4);
-  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.8,y radius=0.24];
-  \draw (0,2.4) -- (0.8,2.4);
-  \node[right=2pt] at (0.8,2.4) {$14$ cm};
-  \node[left=3pt] at (-0.8,1.2) {$h$};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$14$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$72$ cm};
 \end{tikzpicture}
 \end{center}
-\given Radius $r=14$ cm; capacity $=15.4$ litres.
-\tofind the height $h$ of the can.
-
-The capacity in cubic centimetres is
-\[ 15.4\ \text{litres}=15.4\times1000=15\,400\ \text{cm}^3. \]
-Area of the circular base:
-\[ \text{Base area}=\dfrac{22}{7}\times14\times14=616\ \text{cm}^2. \]
-Since volume $=$ base area $\times$ height, the height is
-\[ h=\dfrac{15\,400}{616}=25\ \text{cm}. \]
-\answer $h=25$ cm.
+\given A cylindrical bucket with diameter $28$ cm, so radius $r=14$ cm, and height $h=72$ cm. It is full of water. The water is poured into a rectangular tank of length $66$ cm and width $28$ cm.
+\tofind the height of the water level in the tank.
+Volume of water in the bucket:
+\[ V=\pi r^2h=\dfrac{22}{7}\times14\times14\times72=44352\ \text{cm}^3. \]
+The same volume fills the rectangular tank. Let the height of water in the tank be $h$ cm.
+Volume of water in the tank:
+\[ 66\times28\times h=1848h. \]
+Equating the two volumes:
+\[ 1848h=44352. \]
+Dividing both sides by $1848$:
+\[ h=\dfrac{44352}{1848}=24. \]
+\answer The height of the water level in the tank is $24$ cm.
 \end{answerblock}
 
-\item A school gives milk to its students in cylindrical glasses of diameter $7$ cm. Each glass is filled to a height of $12$ cm. How many litres of milk are needed for $1600$ students?
+\item A juiceseller has a large cylindrical vessel of base radius $15$ cm filled up to a height of $32$ cm with orange juice. The juice is filled in small cylindrical glasses of radius $3$ cm up to a height of $8$ cm, and sold for \rupee15 each. How much money does he receive by selling the juice completely?
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.7,2.4) -- (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21] -- (0.7,2.4) -- cycle;
-  \draw[dashed] (0.7,0) arc[start angle=0,end angle=180,x radius=0.7,y radius=0.21];
-  \draw (-0.7,0) arc[start angle=180,end angle=360,x radius=0.7,y radius=0.21];
-  \draw (-0.7,0) -- (-0.7,2.4);
-  \draw (0.7,0) -- (0.7,2.4);
-  \filldraw[fill=black!16,draw=black] (0,2.4) ellipse[x radius=0.7,y radius=0.21];
-  \draw (0,2.4) -- (0.7,2.4);
-  \node[right=2pt] at (0.7,2.4) {$3.5$ cm};
-  \node[left=3pt] at (-0.7,1.2) {$12$ cm};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$15$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$32$ cm};
 \end{tikzpicture}
 \end{center}
-\given Diameter of a glass $=7$ cm, so radius $=3.5$ cm; height filled $=12$ cm; number of students $=1600$.
-\tofind the total milk needed in litres.
-
-The radius is half of the diameter $7$ cm, that is $3.5$ cm. Volume of one glass:
-\[ V=\dfrac{22}{7}\times3.5\times3.5\times12=462\ \text{cm}^3. \]
-Milk for $1600$ students:
-\[ 462\times1600=739\,200\ \text{cm}^3. \]
-Converting to litres:
-\[ \dfrac{739\,200}{1000}=739.2\ \text{litres}. \]
-\answer $739.2$ litres.
+\given A large cylindrical vessel with base radius $15$ cm, filled with juice up to a height of $32$ cm. Small cylindrical glasses each have radius $3$ cm and are filled up to a height of $8$ cm. Each glass is sold for \rupee15.
+\tofind the money received by selling the juice completely.
+Volume of juice in the large vessel:
+\[ V=\pi\times15\times15\times32. \]
+Volume of juice in one glass:
+\[ v=\pi\times3\times3\times8. \]
+Number of glasses:
+\[ N=\dfrac{\pi\times15\times15\times32}{\pi\times3\times3\times8}. \]
+After cancelling $\pi$ and simplifying:
+\[ N=\dfrac{15\times15\times32}{3\times3\times8}=\dfrac{7200}{72}=100. \]
+Money received from selling 100 glasses at \rupee15 each:
+\[ 100\times15=1500. \]
+\answer He receives \rupee1500.
 \end{answerblock}
 
 \item A solid metal cube of side $12$ cm is melted and made into solid rods, each a cylinder of radius $2$ cm and height $12$ cm. Find (a) the volume of the cube, (b) the volume of one rod, (c) the number of complete rods that can be made.
@@ -671,40 +689,78 @@ Number of stones:
 \answer $77$ stones.
 \end{answerblock}
 
-\item An iron pipe is $70$ cm long. Its outer radius is $5$ cm and its inner radius is $2$ cm. Draw a rough diagram of the pipe and mark the measurements. Find the volume of iron in the pipe.
+\item The capacity of a closed cylindrical vessel of height $1$ m is $15.4$ litres. Find the area of the metal sheet needed to make it.
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  % horizontal pipe: ring face at the front, body receding up-right
-  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
-  \fill[black!8] (0.9,1.45) circle (1.0);
-  \draw[dashed] (0.9,1.45) circle (1.0);
-  \draw (-0.447,1.894) -- (0.453,2.344);
-  \draw (0.447,0.106) -- (1.347,0.556);
-  \filldraw[fill=black!25,draw=black] (0,1.0) circle (1.0);
-  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
-  % radius labels outside the circles, with short leader lines
-  \node at (-1.9,2.05) {$5$ cm};
-  \draw[-{Latex[length=1.5mm]},thin] (-1.35,1.93) -- (-0.70,1.83);
-  \node at (-1.95,0.95) {$2$ cm};
-  \draw[-{Latex[length=1.5mm]},thin] (-1.42,0.98) -- (-0.47,0.95);
-  % length
-  \node[below=6pt] at (0.5,0) {$70$ cm};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$7$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$100$ cm};
 \end{tikzpicture}
 \end{center}
-\given Pipe length $=70$ cm; outer radius $=5$ cm; inner radius $=2$ cm.
-\tofind the volume of iron in the pipe.
-
-The iron is the outer cylinder minus the hollow inner cylinder. Outer cylinder:
-\[ V_{\text{outer}}=\dfrac{22}{7}\times5\times5\times70=5500\ \text{cm}^3. \]
-Inner hollow cylinder:
-\[ V_{\text{inner}}=\dfrac{22}{7}\times2\times2\times70=880\ \text{cm}^3. \]
-Volume of iron:
-\[ V=5500-880=4620\ \text{cm}^3. \]
-Equivalently,
-\[ \dfrac{22}{7}\times(5^2-2^2)\times70=\dfrac{22}{7}\times21\times70=4620\ \text{cm}^3. \]
-\answer $4620$ cm$^3$.
+\given A closed cylindrical vessel. Height $h=1$ m, which is $100$ cm. Capacity is $15.4$ litres, which is $15400$ cm$^3$.
+\tofind the area of the metal sheet needed to make the vessel.
+Capacity is the volume of the cylinder:
+\[ \pi r^2h=\dfrac{22}{7}\times r^2\times100=15400. \]
+Solving for $r^2$:
+\[ r^2=\dfrac{15400\times7}{22\times100}=\dfrac{15400\times7}{2200}=49. \]
+So the radius is:
+\[ r=\sqrt{49}=7\ \text{cm}. \]
+Total surface area of the closed vessel:
+\[ \text{TSA}=2\pi r(h+r)=2\times\dfrac{22}{7}\times7\times(100+7). \]
+Simplifying:
+\[ \text{TSA}=44\times107=4708\ \text{cm}^2. \]
+\answer The area of the metal sheet needed is $4708$ cm$^2$.
 \end{answerblock}
+
+\item The total surface area of a solid cylinder is $231$ cm$^2$ and its curved surface area is $\dfrac{2}{3}$ of the total surface area. Find the volume of the cylinder.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$3.5$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$7$ cm};
+\end{tikzpicture}
+\end{center}
+\given The total surface area of a solid cylinder is $231$ cm$^2$. Its curved surface area is two-thirds of the total surface area.
+\tofind the volume of the cylinder.
+Curved surface area of the cylinder:
+\[ \text{CSA}=\dfrac{2}{3}\times231=154\ \text{cm}^2. \]
+Area of the two ends:
+\[ \text{Two ends}=231-154=77\ \text{cm}^2. \]
+Area of one circular end:
+\[ \pi r^2=\dfrac{77}{2}=38.5\ \text{cm}^2. \]
+Solving for the radius:
+\[ r^2=\dfrac{38.5\times7}{22}=12.25. \]
+So the radius is:
+\[ r=\sqrt{12.25}=3.5\ \text{cm}. \]
+Using the curved surface area to find the height:
+\[ 2\pi rh=154. \]
+Substituting $r=3.5$ cm:
+\[ 2\times\dfrac{22}{7}\times3.5\times h=154. \]
+Simplifying:
+\[ 22h=154. \]
+Dividing by $22$:
+\[ h=\dfrac{154}{22}=7\ \text{cm}. \]
+Volume of the cylinder:
+\[ V=\pi r^2h=\dfrac{22}{7}\times3.5\times3.5\times7=269.5\ \text{cm}^3. \]
+\answer The volume of the cylinder is $269.5$ cm$^3$.
+\end{answerblock}
+
 \end{exercise}
 \section*{4. Slicing a cylinder}
 
@@ -803,6 +859,42 @@ Let $r_1=2k$, $r_2=3k$, $h_1=3m$, $h_2=2m$.
 \ans{(b)} Curved surface area is proportional to $rh$:
 \[ \text{CSA}_1:\text{CSA}_2=(2k)(3m):(3k)(2m)=6:6=1:1. \]
 \answer (a) $2:3$; (b) $1:1$.
+\end{answerblock}
+
+\item The radius of the base and the height of a cylinder are in the ratio $2:3$. If its volume is $1617$ cm$^3$, find the total surface area of the cylinder.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$7$ cm};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$10.5$ cm};
+\end{tikzpicture}
+\end{center}
+\given The radius of the base and the height of a cylinder are in the ratio $2:3$. Its volume is $1617$ cm$^3$.
+\tofind the total surface area of the cylinder.
+Let the radius be $r=2k$ and the height be $h=3k$.
+Volume of the cylinder:
+\[ \pi r^2h=\dfrac{22}{7}\times(2k)^2\times3k=1617. \]
+Expanding the left side:
+\[ \dfrac{22}{7}\times4k^2\times3k=\dfrac{264k^3}{7}=1617. \]
+Solving for $k^3$:
+\[ k^3=\dfrac{1617\times7}{264}=\dfrac{11319}{264}=42.875. \]
+Taking the cube root:
+\[ k=\sqrt[3]{42.875}=\dfrac{7}{2}=3.5. \]
+Then the radius and the height are:
+\[ r=2k=7\ \text{cm},\qquad h=3k=10.5\ \text{cm}. \]
+Total surface area of the cylinder:
+\[ \text{TSA}=2\pi r(h+r)=2\times\dfrac{22}{7}\times7\times(10.5+7). \]
+Simplifying:
+\[ \text{TSA}=44\times17.5=770\ \text{cm}^2. \]
+\answer The total surface area of the cylinder is $770$ cm$^2$.
 \end{answerblock}
 
 \item A cube has edge $14$ cm. The largest possible cylinder is cut out of it. Draw a rough diagram. Find (a) the radius and height of the cylinder, (b) its volume, (c) what fraction of the cube's volume it is.
@@ -1002,4 +1094,253 @@ In one full turn the roller paints its curved surface:
 \end{answerblock}
 \end{exercise}
 
+\section*{7. Pipes: hollow cylinders}
+
+A drinking straw, a water pipe and a steel rod are all shaped like cylinders. The steel rod is solid all the way through. The water pipe, like the straw, is a cylinder with a thinner cylinder taken out of the middle.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.9,2.05) {$R$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.55,1.95) -- (-0.78,1.78);
+  \node at (-1.9,0.9) {$r$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.35,0.92) -- (-0.48,0.99);
+  % length
+  \node[below=6pt] at (0.5,0) {$h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A pipe has outer radius $R$, inner radius $r$ and length $h$. Which surfaces does it have?
+\ansin{The outer curved surface, the inner curved surface, and two rings at the ends.}
+
+\item Write the area of the outer curved surface and of the inner curved surface.
+\ansin{The outer curved surface is a cylinder of radius $R$ and length $h$:
+\[ \text{Outer curved surface area}=2\pi Rh. \]
+The inner curved surface is a cylinder of radius $r$ and length $h$:
+\[ \text{Inner curved surface area}=2\pi rh. \]}
+
+\item The end of the pipe is a ring. Write its area.
+\ansin{The end is the outer circle minus the inner circle:
+\[ \text{Area of one ring}=\pi R^2-\pi r^2=\pi(R^2-r^2). \]}
+
+\item Write the volume of the material of the pipe.
+\ansin{The material is the outer cylinder minus the hole:
+\[ \text{Volume of material}=\pi R^2h-\pi r^2h=\pi(R^2-r^2)h. \]}
+\end{enumerate}
+
+\begin{definition}
+For a pipe of outer radius $R$, inner radius $r$ and length $h$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Volume of material $=\pi(R^2-r^2)h$.
+\item Outer curved surface area $=2\pi Rh$.
+\item Inner curved surface area $=2\pi rh$.
+\item Area of each end ring $=\pi(R^2-r^2)$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+An iron pipe is $70$ cm long. Its outer radius is $5$ cm and its inner radius is $2$ cm. Find (a) the volume of iron in the pipe, (b) the total surface area of the pipe (outside, inside and the two end rings).
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.9,2.05) {$5$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.45,1.95) -- (-0.78,1.78);
+  \node at (-1.9,0.9) {$2$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.42,0.93) -- (-0.48,0.99);
+  % length
+  \node[below=6pt] at (0.5,0) {$70$ cm};
+\end{tikzpicture}
+\end{center}
+
+\given Outer radius $R=5$ cm; inner radius $r=2$ cm; length $h=70$ cm.
+\tofind (a) the volume of iron in the pipe; (b) the total surface area of the pipe.
+
+\par\noindent\textbf{(a)}\  Volume of iron:
+\[ V=\dfrac{22}{7}\times(5^2-2^2)\times70=\dfrac{22}{7}\times(25-4)\times70=\dfrac{22}{7}\times21\times70=4620\ \text{cm}^3. \]
+
+\par\noindent\textbf{(b)}\  Outer curved surface:
+\[ \text{Outer curved surface}=2\times\dfrac{22}{7}\times5\times70=2200\ \text{cm}^2. \]
+Inner curved surface:
+\[ \text{Inner curved surface}=2\times\dfrac{22}{7}\times2\times70=880\ \text{cm}^2. \]
+One end ring:
+\[ \text{Area of one ring}=\dfrac{22}{7}\times(5^2-2^2)=\dfrac{22}{7}\times21=66\ \text{cm}^2. \]
+Two end rings:
+\[ 2\times66=132\ \text{cm}^2. \]
+Total surface area:
+\[ \text{Total surface area}=2200+880+132=3212\ \text{cm}^2. \]
+\answer (a) $4620$ cm$^3$; (b) $3212$ cm$^2$.
+\end{example}
+
+\begin{exercise}{5}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item A cylindrical tube, open at both ends, is made of metal. The internal diameter of the tube is $10.4$ cm and its length is $25$ cm. The thickness of the metal is $8$ mm everywhere. Calculate the volume of the metal.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.5);
+  % thickness label with short leader line
+  \node at (-1.95,2.05) {$8$ mm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.5,1.95) -- (-0.78,1.78);
+  % length
+  \node[below=6pt] at (0.5,0) {$25$ cm};
+\end{tikzpicture}
+\end{center}
+\given Internal diameter $=10.4$ cm; length $h=25$ cm; thickness $=8$ mm.
+\tofind the volume of the metal.
+
+The thickness is changed to centimetres so that all measurements are in the same unit:
+\[ \text{Thickness}=8\ \text{mm}=0.8\ \text{cm}. \]
+Internal radius:
+\[ r=\dfrac{10.4}{2}=5.2\ \text{cm}. \]
+Outer radius:
+\[ R=5.2+0.8=6\ \text{cm}. \]
+Difference of the squares of the radii:
+\[ R^2-r^2=6^2-5.2^2=36-27.04=8.96\ \text{cm}^2. \]
+Volume of the metal:
+\[ V=\dfrac{22}{7}\times8.96\times25=704\ \text{cm}^3. \]
+\answer $704$ cm$^3$.
+\end{answerblock}
+
+\item The inner diameter of a cylindrical wooden pipe is $24$ cm and its outer diameter is $28$ cm. The length of the pipe is $35$ cm. Find the mass of the pipe, if $1$ cm$^3$ of wood has a mass of $0.6$ g.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.85);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.95,2.05) {$14$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.5,1.95) -- (-0.78,1.78);
+  \node at (-1.95,0.3) {$12$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.5,0.37) -- (-0.68,0.42);
+  % length
+  \node[below=6pt] at (0.5,0) {$35$ cm};
+\end{tikzpicture}
+\end{center}
+\given Inner diameter $=24$ cm; outer diameter $=28$ cm; length $h=35$ cm; mass of $1$ cm$^3$ of wood $=0.6$ g.
+\tofind the mass of the pipe.
+
+Inner radius:
+\[ r=\dfrac{24}{2}=12\ \text{cm}. \]
+Outer radius:
+\[ R=\dfrac{28}{2}=14\ \text{cm}. \]
+Volume of the wood:
+\[ V=\dfrac{22}{7}\times(14^2-12^2)\times35=\dfrac{22}{7}\times(196-144)\times35=\dfrac{22}{7}\times52\times35=5720\ \text{cm}^3. \]
+Mass of the pipe:
+\[ \text{Mass}=5720\times0.6=3432\ \text{g}. \]
+In kilograms:
+\[ 3432\ \text{g}=3.432\ \text{kg}. \]
+\answer $3.432$ kg.
+\end{answerblock}
+
+\item A well with inside diameter $10$ m is dug $8.4$ m deep. Earth taken out of it is spread all around it to a width of $7.5$ m to form an embankment. Find the height of the embankment.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % top view: inner circle and outer circle, ring shaded
+  \fill[black!20] (0,0) circle (2.0);
+  \filldraw[fill=white,draw=black] (0,0) circle (0.8);
+  \draw (0,0) circle (2.0);
+  % radius labels outside the circles, with short leader lines
+  \node at (-2.7,1.1) {$5$ m};
+  \draw[-{Latex[length=1.5mm]},thin] (-2.2,0.98) -- (-0.78,0.48);
+  \node at (2.7,1.6) {$12.5$ m};
+  \draw[-{Latex[length=1.5mm]},thin] (2.3,1.5) -- (1.6,1.3);
+\end{tikzpicture}
+\end{center}
+\given Inside diameter $=10$ m; depth $h=8.4$ m; width of the embankment all around $=7.5$ m.
+\tofind the height of the embankment.
+
+Inside radius of the well:
+\[ r=\dfrac{10}{2}=5\ \text{m}. \]
+Volume of earth taken out:
+\[ V=\dfrac{22}{7}\times5\times5\times8.4=660\ \text{m}^3. \]
+Outer radius of the embankment:
+\[ R=5+7.5=12.5\ \text{m}. \]
+Area of the ring-shaped base of the embankment:
+\[ \text{Area}=\dfrac{22}{7}\times(12.5^2-5^2)=\dfrac{22}{7}\times(156.25-25)=\dfrac{22}{7}\times131.25=412.5\ \text{m}^2. \]
+Height of the embankment:
+\[ \text{Height}=\dfrac{660}{412.5}=1.6\ \text{m}. \]
+\answer $1.6$ m.
+\end{answerblock}
+
+\item The difference between inside and outside surfaces of a cylindrical tube $14$ cm long is $88$ cm$^2$. If the volume of the tube is $176$ cm$^3$, find the inner and outer radii of the tube.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.4);
+  % radius labels outside the circles, with short leader lines
+  \node at (-1.9,2.05) {$R$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.55,1.95) -- (-0.78,1.78);
+  \node at (-1.9,0.9) {$r$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.35,0.92) -- (-0.48,0.99);
+  % length
+  \node[below=6pt] at (0.5,0) {$14$ cm};
+\end{tikzpicture}
+\end{center}
+\given Length $h=14$ cm; difference between inside and outside surfaces $=88$ cm$^2$; volume of the tube $=176$ cm$^3$.
+\tofind the inner radius and the outer radius of the tube.
+
+The difference between the outside and inside curved surfaces is
+\[ 2\pi(R-r)h=88. \]
+Substituting $\pi=\dfrac{22}{7}$ and $h=14$:
+\[ 2\times\dfrac{22}{7}\times(R-r)\times14=88. \]
+\[ 88(R-r)=88. \]
+\[ R-r=1. \]
+Volume of the tube means volume of the metal:
+\[ \pi(R^2-r^2)h=176. \]
+Substituting $\pi=\dfrac{22}{7}$ and $h=14$:
+\[ \dfrac{22}{7}\times(R^2-r^2)\times14=176. \]
+\[ 44(R^2-r^2)=176. \]
+\[ R^2-r^2=4. \]
+Since $R^2-r^2=(R-r)(R+r)$:
+\[ (R-r)(R+r)=4. \]
+Using $R-r=1$:
+\[ 1\times(R+r)=4. \]
+\[ R+r=4. \]
+Adding and subtracting the two equations:
+\[ R=\dfrac{4+1}{2}=2.5\ \text{cm}. \]
+\[ r=\dfrac{4-1}{2}=1.5\ \text{cm}. \]
+\answer Inner radius $1.5$ cm; outer radius $2.5$ cm.
+\end{answerblock}
+\end{exercise}
 \end{document}

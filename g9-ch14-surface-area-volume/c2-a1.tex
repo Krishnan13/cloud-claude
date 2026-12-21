@@ -16,7 +16,7 @@
 \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
 \smallskip
 {\small
-\textbf{Aims:} Students see the curved surface of a cylinder as a rectangle and find its area. They find the total surface area of closed and open cylinders. They find the volume as base area $\times$ height and change it to litres. They describe slices of a cylinder, and reason about how area and volume change when the radius or height changes.\par\smallskip
+\textbf{Aims:} Students see the curved surface of a cylinder as a rectangle and find its area. They find the total surface area of closed and open cylinders. They find the volume as base area $\times$ height and change it to litres. They describe slices of a cylinder, reason about how area and volume change when the radius or height changes, and find the surfaces and the volume of material of a pipe.\par\smallskip
 \textbf{Before the class:} Students should know the circumference and area of a circle, class 1 (cuboids), and $1$ litre $=1000$ cm$^3$.\par\smallskip
 \textbf{Materials:} One A4 sheet for every student.\par\smallskip
 \textbf{How the class works:} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par}
@@ -193,29 +193,31 @@ The tumbler has no top, so it has the curved surface and one circular base:
 
 \begin{exercise}{1}
 \item[]{\small\itshape Take $\pi=\dfrac{22}{7}$.}
-\item A temple hall has 10 round pillars. Each pillar has diameter 70 cm and height 3 m. The curved surfaces of the pillars are to be painted at \rupee50 per m$^2$. Find the cost.
+\item There are $20$ cylindrical pillars in a building, each having a diameter of $50$ cm and height $4$ m. Find the cost of cleaning them at \rupee14 per m$^2$.
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.7,0) rectangle (0.7,2.0);
-  \fill[black!8] (0,0) ellipse (0.7 and 0.24);
-  \draw (-0.7,0) arc (180:360:0.7 and 0.24);
-  \draw[dashed] (-0.7,0) arc (180:0:0.7 and 0.24);
-  \draw (-0.7,0) -- (-0.7,2.0);
-  \draw (0.7,0) -- (0.7,2.0);
-  \filldraw[fill=black!16,draw=black] (0,2.0) ellipse (0.7 and 0.24);
-  \draw (0,2.0) -- (0.7,2.0);
-  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.7,2.0) {$35$ cm};
-  \node[left=3pt,inner sep=0pt] at (-0.7,1.0) {$3$ m};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$0.25$ m};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$4$ m};
 \end{tikzpicture}
 \end{center}
-\given 10 round pillars; each has diameter $70$ cm and height $3$ m. Painting rate \rupee50 per m$^2$.
-\tofind the cost of painting the curved surfaces of the 10 pillars.
-\[ r=\dfrac{70}{2}=35\ \text{cm}=0.35\ \text{m}. \]
-\[ \text{CSA of one pillar}=2\times\dfrac{22}{7}\times0.35\times3=6.6\ \text{m}^2. \]
-\[ \text{CSA of 10 pillars}=10\times6.6=66\ \text{m}^2. \]
-\[ \text{Cost}=66\times50=\text{\rupee}3300. \]
-\answer \rupee3300.
+\given $20$ cylindrical pillars. Each pillar has diameter $50$ cm, which is $0.5$ m, so radius $r=0.25$ m. Height $h=4$ m. The rate of cleaning is \rupee14 per m$^2$.
+\tofind the cost of cleaning all the pillars.
+Only the curved surface of each pillar is cleaned.
+\[ \text{Curved surface of one pillar}=2\pi rh=2\times\dfrac{22}{7}\times0.25\times4=\dfrac{44}{7}\ \text{m}^2. \]
+Curved surface of 20 pillars:
+\[ 20\times\dfrac{44}{7}=\dfrac{880}{7}\ \text{m}^2. \]
+Cost of cleaning at \rupee14 per m$^2$:
+\[ \dfrac{880}{7}\times14=880\times2=1760. \]
+\answer The cost of cleaning the pillars is \rupee1760.
 \end{answerblock}
 
 \item Ravi wants to cover a closed tin completely with coloured paper. The tin has radius 7 cm and height 10 cm. He writes: ``Paper needed $=2\pi rh=440$ cm$^2$.'' What has he forgotten? Find the correct area of paper.
@@ -243,31 +245,29 @@ Ravi used only the curved surface. A closed tin also has a top and a bottom, eac
 \answer He forgot the top and the bottom; the correct area is $748$ cm$^2$.
 \end{answerblock}
 
-\item The curved surface area of a cylinder is 880 cm$^2$ and its height is 20 cm. Find (a) the radius of its base, (b) its total surface area.
+\item It is required to make a closed cylindrical tank of height $1$ m and base diameter $140$ cm from a metal sheet. How many square metres of the sheet are required for the same?
 \begin{answerblock}
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  \fill[black!8] (-0.6,0) rectangle (0.6,2.0);
-  \fill[black!8] (0,0) ellipse (0.6 and 0.21);
-  \draw (-0.6,0) arc (180:360:0.6 and 0.21);
-  \draw[dashed] (-0.6,0) arc (180:0:0.6 and 0.21);
-  \draw (-0.6,0) -- (-0.6,2.0);
-  \draw (0.6,0) -- (0.6,2.0);
-  \filldraw[fill=black!16,draw=black] (0,2.0) ellipse (0.6 and 0.21);
-  \draw (0,2.0) -- (0.6,2.0);
-  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.6,2.0) {$r$};
-  \node[left=3pt,inner sep=0pt] at (-0.6,1.0) {$20$ cm};
+  \fill[black!8] (-0.65,0) rectangle (0.65,1.9);
+  \fill[black!8] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,1.9);
+  \draw (0.65,0) -- (0.65,1.9);
+  \filldraw[fill=black!16,draw=black] (0,1.9) ellipse (0.65 and 0.22);
+  \draw (0,1.9) -- (0.65,1.9);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,1.9) {$0.7$ m};
+  \node[left=3pt,inner sep=0pt] at (-0.65,0.95) {$1$ m};
 \end{tikzpicture}
 \end{center}
-\given A cylinder has curved surface area $880$ cm$^2$ and height $h=20$ cm.
-\tofind (a) the radius of its base, (b) its total surface area.
-\ans{(a)} Curved surface area $=2\pi rh=880$:
-\[ 2\times\dfrac{22}{7}\times r\times20=880 \;\Rightarrow\; 2\pi r=44. \]
-\[ 2\times\dfrac{22}{7}\times r=44 \;\Rightarrow\; \dfrac{44}{7}r=44 \;\Rightarrow\; r=7\ \text{cm}. \]
-\ans{(b)} The two circular faces have area $\pi r^2$ each:
-\[ \pi r^2=\dfrac{22}{7}\times7\times7=154\ \text{cm}^2. \]
-\[ \text{TSA}=880+2\times154=880+308=1188\ \text{cm}^2. \]
-\answer (a) $r=7$ cm; (b) TSA $=1188$ cm$^2$.
+\given A closed cylindrical tank. Height $h=1$ m. Base diameter $140$ cm, which is $1.4$ m, so radius $r=0.7$ m.
+\tofind the area of metal sheet needed, which is the total surface area.
+Total surface area of a closed cylinder:
+\[ \text{TSA}=2\pi r(h+r)=2\times\dfrac{22}{7}\times0.7\times(1+0.7). \]
+Simplifying:
+\[ \text{TSA}=2\times\dfrac{22}{7}\times0.7\times1.7=4.4\times1.7=7.48\ \text{m}^2. \]
+\answer The sheet required is $7.48$ m$^2$.
 \end{answerblock}
 
 \item Meena has two tins. Tin A has radius 7 cm and height 10 cm. Tin B has radius 14 cm and height 5 cm. She says, ``Tin B is wider, so its label needs more paper.'' Do you agree? Find the label area of each tin and explain.

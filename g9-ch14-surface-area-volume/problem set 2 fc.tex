@@ -1,0 +1,542 @@
+\newif\ifteacher\teachertrue
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{.}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{.}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answer:} #1\par}\smallskip}
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\newcommand{\ansin}[1]{}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\begin{document}
+\noindent{\LARGE\bfseries Problem Set 2}\hfill{\large Date: \rule{3cm}{0.4pt}}\par
+\vspace{3pt}
+\noindent\rule{\linewidth}{0.6pt}\par
+
+\smallskip
+{\small\itshape Read each problem carefully. Draw a rough diagram of the solid, with all measurements marked, before you calculate. Write every step of your working, not only the answer.\par}
+
+\ifteacher
+{\small\textcolor{muted}{Teacher's copy. Concepts assessed: curved and total surface area, volume and capacity of a cylinder, hollow cylinders, recasting and drawing wire, flow of water through a pipe, unit conversion. Problems go from easy to hard.}\par}
+\fi
+
+\medskip
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=14pt, topsep=4pt]
+
+\needspace{6\baselineskip}
+\item Each patient in a hospital is given soup daily in a cylindrical bowl of diameter $7$ cm. If the bowl is filled with soup to a height of $4$ cm, how much soup the hospital has to prepare daily to serve $250$ patients?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.65,0) rectangle (0.65,2.6);
+  \fill[black!14] (-0.65,0) rectangle (0.65,1.8);
+  \fill[black!14] (0,0) ellipse (0.65 and 0.22);
+  \draw (-0.65,0) arc (180:360:0.65 and 0.22);
+  \draw[dashed] (-0.65,0) arc (180:0:0.65 and 0.22);
+  \draw (-0.65,0) -- (-0.65,2.6);
+  \draw (0.65,0) -- (0.65,2.6);
+  \draw[dashed] (-0.65,1.8) -- (0.65,1.8);
+  \filldraw[fill=black!16,draw=black] (0,2.6) ellipse (0.65 and 0.22);
+  \draw (0,2.6) -- (0.65,2.6);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.65,2.6) {$3.5$ cm};
+  \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.65,0.9) {$4$ cm};
+\end{tikzpicture}
+\end{center}
+\given the bowl is cylindrical with diameter $7$ cm; the soup is filled to a height of $4$ cm; there are $250$ patients.
+\tofind the amount of soup the hospital has to prepare daily.\par
+Radius of the bowl $=7\div2=3.5$ cm (half the diameter).\\
+Volume of soup in one bowl (volume of a cylinder):
+\[ V=\dfrac{22}{7}\times3.5\times3.5\times4=154\ \text{cm}^3. \]
+For $250$ patients (multiply by $250$):
+\[ 154\times250=38\,500\ \text{cm}^3. \]
+Convert to litres (since $1000$ cm$^3=1$ litre):
+\[ \dfrac{38\,500}{1000}=38.5\ \text{litres}. \]
+\answer $38.5$ litres (that is, $38\,500$ cm$^3$).
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Find the weight of a solid cylinder of radius $10.5$ cm and height $60$ cm if the material of the cylinder weighs $5$ g per cm$^3$.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.35,0) rectangle (0.35,2.0);
+  \fill[black!8] (0,0) ellipse (0.35 and 0.12);
+  \draw (-0.35,0) arc (180:360:0.35 and 0.12);
+  \draw[dashed] (-0.35,0) arc (180:0:0.35 and 0.12);
+  \draw (-0.35,0) -- (-0.35,2.0);
+  \draw (0.35,0) -- (0.35,2.0);
+  \filldraw[fill=black!16,draw=black] (0,2.0) ellipse (0.35 and 0.12);
+  \draw (0,2.0) -- (0.35,2.0);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.35,2.0) {$10.5$ cm};
+  \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.35,1.0) {$60$ cm};
+\end{tikzpicture}
+\end{center}
+\given a solid cylinder of radius $10.5$ cm and height $60$ cm; the material weighs $5$ g per cm$^3$.
+\tofind the weight of the cylinder.\par
+Volume of the cylinder:
+\[ V=\dfrac{22}{7}\times10.5\times10.5\times60=20\,790\ \text{cm}^3. \]
+Weight of the cylinder (multiply by $5$ g per cm$^3$):
+\[ 20\,790\times5=103\,950\ \text{g}. \]
+Convert to kilograms (since $1000$ g $=1$ kg):
+\[ \dfrac{103\,950}{1000}=103.95\ \text{kg}. \]
+\answer $103.95$ kg (that is, $103\,950$ g).
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The curved surface area of a cylinder is $4400$ cm$^2$ and the circumference of its base is $110$ cm. Find the height and the volume of the cylinder.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.5,0) rectangle (0.5,1.15);
+  \fill[black!8] (0,0) ellipse (0.5 and 0.17);
+  \draw (-0.5,0) arc (180:360:0.5 and 0.17);
+  \draw[dashed] (-0.5,0) arc (180:0:0.5 and 0.17);
+  \draw (-0.5,0) -- (-0.5,1.15);
+  \draw (0.5,0) -- (0.5,1.15);
+  \filldraw[fill=black!16,draw=black] (0,1.15) ellipse (0.5 and 0.17);
+  \draw (0,1.15) -- (0.5,1.15);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.5,1.15) {$17.5$ cm};
+  \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.5,0.58) {$40$ cm};
+\end{tikzpicture}
+\end{center}
+\given the curved surface area of a cylinder is $4400$ cm$^2$; the circumference of its base is $110$ cm.
+\tofind the height and the volume of the cylinder.\par
+Curved surface area $=$ circumference $\times$ height, so the height is:
+\[ h=\dfrac{4400}{110}=40\ \text{cm}. \]
+Circumference $=2\pi r=110$, so the radius is:
+\[ r=110\div\left(2\times\dfrac{22}{7}\right)=110\div\dfrac{44}{7}=110\times\dfrac{7}{44}=17.5\ \text{cm}. \]
+Volume of the cylinder:
+\[ V=\dfrac{22}{7}\times17.5\times17.5\times40=38\,500\ \text{cm}^3. \]
+\answer height $40$ cm; volume $38\,500$ cm$^3$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The ratio between the curved surface area and the total surface area of a right circular cylinder is $1 : 2$. Find the volume of the cylinder if its total surface area is $616$ cm$^2$.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.6,0) rectangle (0.6,1.2);
+  \fill[black!8] (0,0) ellipse (0.6 and 0.2);
+  \draw (-0.6,0) arc (180:360:0.6 and 0.2);
+  \draw[dashed] (-0.6,0) arc (180:0:0.6 and 0.2);
+  \draw (-0.6,0) -- (-0.6,1.2);
+  \draw (0.6,0) -- (0.6,1.2);
+  \filldraw[fill=black!16,draw=black] (0,1.2) ellipse (0.6 and 0.2);
+  \draw (0,1.2) -- (0.6,1.2);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.6,1.2) {$7$ cm};
+  \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.6,0.6) {$7$ cm};
+\end{tikzpicture}
+\end{center}
+\given the ratio of curved surface area to total surface area is $1 : 2$; the total surface area is $616$ cm$^2$.
+\tofind the volume of the cylinder.\par
+The curved surface area is half the total surface area:
+\[ \text{CSA}=616\div2=308\ \text{cm}^2. \]
+The two circular ends have area $616-308=308$ cm$^2$, so one end has area $308\div2=154$ cm$^2$ (two equal circles).\\
+Area of one end $=\pi r^2=154$, so:
+\[ r^2=154\div\dfrac{22}{7}=154\times\dfrac{7}{22}=49,\qquad r=7\ \text{cm}. \]
+Curved surface area $=2\pi r h=308$, so:
+\[ 2\times\dfrac{22}{7}\times7\times h=308,\qquad 44h=308,\qquad h=\dfrac{308}{44}=7\ \text{cm}. \]
+Volume of the cylinder:
+\[ V=\dfrac{22}{7}\times7\times7\times7=1078\ \text{cm}^3. \]
+\answer $1078$ cm$^3$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A cylindrical container with diameter of base $56$ cm contains sufficient water to submerge a rectangular solid of iron with dimensions ($32$ cm $\times$ $22$ cm $\times$ $14$ cm). Find the rise in the level of water when the solid is completely submerged.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!10] (-1.25,1.3) -- (-1.25,0) arc (180:360:1.25 and 0.25) -- (1.25,1.3) -- cycle;
+  \draw (-1.25,0) arc (180:360:1.25 and 0.25);
+  \draw[dashed] (-1.25,0) arc (180:0:1.25 and 0.25);
+  \fill[black!16] (-0.9,0.1) rectangle (0,0.55);
+  \fill[black!12] (-0.9,0.55) -- (-0.65,0.7) -- (0.25,0.7) -- (0,0.55) -- cycle;
+  \fill[black!20] (0,0.1) -- (0.25,0.25) -- (0.25,0.7) -- (0,0.55) -- cycle;
+  \draw (-0.9,0.1) rectangle (0,0.55);
+  \draw (-0.9,0.55) -- (-0.65,0.7) -- (0.25,0.7) -- (0,0.55);
+  \draw (0,0.1) -- (0.25,0.25) -- (0.25,0.7);
+  \draw[dashed] (-1.25,1.3) -- (1.25,1.3);
+  \draw[dashed] (-1.25,1.7) -- (1.25,1.7);
+  \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]},thin] (0,1.3) -- (0,1.7);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.1,1.5) {$4$ cm};
+  \draw (-1.25,0) -- (-1.25,2.2);
+  \draw (1.25,0) -- (1.25,2.2);
+  \filldraw[fill=black!16,draw=black] (0,2.2) ellipse (1.25 and 0.25);
+  \draw (0,2.2) -- (1.25,2.2);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (1.25,2.2) {$28$ cm};
+  \node[above=2pt,inner sep=0pt,font=\scriptsize] at (-0.4,0.7) {$32$ cm};
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.27,0.36) {$14$ cm};
+\end{tikzpicture}
+\end{center}
+\given a cylindrical container with base diameter $56$ cm; a rectangular iron solid $32$ cm $\times$ $22$ cm $\times$ $14$ cm is fully submerged.
+\tofind the rise in the level of water.\par
+Radius of the base $=56\div2=28$ cm (half the diameter).\\
+Volume of the iron solid (volume of a cuboid):
+\[ V=32\times22\times14=9856\ \text{cm}^3. \]
+Base area of the container:
+\[ A=\dfrac{22}{7}\times28\times28=2464\ \text{cm}^2. \]
+Rise in water level (the solid's volume spreads over the base):
+\[ \text{rise}=\dfrac{9856}{2464}=4\ \text{cm}. \]
+\answer $4$ cm.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item The barrel of a fountain pen, cylindrical in shape, is $7$ cm long and $5$ mm in diameter. A full barrel of ink in the pen will be used up on writing $330$ words on an average. How many words would use up a bottle of ink containing one fifth of a litre?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.12,0) rectangle (0.12,1.4);
+  \fill[black!8] (0,0) ellipse (0.12 and 0.04);
+  \draw (-0.12,0) arc (180:360:0.12 and 0.04);
+  \draw[dashed] (-0.12,0) arc (180:0:0.12 and 0.04);
+  \draw (-0.12,0) -- (-0.12,1.4);
+  \draw (0.12,0) -- (0.12,1.4);
+  \filldraw[fill=black!16,draw=black] (0,1.4) ellipse (0.12 and 0.04);
+  \draw (-0.12,1.4) -- (0.12,1.4);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.12,1.4) {$5$ mm};
+  \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.12,0.7) {$7$ cm};
+\end{tikzpicture}
+\end{center}
+\given the pen barrel is $7$ cm long and $5$ mm in diameter; one full barrel writes $330$ words on an average; the bottle holds one fifth of a litre of ink.
+\tofind the number of words that use up the bottle.\par
+Radius of the barrel $=5$ mm $\div2=2.5$ mm $=0.25$ cm (same unit).\\
+Volume of ink in one full barrel:
+\[ V=\dfrac{22}{7}\times0.25\times0.25\times7=1.375\ \text{cm}^3=\dfrac{11}{8}\ \text{cm}^3. \]
+Volume of ink in the bottle $=$ one fifth of a litre $=1000\div5=200$ cm$^3$ (since $1$ litre $=1000$ cm$^3$).\\
+Number of barrels in the bottle:
+\[ \text{barrels}=200\div\dfrac{11}{8}=200\times\dfrac{8}{11}=\dfrac{1600}{11}. \]
+Number of words written (each barrel writes $330$ words):
+\[ \text{words}=\dfrac{1600}{11}\times330=1600\times30=48\,000. \]
+\answer $48\,000$ words.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Find the length of $13.2$ kg of copper wire of diameter $4$ mm, when $1$ cubic centimetre of copper weighs $8.4$ g.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.09,0) rectangle (0.09,2.2);
+  \fill[black!8] (0,0) ellipse (0.09 and 0.03);
+  \draw (-0.09,0) arc (180:360:0.09 and 0.03);
+  \draw[dashed] (-0.09,0) arc (180:0:0.09 and 0.03);
+  \draw (-0.09,0) -- (-0.09,2.2);
+  \draw (0.09,0) -- (0.09,2.2);
+  \filldraw[fill=black!16,draw=black] (0,2.2) ellipse (0.09 and 0.03);
+  \draw (-0.09,2.2) -- (0.09,2.2);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.09,2.2) {$4$ mm};
+\end{tikzpicture}
+\end{center}
+\given a copper wire of diameter $4$ mm; mass $13.2$ kg; $1$ cm$^3$ of copper weighs $8.4$ g.
+\tofind the length of the wire.\par
+Mass of the wire $=13.2$ kg $=13\,200$ g (same unit).\\
+Volume of copper (mass $\div$ weight per cm$^3$):
+\[ V=\dfrac{13\,200}{8.4}=\dfrac{11\,000}{7}\ \text{cm}^3. \]
+Radius of the wire $=4$ mm $\div2=2$ mm $=0.2$ cm.\\
+Let the length of the wire be $h$ cm. It is a cylinder, so:
+\[ \dfrac{22}{7}\times0.2\times0.2\times h=\dfrac{11\,000}{7}. \]
+Multiplying both sides by $7$ gives:
+\[ 22\times0.04\times h=11\,000,\qquad 0.88h=11\,000. \]
+Divide by $0.88$:
+\[ h=\dfrac{11\,000}{0.88}=12\,500\ \text{cm}=125\ \text{m}. \]
+\answer $125$ m.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item If $1$ cm$^3$ of cast iron weighs $21$ g, find the weight of a cast iron pipe of length $1$ m with a bore of $3$ cm in which the thickness of the metal is $1$ cm.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, body receding up-right
+  \fill[black!8] (-0.447,1.894) -- (0.453,2.344) -- (1.347,0.556) -- (0.447,0.106) -- cycle;
+  \fill[black!8] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (1.0);
+  \draw[dashed] (0.9,1.45) circle (0.6);
+  \draw (-0.447,1.894) -- (0.453,2.344);
+  \draw (0.447,0.106) -- (1.347,0.556);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (1.0);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.6);
+  % bore label
+  \node[anchor=east,inner sep=0pt,font=\scriptsize] at (-1.95,1.9) {$3$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.5,1.9) -- (-0.44,1.43);
+  % thickness label
+  \node[anchor=east,inner sep=0pt,font=\scriptsize] at (-1.25,0.3) {$1$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.2,0.33) -- (-0.75,0.64);
+  % length
+  \node[below=6pt,inner sep=0pt,font=\scriptsize] at (0.5,0) {$1$ m};
+\end{tikzpicture}
+\end{center}
+\given cast iron weighs $21$ g per cm$^3$; the pipe is $1$ m long; its bore is $3$ cm across, and the metal is $1$ cm thick.
+\tofind the weight of the pipe.\par
+Length of the pipe $=1$ m $=100$ cm (same unit).\\
+The bore is the inner diameter, so the inner radius is $r=3\div2=1.5$ cm. The outer radius is $R=1.5+1=2.5$ cm (thickness on each side).\\
+Volume of metal in the hollow pipe:
+\[ V=\dfrac{22}{7}\times(2.5\times2.5-1.5\times1.5)\times100=\dfrac{22}{7}\times4\times100=\dfrac{8800}{7}\ \text{cm}^3. \]
+Weight of the pipe:
+\[ W=\dfrac{8800}{7}\times21=8800\times3=26\,400\ \text{g}=26.4\ \text{kg}. \]
+\answer $26.4$ kg (that is, $26\,400$ g).
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item Find the cost of sinking a tube-well $280$ m deep, having a diameter $3$ m at the rate of \rupee15 per cubic metre. Find also the cost of cementing its inner curved surface at \rupee10 per square metre.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.15,0) rectangle (0.15,2.2);
+  \fill[black!8] (0,0) ellipse (0.15 and 0.05);
+  \draw (-0.15,0) arc (180:360:0.15 and 0.05);
+  \draw[dashed] (-0.15,0) arc (180:0:0.15 and 0.05);
+  \draw (-0.15,0) -- (-0.15,2.2);
+  \draw (0.15,0) -- (0.15,2.2);
+  \filldraw[fill=black!16,draw=black] (0,2.2) ellipse (0.15 and 0.05);
+  \draw (0,2.2) -- (0.15,2.2);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.15,2.2) {$1.5$ m};
+  \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.15,1.1) {$280$ m};
+\end{tikzpicture}
+\end{center}
+\given a tube-well $280$ m deep and $3$ m in diameter; sinking costs \rupee15 per m$^3$; cementing the inner curved surface costs \rupee10 per m$^2$.
+\tofind the cost of sinking the tube-well and the cost of cementing its inner curved surface.\par
+Radius $=3\div2=1.5$ m (half the diameter).\\
+Volume of the tube-well:
+\[ V=\dfrac{22}{7}\times1.5\times1.5\times280=1980\ \text{m}^3. \]
+Cost of sinking $=1980\times15=$ \rupee29\,700 (volume $\times$ rate).\\
+Inner curved surface area of the tube-well:
+\[ A=2\times\dfrac{22}{7}\times1.5\times280=2640\ \text{m}^2. \]
+Cost of cementing $=2640\times10=$ \rupee26\,400 (area $\times$ rate).
+\answer cost of sinking \rupee29\,700; cost of cementing \rupee26\,400.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item It costs \rupee3300 to paint the inner curved surface of a cylindrical vessel $10$ m deep at the rate of \rupee30 per m$^2$. Find the (i) inner curved surface area of the vessel, (ii) inner radius of the base, and (iii) capacity of the vessel.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \fill[black!8] (-0.35,0) rectangle (0.35,2.0);
+  \fill[black!8] (0,0) ellipse (0.35 and 0.12);
+  \draw (-0.35,0) arc (180:360:0.35 and 0.12);
+  \draw[dashed] (-0.35,0) arc (180:0:0.35 and 0.12);
+  \draw (-0.35,0) -- (-0.35,2.0);
+  \draw (0.35,0) -- (0.35,2.0);
+  \filldraw[fill=black!16,draw=black] (0,2.0) ellipse (0.35 and 0.12);
+  \draw (0,2.0) -- (0.35,2.0);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (0.35,2.0) {$1.75$ m};
+  \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.35,1.0) {$10$ m};
+\end{tikzpicture}
+\end{center}
+\given it costs \rupee3300 to paint the inner curved surface of a cylindrical vessel $10$ m deep at \rupee30 per m$^2$.
+\tofind (i) the inner curved surface area, (ii) the inner radius of the base and (iii) the capacity of the vessel.\par
+(i) Inner curved surface area (total cost $\div$ rate):
+\[ \text{CSA}=\dfrac{3300}{30}=110\ \text{m}^2. \]
+(ii) Inner curved surface area $=2\pi r h=110$, with $h=10$ m, so:
+\[ 2\times\dfrac{22}{7}\times r\times10=110,\qquad \dfrac{440}{7}r=110,\qquad r=110\times\dfrac{7}{440}=1.75\ \text{m}. \]
+(iii) Capacity of the vessel:
+\[ V=\dfrac{22}{7}\times1.75\times1.75\times10=96.25\ \text{m}^3. \]
+\answer (i) $110$ m$^2$; (ii) $1.75$ m; (iii) $96.25$ m$^3$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A rectangular sheet of paper $30$ cm $\times$ $18$ cm can be transformed into the curved surface of a right circular cylinder in two ways namely, either by rolling the paper along its length or by rolling it along its breadth. Find the ratio of the volumes of the two cylinders, thus formed.
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % the sheet 30 cm x 18 cm
+  \fill[black!8] (0,0) rectangle (1.2,0.72);
+  \draw (0,0) rectangle (1.2,0.72);
+  \node[below=2pt,inner sep=0pt,font=\scriptsize] at (0.6,0) {$30$ cm};
+  \node[left=2pt,inner sep=0pt,font=\scriptsize] at (0,0.36) {$18$ cm};
+  % cylinder: 30 cm going round, 18 cm tall
+  \begin{scope}[xshift=2.8cm]
+    \fill[black!8] (-0.35,0) rectangle (0.35,0.72);
+    \fill[black!8] (0,0) ellipse (0.35 and 0.12);
+    \draw (-0.35,0) arc (180:360:0.35 and 0.12);
+    \draw[dashed] (-0.35,0) arc (180:0:0.35 and 0.12);
+    \draw (-0.35,0) -- (-0.35,0.72);
+    \draw (0.35,0) -- (0.35,0.72);
+    \filldraw[fill=black!16,draw=black] (0,0.72) ellipse (0.35 and 0.12);
+    \node[above=2pt,inner sep=0pt,font=\scriptsize] at (0,0.84) {$30$ cm around};
+    \node[left=3pt,inner sep=0pt,font=\scriptsize] at (-0.35,0.36) {$18$ cm};
+  \end{scope}
+  % cylinder: 18 cm going round, 30 cm tall
+  \begin{scope}[xshift=4.2cm]
+    \fill[black!8] (-0.2,0) rectangle (0.2,1.2);
+    \fill[black!8] (0,0) ellipse (0.2 and 0.07);
+    \draw (-0.2,0) arc (180:360:0.2 and 0.07);
+    \draw[dashed] (-0.2,0) arc (180:0:0.2 and 0.07);
+    \draw (-0.2,0) -- (-0.2,1.2);
+    \draw (0.2,0) -- (0.2,1.2);
+    \filldraw[fill=black!16,draw=black] (0,1.2) ellipse (0.2 and 0.07);
+    \node[above=2pt,inner sep=0pt,font=\scriptsize] at (0,1.27) {$18$ cm around};
+    \node[right=3pt,inner sep=0pt,font=\scriptsize] at (0.2,0.6) {$30$ cm};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\given a rectangular sheet of paper $30$ cm $\times$ $18$ cm is rolled into the curved surface of a right circular cylinder in two ways, along its length or along its breadth.
+\tofind the ratio of the volumes of the two cylinders.\par
+When the paper is rolled along its length, the length $30$ cm becomes the circumference and the breadth $18$ cm becomes the height. When rolled along its breadth, the circumference is $18$ cm and the height is $30$ cm.\\
+For a cylinder with circumference $C$ and height $h$, the radius is $r=C\div2\pi$, so:
+\[ V=\pi r^2h=\pi\left(\dfrac{C}{2\pi}\right)^2h=\dfrac{C^2h}{4\pi}. \]
+Volume when rolled along the length:
+\[ V_1=\dfrac{30\times30\times18}{4\pi}=\dfrac{16\,200}{4\pi}\ \text{cm}^3. \]
+Volume when rolled along the breadth:
+\[ V_2=\dfrac{18\times18\times30}{4\pi}=\dfrac{9720}{4\pi}\ \text{cm}^3. \]
+Ratio of the volumes (divide both by $3240$):
+\[ V_1:V_2=16\,200:9720=5:3. \]
+\answer $5:3$.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item How many litres of water flows out of a pipe having an area of cross section of $5$ cm$^2$ in $1$ minute, if the speed of water in the pipe is $30$ cm/sec?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, water flowing through
+  \fill[black!8] (-0.362,1.769) -- (0.488,2.169) -- (1.212,0.631) -- (0.362,0.231) -- cycle;
+  \fill[black!8] (0.85,1.4) circle (0.85);
+  \draw[dashed] (0.85,1.4) circle (0.85);
+  \draw (-0.362,1.769) -- (0.488,2.169);
+  \draw (0.362,0.231) -- (1.212,0.631);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (0.85);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.55);
+  % cross-section label
+  \node[anchor=east,inner sep=0pt,font=\scriptsize] at (-1.6,1.7) {$5$ cm$^2$};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.15,1.7) -- (-0.45,1.5);
+  % water flow arrow
+  \draw[-{Latex[length=2mm]},line width=0.5pt] (0,1.0) -- (1.81,1.85);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (1.81,1.85) {$30$ cm in 1 s};
+\end{tikzpicture}
+\end{center}
+\given a pipe has an area of cross section $5$ cm$^2$; the speed of water is $30$ cm/sec; the time is $1$ minute.
+\tofind the litres of water that flow out.\par
+The water that flows out in $1$ second fills a cylinder (or prism) whose cross-section is $5$ cm$^2$ and whose length is the distance the water moves in $1$ second, that is $30$ cm.\\
+Volume of water in $1$ second (area $\times$ length):
+\[ 5\times30=150\ \text{cm}^3. \]
+Time $=1$ minute $=60$ seconds (same unit).\\
+Volume of water in $1$ minute (multiply by $60$):
+\[ 150\times60=9000\ \text{cm}^3. \]
+Convert to litres (since $1000$ cm$^3=1$ litre):
+\[ \dfrac{9000}{1000}=9\ \text{litres}. \]
+\answer $9$ litres.
+\end{answerblock}
+
+\needspace{6\baselineskip}
+\item A cylindrical water tank of diameter $1.4$ m and height $2.1$ m is being fed by a pipe of diameter $3.5$ cm through which water flows at the rate of $2$ m per second. In how much time will the tank be filled?
+\begin{answerblock}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % horizontal pipe: ring face at the front, water flowing through
+  \fill[black!8] (-0.362,1.769) -- (0.488,2.169) -- (1.212,0.631) -- (0.362,0.231) -- cycle;
+  \fill[black!8] (0.85,1.4) circle (0.85);
+  \draw[dashed] (0.85,1.4) circle (0.85);
+  \draw[dashed] (0.85,1.4) circle (0.55);
+  \draw (-0.362,1.769) -- (0.488,2.169);
+  \draw (0.362,0.231) -- (1.212,0.631);
+  \filldraw[fill=black!20,draw=black] (0,1.0) circle (0.85);
+  \filldraw[fill=white,draw=black] (0,1.0) circle (0.55);
+  % bore label
+  \node[anchor=east,inner sep=0pt,font=\scriptsize] at (-1.7,1.6) {$3.5$ cm};
+  \draw[-{Latex[length=1.5mm]},thin] (-1.25,1.6) -- (-0.44,1.42);
+  % water flow arrow
+  \draw[-{Latex[length=2mm]},line width=0.5pt] (0,1.0) -- (1.81,1.85);
+  \node[right=2pt,inner sep=0pt,font=\scriptsize] at (1.81,1.85) {$2$ m in 1 s};
+\end{tikzpicture}
+\end{center}
+\given a cylindrical tank has diameter $1.4$ m and height $2.1$ m; a pipe of diameter $3.5$ cm feeds it with water at $2$ m per second.
+\tofind the time in which the tank will be filled.\par
+Work in cm (same unit). Diameter of the tank $=1.4$ m $=140$ cm, so radius $=70$ cm. Height $=2.1$ m $=210$ cm.\\
+Volume of the tank:
+\[ V=\dfrac{22}{7}\times70\times70\times210=3\,234\,000\ \text{cm}^3. \]
+The water that flows out of the pipe in $1$ second fills a cylinder whose length is the distance the water moves in $1$ second, that is $2$ m $=200$ cm.\\
+Radius of the pipe $=3.5$ cm $\div2=1.75$ cm. Volume of water in $1$ second:
+\[ \dfrac{22}{7}\times1.75\times1.75\times200=1925\ \text{cm}^3. \]
+Time to fill the tank (tank volume $\div$ water per second):
+\[ t=\dfrac{3\,234\,000}{1925}=1680\ \text{seconds}. \]
+Convert to minutes (divide by $60$):
+\[ \dfrac{1680}{60}=28\ \text{minutes}. \]
+\answer $28$ minutes (that is, $1680$ seconds).
+\end{answerblock}
+
+\end{enumerate}
+\end{document}
