@@ -44,12 +44,14 @@
 \newcommand{\nl}{\\[3pt]}
 \ifteacher
 \newenvironment{answerblock}
-  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers.}\par}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answers:}\par}
   {\par\endgroup\medskip}
 \newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answer:} #1\par}\smallskip}
 \else
 \usepackage{comment}
 \excludecomment{answerblock}
+\newcommand{\ansin}[1]{}
 \fi
 \newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
 \newcommand{\rememberbox}[1]{%
@@ -66,7 +68,7 @@
   \colorbox{panel}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       \smallskip
-      {\small\textbf{Note for the teacher.}\ #1}
+      {\small\textbf{Note for the teacher:}\ #1}
       \smallskip}}
   \par\medskip}
 \else
@@ -75,6 +77,13 @@
 
 
 \pagestyle{plain}
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
+
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
 

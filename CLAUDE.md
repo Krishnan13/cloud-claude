@@ -29,7 +29,8 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
       bash /usr/local/bin/delegate.sh -m <model> -d <folder> -t <turns> "task"
 
   - `deepseek/deepseek-v4.1-flash` (or fast: `deepseek/deepseek-v4.1-flash-fast`): routine work.
-  - `meta/muse-spark-1.3-contributor`: independent re-solve of every answer (never show it the answers).
+  - `z-ai/glm-5.3-flash`: visual and design work (TikZ diagrams, figures, page layout). DeepSeek does the rest (Shashi, 21 Dec 2026).
+  - `deepseek/deepseek-v4.1-flash` (normal mode, a separate job): independent re-solve of every answer (never show it the answers). Muse is no longer used (Shashi, 21 Dec 2026).
   - Snippet jobs: `-t 3`, a scratch `-d`, and say "output only ..., do not create files". Strip DeepSeek's ```latex fence.
   - It runs with full tools: point `-d` only at a scratch or target folder.
   - Big papers: 2-3 DeepSeek jobs in parallel, one section each, then assemble.
@@ -45,6 +46,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 4. Compile, render every page, and look at every page of both copies.
 5. Final look by the main model at every diagram, question and question sentence before Shashi sees it.
 6. Never use find-and-replace on numbers or words across a file. Edit each place by hand.
+7. **fc marking check, every time, no exceptions** (Shashi, 23 Dec 2026): before any share in chat or any Drive save, run `bash check-fc.sh <all finished PDFs>` from the repo root. Every teacher copy must show "fc" at the top of EVERY page (the preamble's `\ifteacher` fancyhdr block does this; copy it into every new preamble); no student copy may mention fc, sc, a teacher copy, a facilitator, "Note for the teacher" or the fc label "Answers:". Every build script must end with `bash ../check-fc.sh "<student pdf>" "<fc pdf>" || exit 1`, so a failing build stops (g9-ch14 build scripts do this, 23 Dec 2026). If any file fails, fix it and run the check again before sharing. Say in the reply that the check passed.
 
 ## 5. Question and sheet rules (handbook 8.1-8.3)
 
@@ -55,8 +57,18 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - Whole-number answers (including steps) unless decimals are the point. Data must be possible.
 - Some questions: tell students to draw a rough diagram; sometimes make drawing a marked part.
 - Stay within what has been taught. Do not repeat earlier questions.
+- Few rules and names: students should get the idea implicitly by solving, not by memorising labels and rule boxes (e.g. no antecedent/consequent, extremes/means). Name a term only when it is really needed (Shashi, 8 Dec 2026).
+- Exercises: no drill for its own sake. Some repetition for practice is fine, but each question should show the idea from a new angle; merge or drop look-alike questions. Claude judges the count (Shashi, 21 Dec 2026).
+- Build every chapter to keep students interested: real situations, puzzles and things they do or find out themselves, not a dry list of rules and drills (Shashi, 7 Dec 2026).
+- Number every sheet in its heading: "Problem Set 1", "Problem Set 2", "Test 1" (Shashi, 12 Dec 2026).
+- fc copies say "fc" at the top. Student copies never mention fc or teacher copies (Shashi, 12 Dec 2026).
+- Notation must never be misreadable (Shashi, 12 Dec 2026). Never put a ratio, number or expression straight after a colon or a label (e.g. "HCF 25: 4 : 3", "x = 3: 11 parts", "(a) 6 parts"). Put words between: "dividing by 25 gives 4 : 3", "Answer: the ratio is 3 : 5", "(a) There are 6 parts". Also: true minus signs (not hyphens), × not the letter x for multiplying, spaced ratios, thin spaces in big numbers.
+- Every question and every fc answer must make sense on its own. If a question uses data from an earlier section, restate the data in the question. fc answers show where every number comes from; never use a number (like "6" or "9°") without saying what it is (Shashi, 14 Dec 2026).
+- Think real situations through so they read as real life, not as made-up numbers dressed in a setting. Describe each category plainly so no two overlap (e.g. "buys milk packets at a nearby shop" vs "buys loose milk at the milk society centre", not "packet" vs "dairy"). Check every setting in a sheet this way before sharing (Shashi, 14 Dec 2026).
+- Use only words a Grade 8 student knows today. Avoid old or exam-board terms (e.g. "first division"); say it plainly ("scored 80 to 100") (Shashi, 14 Dec 2026).
+- Labels and lead-in lines end with a colon, never a full stop: "Try this:", "Example 6:", "Answers:", "Note for the teacher:", "Choose the correct answer:" (Shashi, 8 Dec 2026). The g8 preamble sets the theorem/example punctuation to a colon.
 - Student sheet: no difficulty labels, no question titles. Assignment heading: "Assignment" left, date right, one thin rule.
-- fc copy: for other teachers. Formal academic register ("Concepts assessed"), short sentences, active voice, no tool talk (TikZ, trap). A rough answer diagram for every question. "Common mistake" notes only when truly needed. Answers in smaller grey text.
+- fc copy: for other teachers. Formal academic register ("Concepts assessed"), short sentences, active voice, no tool talk (TikZ, trap). A rough answer diagram for every question. "Common mistake" notes only when truly needed. Answers in smaller grey text. Put each answer directly under its own question part, in sections and Try this too, never grouped at the end of a section (Shashi, 14 Dec 2026).
 
 ## 6. House design and LaTeX (handbook 5, preambles in Appendix E)
 
@@ -70,9 +82,9 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 
 - Names: `<name> N` (student) and `<name> N fc` (teacher), as .tex and .pdf. Example: `homework 3`, `homework 3 fc`. Do not change a name Shashi gives.
 - BLC MCQ series keeps its own names: `set N perimeter area`, `set N solution perimeter area`.
-- Google Drive: top folder "Tuition_grade9,10" (id `1qszlXOHCttHHiYTIHfJHLLzFXqzCBZwP`); Chapter 6 folder "Perimeter and area (g9, ch6)" (id `1GyNyZlcFLsVkoSPMUvU42g-hiF9uWJ48`).
-- Share PDFs in the chat first. Save to Drive only after Shashi says OK. Keep the old version when replacing.
-- The Drive connector can save .tex files; it could not upload PDFs in the old project. Check before promising.
+- Google Drive: top folder "tuition content" (renamed from "Tuition_grade9,10" on 7 Dec 2026; id `1qszlXOHCttHHiYTIHfJHLLzFXqzCBZwP`; laptop path now `G:\My Drive\tuition content`). Grade 8 lives inside it: "grade8" (id `1LvzBLP58kGVwJe3Wopn3Rh5nDymjyekt`) > "Proportional reasoning (g8)" (id `1p_9g7XgEfvX9tJNQULs0L01D2a90SF0o`). Chapter 6 folder "Perimeter and area (g9, ch6)" (id `1GyNyZlcFLsVkoSPMUvU42g-hiF9uWJ48`). Grade 9 surface area and volume: "grade9" (id `1ByhIG1jtIswnmtpegBKplRW1U8fe8jC0`) > "Surface area and volume (g9)" (id `1yNqz7YfcZE4QaYLaCYpRPH4tTOoxyt0c`), old copies in its "old versions" (id `1JcywN1_bs42Cvf_dhIWd4aDlFX2Y1qrn`).
+- Drafts go straight into the Drive chapter folder under the final name (no v1, v2). Each fix replaces the Drive file; the old copy moves to "old versions" with a date suffix. Also post one chat copy with the same name (no v-number) so Shashi can pin comments (Shashi, 14 Dec 2026).
+- The Drive connector CAN upload PDFs and .tex now (tested 7 Dec 2026): `create_file` with `base64Content` set to a file reference `sha256:<hex>:<absolute path>`, `disableConversionToGoogleType: true`.
 
 ## 8. Where the classes are (handbook 7; check with Shashi before planning)
 
