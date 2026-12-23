@@ -46,6 +46,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 4. Compile, render every page, and look at every page of both copies.
 5. Final look by the main model at every diagram, question and question sentence before Shashi sees it.
 6. Never use find-and-replace on numbers or words across a file. Edit each place by hand.
+7. **fc marking check, every time, no exceptions** (Shashi, 23 Dec 2026): before any share in chat or any Drive save, run `bash check-fc.sh <all finished PDFs>` from the repo root. Every teacher copy must show "fc" at the top of page 1; no student copy may mention fc, sc, a teacher copy or a facilitator. If any file fails, fix it and run the check again before sharing. Say in the reply that the check passed.
 
 ## 5. Question and sheet rules (handbook 8.1-8.3)
 
