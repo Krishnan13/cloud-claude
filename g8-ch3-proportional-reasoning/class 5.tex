@@ -1,0 +1,704 @@
+\newif\ifteacher\teacherfalse
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
+
+\def\pcT{65}\def\pcF{\small}% sectors narrower than this many degrees get outside labels
+% Pie chart: \piechart[radius in cm]{angle/label, angle/label, ...}
+% Sectors go anticlockwise from the horizontal radius. Sectors under \pcT degrees get their label outside, with a short leader line.
+\newcommand{\piechart}[2][2]{%
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\foreach \pcA/\pcL [remember=\pcE as \pcS (initially 0)] in {#2}{%
+  \pgfmathsetmacro\pcE{\pcS+\pcA}%
+  \pgfmathsetmacro\pcM{(\pcS+\pcE)/2}%
+  \pgfmathsetmacro\pcC{cos(\pcM)}\pgfmathsetmacro\pcY{sin(\pcM)}%
+  \ifdim \pcC pt > 0.35pt \def\pcN{west}\else\ifdim \pcC pt < -0.35pt \def\pcN{east}\else\ifdim \pcY pt > 0pt \def\pcN{south}\else\def\pcN{north}\fi\fi\fi
+  \draw[line width=0.6pt] (0,0) -- (\pcS:#1) arc (\pcS:\pcE:#1) -- cycle;
+  \ifdim \pcA pt < \pcT pt
+    \draw[black!60] (\pcM:#1) -- (\pcM:#1+0.3);
+    \node[anchor=\pcN, font=\pcF, align=center, inner sep=1.5pt] at (\pcM:#1+0.34) {\pcL};
+  \else
+    \node[font=\pcF, align=center] at (\pcM:0.62*#1) {\pcL};
+  \fi
+}
+\fill (0,0) circle (0.8pt);
+\end{tikzpicture}}
+% Small pie chart for answers: radius 1.3 cm, every label outside
+\newcommand{\smallpie}[1]{{\def\pcT{361}\def\pcF{\footnotesize}\piechart[1.4]{#1}}}
+% Answer placed directly under a question part (fc copy only)
+\ifteacher
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answer:} #1\par}\smallskip}
+\else
+\newcommand{\ansin}[1]{}
+\fi
+
+% ---- class 4 figures ----
+% \shadowfig[scale]{pole height cm}{shadow length cm}{pole label}{shadow label}
+\newcommand{\shadowfig}[5][1]{%
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.center)]
+\draw[black!60, line width=0.5pt] (-0.4,0) -- (#3+0.6,0);
+\draw[line width=1.6pt] (0,0) -- (0,#2);
+\draw[line width=2.2pt, black!45] (0,0) -- (#3,0);
+\draw[densely dashed, black!70] (0,#2) -- (#3,0);
+\node[left, font=\small, align=right] at (-0.08,#2/2) {#4};
+\node[below, font=\small] at (#3/2,-0.08) {#5};
+\end{tikzpicture}}
+% \shipfig[scale]{mast cm}{hull length cm}{mast label}{length label}{caption}
+\newcommand{\shipfig}[6][1]{%
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.south)]
+\draw[line width=0.8pt, fill=black!12] (0,0) -- (#3,0) -- (#3+0.35*#2,0.35*#2) -- (-0.25*#2,0.35*#2) -- cycle;
+\draw[line width=1.2pt] (#3/2,0.35*#2) -- (#3/2,1.35*#2);
+\draw[line width=0.6pt, fill=black!5] (#3/2+0.05,1.25*#2) -- (#3/2+0.05,0.5*#2) -- (#3/2+0.55*#2,0.5*#2) -- cycle;
+\draw[|<->|, black!70] (#3/2-0.35*#2-0.25,0.35*#2) -- node[left, font=\small, align=right]{#4} (#3/2-0.35*#2-0.25,1.35*#2);
+\draw[|<->|, black!70] (0,-0.3) -- node[below, font=\small]{#5} (#3,-0.3);
+\node[font=\small\bfseries] at (#3/2,1.35*#2+0.35) {#6};
+\end{tikzpicture}}
+
+% ---- class 5 figures ----
+\usetikzlibrary{decorations.pathreplacing}
+\newcommand{\laddooplate}[2]{% x, y
+\draw[line width=0.6pt, fill=black!6] (#1,#2) ellipse (0.5 and 0.16);
+\foreach \a/\b in {-0.2/0.08,0/0.08,0.2/0.08,-0.1/0.24,0.1/0.24} \draw[line width=0.4pt, fill=black!30] (#1+\a,#2+\b) circle (0.1);}
+\newcommand{\laddoofig}{%
+\begin{tikzpicture}
+\foreach \r in {0,1,2} \foreach \c in {0,1,2,3} \draw[line width=0.4pt, fill=black!30] (0.35+0.45*\c,0.27+0.43*\r) circle (0.2);
+\draw[line width=1pt] (-0.12,1.75) -- (0,1.5) -- (0,0) -- (2.05,0) -- (2.05,1.5) -- (2.17,1.75);
+\node[below, font=\small] at (1.02,-0.08) {box of 60 laddoos};
+\draw[-{Stealth}, line width=0.8pt, black!70] (2.55,0.9) -- (3.25,1.35);
+\draw[-{Stealth}, line width=0.8pt, black!70] (2.55,0.6) -- (3.25,0.15);
+\node[right, font=\small] at (3.35,1.5) {3 guests};
+\foreach \i in {0,1,2} {\laddooplate{5.6+1.15*\i}{1.4}}
+\node[right, font=\small] at (3.35,0.1) {6 guests};
+\foreach \i in {0,...,5} {\laddooplate{5.6+1.15*\i}{0}}
+\node[font=\small\itshape] at (8.5,-0.6) {How many laddoos go on each plate?};
+\end{tikzpicture}}
+% \worker{x}{y}{right hand end}{left hand end}, hands relative to the shoulder
+\newcommand{\worker}[4]{%
+\begin{scope}[shift={(#1,#2)}, line cap=round, line width=1.1pt, black!80]
+\draw (-0.16,0) -- (0,0.45) -- (0.16,0);
+\draw (0,0.45) -- (0,0.95);
+\draw (0,0.85) -- #3; \draw (0,0.85) -- #4;
+\draw[fill=white, line width=0.7pt] (0,1.12) circle (0.16);
+\draw[fill=black!45, line width=0.6pt] (-0.2,1.17) arc (180:0:0.2) -- cycle;
+\end{scope}}
+\newcommand{\wallfig}{%
+\begin{tikzpicture}
+\foreach \r/\n in {0/9,1/8,2/7,3/5,4/3} {
+ \pgfmathsetmacro\s{0.35*mod(\r,2)}
+ \ifodd\r \draw[line width=0.5pt, fill=black!18] (0,0.34*\r) rectangle (0.33,0.34*\r+0.32);\fi
+ \foreach \c in {1,...,\n} \draw[line width=0.5pt, fill=black!18] (\s+0.7*\c-0.7,0.34*\r) rectangle (\s+0.7*\c-0.02,0.34*\r+0.32);}
+\draw[line width=0.6pt] (-1.6,0) -- (10.6,0);
+\worker{-0.75}{0}{(0.35,0.95)}{(-0.28,0.5)}
+\draw[line width=0.6pt, fill=black!55] (-0.42,0.88) -- (-0.14,0.95) -- (-0.36,1.04) -- cycle;
+\worker{6.75}{0}{(0.3,0.55)}{(-0.4,0.8)}
+\draw[line width=0.5pt, fill=black!18] (6.02,0.74) rectangle (6.4,0.94);
+\worker{8.2}{0}{(0.28,1.35)}{(-0.28,1.35)}
+\draw[line width=0.5pt, fill=black!18] (7.75,1.38) rectangle (8.65,1.58);
+\worker{9.7}{0}{(0.3,0.5)}{(-0.35,0.6)}
+\draw[line width=0.6pt, fill=black!30] (9.13,0.25) -- (9.53,0.25) -- (9.48,0) -- (9.18,0) -- cycle;
+\draw[line width=0.5pt] (9.15,0.25) arc (180:0:0.18 and 0.33);
+\node[below, font=\small] at (4.5,-0.1) {14 workers take 45 hours};
+\end{tikzpicture}}
+\newcommand{\onetap}[1]{%
+\begin{scope}[shift={(#1,2.75)}]
+\draw[line width=0.6pt, fill=black!35] (-0.09,0.35) rectangle (0.09,0);
+\draw[line width=0.6pt, fill=black!35] (-0.09,0.12) -- (0.3,0.12) -- (0.3,-0.12) -- (0.14,-0.12) -- (0.14,-0.02) -- (-0.09,-0.02) -- cycle;
+\draw[line width=1.3pt] (0.02,0.22) -- (0.3,0.22);
+\draw[line width=0.9pt, black!50, dash pattern=on 3pt off 2pt] (0.22,-0.18) -- (0.22,-1.5);
+\end{scope}}
+\newcommand{\tankfig}{%
+\begin{tikzpicture}
+\fill[black!18] (0,0) -- (0,1.15) \foreach \i in {0,...,8} { .. controls +(0.17,0.12) and +(-0.17,0.12) .. ++(0.333,0) .. controls +(0.17,-0.12) and +(-0.17,-0.12) .. ++(0.3336,0)} -- (6,0) -- cycle;
+\draw[line width=0.6pt, black!60] (0,1.15) \foreach \i in {0,...,8} { .. controls +(0.17,0.12) and +(-0.17,0.12) .. ++(0.333,0) .. controls +(0.17,-0.12) and +(-0.17,-0.12) .. ++(0.3336,0)};
+\draw[line width=1.3pt] (0,2.2) -- (0,0) -- (6,0) -- (6,2.2);
+\draw[line width=0.6pt, fill=black!12] (-0.4,3.1) rectangle (6.4,3.3);
+\foreach \i in {0,...,5} {\onetap{0.4+0.98*\i}}
+\node[below, font=\small] at (3,-0.1) {6 taps fill the tank in 1 hour 24 minutes};
+\end{tikzpicture}}
+\newcommand{\paintfig}{%
+\begin{tikzpicture}
+\fill[black!50] (0,0) rectangle (4.5,1.6);
+\fill[black!18] (4.5,0) rectangle (7.5,1.6);
+\foreach \i in {1,...,5} \draw[line width=0.6pt] (1.5*\i,0) -- (1.5*\i,1.6);
+\draw[line width=1pt] (0,0) rectangle (9,1.6);
+\draw[decorate, decoration={brace, amplitude=5pt}, line width=0.7pt] (0.03,1.7) -- node[above=6pt, font=\small]{painted in the first hour} (7.47,1.7);
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}, line width=0.6pt] (0.05,-0.08) -- node[below=5pt, font=\small]{Amit} (4.45,-0.08);
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}, line width=0.6pt] (4.55,-0.08) -- node[below=5pt, font=\small]{Sumit} (7.45,-0.08);
+\node[font=\small] at (8.25,0.8) {not yet};
+\end{tikzpicture}}
+\newcommand{\rectpair}{%
+\begin{tikzpicture}
+\draw[line width=0.8pt, fill=black!8] (0,0) rectangle (3.6,1.2);
+\node[below, font=\small] at (1.8,0) {12 cm}; \node[right, font=\small] at (3.65,0.6) {4 cm};
+\draw[line width=0.8pt, fill=black!8] (6,0) rectangle (8.4,1.8);
+\node[below, font=\small] at (7.2,0) {8 cm}; \node[right, font=\small] at (8.45,0.9) {6 cm};
+\end{tikzpicture}}
+\newcommand{\house}[3]{% x, width, height
+\draw[line width=0.6pt, fill=black!10] (#1,0.05) rectangle (#1+#2,#3);
+\draw[line width=0.6pt, fill=black!40] (#1-0.08,#3) -- (#1+#2/2,#3+0.35) -- (#1+#2+0.08,#3) -- cycle;
+\draw[line width=0.4pt, fill=black!55] (#1+#2/2-0.07,0.05) rectangle (#1+#2/2+0.07,0.32);}
+\newcommand{\busfig}{%
+\begin{tikzpicture}
+\fill[black!12] (-0.3,-0.45) rectangle (11.3,0.05);
+\draw[line width=0.7pt] (-0.3,0.05) -- (11.3,0.05); \draw[line width=0.7pt] (-0.3,-0.45) -- (11.3,-0.45);
+\draw[line width=0.8pt, white, dash pattern=on 8pt off 6pt] (-0.3,-0.2) -- (11.3,-0.2);
+\house{0}{0.5}{0.6}\house{0.75}{0.6}{0.8}\house{9.65}{0.6}{0.75}\house{10.5}{0.5}{0.6}
+\begin{scope}[shift={(4.4,-0.12)}]
+\draw[line width=0.8pt, fill=white, rounded corners=2.5pt] (0,0) rectangle (2.2,0.95);
+\foreach \i in {0,...,3} \draw[line width=0.5pt, fill=black!20] (0.14+0.4*\i,0.48) rectangle (0.44+0.4*\i,0.8);
+\draw[line width=0.5pt, fill=black!20] (1.8,0.1) rectangle (2.08,0.8);
+\draw[line width=0.6pt] (0.1,0.32) -- (1.7,0.32);
+\foreach \w in {0.45,1.5} {\draw[line width=0.6pt, fill=black!75] (\w,0) circle (0.17); \fill[white] (\w,0) circle (0.06);}
+\end{scope}
+\draw[-{Stealth}, line width=0.7pt] (6.8,0.45) -- (7.5,0.45);
+\draw[{Stealth}-{Stealth}, line width=0.6pt] (0.7,1.6) -- node[fill=white, font=\small, inner sep=3pt]{120 km} (10.3,1.6);
+\end{tikzpicture}}
+\newcommand{\ricefig}{%
+\begin{tikzpicture}
+\fill[black!35] (0,0) rectangle (2,0.7); \fill[black!10] (2,0) rectangle (9,0.7);
+\draw[line width=0.8pt] (0,0) rectangle (9,0.7); \draw[line width=0.8pt] (2,0) -- (2,0.7);
+\node[font=\small] at (1,0.35) {20 days}; \node[font=\small] at (5.5,0.35) {rice left for 300 students for the other days};
+\draw[-{Stealth}, line width=0.7pt] (2,1.25) -- (2,0.78);
+\node[above, font=\small] at (2,1.22) {50 students go home};
+\draw[{Stealth}-{Stealth}, line width=0.6pt] (0,-0.35) -- node[fill=white, font=\small, inner sep=3pt]{rice for 300 students for 90 days} (9,-0.35);
+\end{tikzpicture}}
+\newcommand{\leakfig}{%
+\begin{tikzpicture}
+\fill[black!18] (0,0) rectangle (3.4,0.8); \draw[line width=0.6pt, black!60] (0,0.8) -- (3.4,0.8);
+\draw[line width=1.3pt] (0,1.9) -- (0,0) -- (3.4,0) (3.4,0.32) -- (3.4,1.9);
+\draw[line width=1.3pt] (3.4,0) -- (4.3,0) (3.4,0.32) -- (4.3,0.32); \fill[black!18] (3.35,0.03) rectangle (4.3,0.29);
+\draw[line width=0.9pt, black!50, dash pattern=on 3pt off 2pt] (4.35,0.15) .. controls (4.7,0.12) .. (4.8,-0.4);
+\draw[line width=0.6pt, fill=black!12] (-0.9,2.6) rectangle (1.05,2.8);
+\begin{scope}[shift={(0.75,-0.5)}]\onetap{0}\end{scope}
+\node[right, font=\small] at (1.35,2.4) {tap: fills the tank in 3 hours};
+\node[right, font=\small] at (4.95,0.15) {pipe: empties the tank in 6 hours};
+\end{tikzpicture}}
+
+\begin{document}
+\lineskiplimit=2pt\lineskip=4pt
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Proportional Reasoning}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 5: Inverse Proportion}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims:} Students decide whether two quantities are in inverse proportion. They check that the product of the two quantities stays the same, and they explain what that product means (the whole job, the whole distance, the whole stock of food). They find a missing quantity with this fixed product. They solve ``working together'' problems by counting the part of the job done in one hour. They tell direct proportion, inverse proportion and neither apart, and they name the assumptions behind each answer.\par\smallskip
+\textbf{Before the class:} Students should know class 4 (direct proportion), how to change minutes into hours, and how to add simple fractions.\par\smallskip
+\textbf{How the class works:} Section 1 is a sorting puzzle, like the one in class 4. Students see that ``one goes up, the other goes down'' is not enough. The check in Section 2 (multiply instead of divide) comes from their own working. Section 3 gives the product a meaning, so students do not need a formula. The textbook's $x_1y_1=x_2y_2$ form is the same check.\par\smallskip
+\textbf{Textbook coverage:} Ex 3D questions 1 to 15 all appear. Questions 1 and 2 are in Section 2; questions 3, 5 and 7 are in Section 3; question 6 is Example 2; questions 8 and 9 are in Section 4; questions 10, 11 and 12 are in Section 5; questions 4, 13, 14 and 15 are Exercise questions 1, 2 and 3. Ex 3C question 15 and the textbook's Example 8 (working together) are in Section 6, with new numbers in Example 5. Exercise questions 6 to 8 are Ex 3E questions 12 to 14; question 9 is Ex 3E question 15(iii) and (v); question 10(b) is Ex 3E question 16(v); questions 11 and 12 are Ex 3F questions 2 and 3; question 13 is the Ex 3F case study (questions 5 to 8).\par\smallskip
+\textbf{Materials:} No extra materials.\par}
+\smallskip}}
+\else
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. One goes up, the other goes down}
+
+For each pair below, imagine that the first quantity becomes 2 times as much. Does the second quantity become exactly half as much? Answer Yes or No, and give a reason.
+
+\begin{center}
+\laddoofig
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A box of 60 laddoos is shared equally among some guests. The number of guests, and the number of laddoos each guest gets.
+\ansin{Yes. When 3 guests share, each gets 20 laddoos. When 6 guests share, each gets 10 laddoos. Twice the guests means half as many laddoos each.}
+\item A bus travels a fixed route of 120 km between two towns. The speed of the bus, and the time it takes.
+\ansin{Yes. At 30 km per hour the bus takes 4 hours. At 60 km per hour it takes 2 hours. Twice the speed means half the time.}
+\item Priya has \rupee\,100 of pocket money and spends \rupee\,5 every day. The number of days that have passed, and the money she has left.
+\ansin{No. After 4 days she has \rupee\,80 left. After 8 days she has \rupee\,60 left, not half of \rupee\,80.}
+\item Kavin is reading a story book of 200 pages. The number of pages he has read, and the number of pages left.
+\ansin{No. After 50 pages, 150 pages are left. After 100 pages, 100 pages are left, not half of 150.}
+\item Some painters, all working at the same speed, paint the school wall. The number of painters, and the number of days the job takes.
+\ansin{Yes. Twice as many painters do the same job in half the time, as long as they all work at the same speed and do not get in each other's way.}
+\item In (c), the money left goes down when the days go up. Why is it still not half as much when the days are 2 times as much?
+\ansin{Each day takes away the same \rupee\,5. Doubling the days takes away twice as much money, but that does not halve the money that is left.}
+\end{enumerate}
+
+\facilitatornote{Students met the same idea in class 4: ``both go up'' was not enough for direct proportion. Here ``one goes down'' is not enough for inverse proportion. Let them argue about (e) before they read the answer.}
+
+When two quantities change so that 2 times one gives half the other, 3 times one gives one third of the other, and half of one gives 2 times the other, we say that the two quantities are in inverse proportion.
+Going down is not enough. Priya's money goes down as the days pass, but it is not in inverse proportion to the days.
+
+\section*{2. Checking with a table}
+
+A box of 60 laddoos is shared equally. This table shows how many each guest gets.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Number of guests & 2 & 3 & 4 & 5 & 6\\
+Laddoos for each guest & 30 & 20 & 15 & 12 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{6\baselineskip}Kavin's story book has 200 pages. This table shows the pages he has read and the pages left.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Pages read & 50 & 100 & 150\\
+Pages left & 150 & 100 & 50\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For the laddoos, multiply the two numbers in each column. What do you notice? What does this number mean?
+\ansin{Each column gives $2\times30=3\times20=4\times15=5\times12=6\times10=60$. The product is always 60. It is the number of laddoos in the box, which does not change.}
+\item For the story book, multiply the two numbers in each column. What do you notice?
+\ansin{The columns give $50\times150=7500$, $100\times100=10\,000$ and $150\times50=7500$. The product changes, so the pages left are not in inverse proportion to the pages read.}
+\end{enumerate}
+
+Two quantities are in inverse proportion when their product is the same in every column. For the laddoos, this product is the whole box.
+
+\medskip
+\needspace{12\baselineskip}\noindent\textbf{Try this:}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For each table, find out whether $x$ and $y$ are in inverse proportion. Show your check for each column.
+
+\begin{center}\small
+(i)~{\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccc}
+\toprule
+$x$ & 6 & 10 & 14 & 16\\
+\midrule
+$y$ & 9 & 15 & 21 & 24\\
+\bottomrule
+\end{tabular}}
+\hfill
+(ii)~{\setlength{\tabcolsep}{4pt}\begin{tabular}{lccccc}
+\toprule
+$x$ & 5 & 9 & 15 & 3 & 45\\
+\midrule
+$y$ & 18 & 10 & 6 & 30 & 2\\
+\bottomrule
+\end{tabular}}
+\hfill
+(iii)~{\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccc}
+\toprule
+$x$ & 9 & 3 & 6 & 36\\
+\midrule
+$y$ & 4 & 12 & 9 & 1\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\ansin{In (i), $6\times9=54$ but $10\times15=150$, so $x$ and $y$ are not in inverse proportion. (Here $y\div x=1.5$ in every column, so they are in direct proportion.) In (ii), every column gives $xy=90$, so they are in inverse proportion. In (iii), three columns give 36, but $6\times9=54$, so they are not in inverse proportion.}
+\item $x$ and $y$ are in inverse proportion. Find the missing numbers $a$, $b$, $c$ and $d$.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$x$ & 8 & $a$ & 16 & $b$ & 80\\
+\midrule
+$y$ & $c$ & 4 & 5 & 2 & $d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ansin{The full column gives $16\times5=80$, so every product is 80. Then $c=80\div8=10$, $a=80\div4=20$, $b=80\div2=40$ and $d=80\div80=1$.}
+\end{enumerate}
+
+\needspace{16\baselineskip}\section*{3. What does the product mean?}
+
+\begin{example}
+14 workers can build a wall in 45 hours. How many workers are needed to build the same wall in 35 hours? Assume that all the workers work at the same speed.
+
+\begin{center}
+\wallfig
+\end{center}
+
+\given 14 workers build the wall in 45 hours, all at the same speed.
+\tofind the number of workers who can build it in 35 hours.\par
+The wall is the same and all the workers work at the same speed, so half the time needs twice as many workers. The number of workers is in inverse proportion to the time.
+
+\textbf{Way 1, through the whole job:} The whole wall takes $14\times45=630$ hours of work by one worker. This total does not change. To finish in 35 hours, we need $630\div35=18$ workers.
+
+\textbf{Way 2, with the product:} Let $w$ workers build the wall in 35 hours. The products must be equal, so
+\[14\times45=w\times35,\quad\text{so }35w=630\text{ and }w=630\div35=18.\]
+
+\answer 18 workers are needed to build the wall in 35 hours.
+\end{example}
+
+\facilitatornote{The idea ``630 hours of work by one worker'' is the heart of the class. Ask: if one worker did the whole wall alone, how long would it take? Students who see this need no rule.}
+
+\medskip
+\needspace{6\baselineskip}\noindent\textbf{Try this:}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item 35 people can harvest a paddy field in 8 days. In how many days can 20 people harvest the same field?
+\ansin{The whole field takes $35\times8=280$ days of work by one person. So 20 people take $280\div20=14$ days.}
+\item A factory needs 42 machines to make an order of school bags in 56 days. How many machines are needed to make the same order in 48 days?
+\ansin{The order takes $42\times56=2352$ days of work by one machine. In 48 days it needs $2352\div48=49$ machines.}
+\item 6 cows can eat the grass of a field in 28 days. Without writing any working, say how long 12 cows would take, and how long 3 cows would take.
+\ansin{Twice as many cows take half the time, so 12 cows take 14 days. Half as many cows take twice the time, so 3 cows take 56 days.}
+\item In (c), 6 cows eat the grass of the field in 28 days. How long would 14 cows take to eat the same grass?
+\ansin{The grass is $6\times28=168$ days of grazing by one cow. So 14 cows take $168\div14=12$ days.}
+\end{enumerate}
+
+\section*{4. Speed, time and taps}
+
+When the distance is fixed, the speed and the time are in inverse proportion. Their product is the distance.
+
+\begin{center}
+\busfig
+\end{center}
+
+On this 120 km route, a bus at 30 km per hour takes 4 hours, and a bus at 60 km per hour takes 2 hours. In both cases speed $\times$ time $=120$ km.
+
+\begin{example}
+A car takes 5 hours to reach a town when it travels at 60 km per hour. How long will it take when it travels at 75 km per hour?
+
+\given at 60 km per hour, the car takes 5 hours.
+\tofind the time at 75 km per hour.\par
+The distance is $60\times5=300$ km, and it does not change. At 75 km per hour the car takes $300\div75=4$ hours.
+
+\answer the car takes 4 hours at 75 km per hour.
+\end{example}
+
+\needspace{24\baselineskip}\begin{example}
+6 taps of the same size fill a tank in 1 hour 24 minutes. How long will 7 such taps take to fill the tank?
+
+\begin{center}
+\tankfig
+\end{center}
+
+\given 6 taps fill the tank in 1 hour 24 minutes, which is 84 minutes.
+\tofind the time taken by 7 taps.\par
+The taps are of the same size, so twice as many taps take half the time. One tap alone would take $6\times84=504$ minutes. So 7 taps take $504\div7=72$ minutes.
+
+\answer 7 taps fill the tank in 72 minutes, which is 1 hour 12 minutes.
+\end{example}
+
+\medskip
+\needspace{6\baselineskip}\noindent\textbf{Try this:}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item 7 taps of the same size fill a tank in 1 hour 36 minutes. How long will 8 such taps take?
+\ansin{The time 1 hour 36 minutes is 96 minutes. One tap alone would take $7\times96=672$ minutes, so 8 taps take $672\div8=84$ minutes, which is 1 hour 24 minutes.}
+\item 8 taps of the same size fill a tank in 27 minutes. If two taps stop working, how long will the remaining taps take to fill the tank?
+\ansin{Two taps stop, so 6 taps are left. One tap alone would take $8\times27=216$ minutes, so 6 taps take $216\div6=36$ minutes.}
+\item A cyclist and a scooter both travel the same 24 km road. The cyclist rides at 12 km per hour and the scooter goes at 48 km per hour. How many times as long does the cyclist take? Explain why.
+\ansin{The cyclist takes $24\div12=2$ hours and the scooter takes $24\div48=\dfrac{1}{2}$ hour, so the cyclist takes 4 times as long. The scooter is 4 times as fast, and for a fixed distance 4 times the speed gives one fourth of the time.}
+\end{enumerate}
+
+\section*{5. How long will the food last?}
+
+\begin{example}
+A school hostel has enough rice to feed 300 students for 90 days. After 20 days, 50 students go home. For how many more days will the rice last for the students who stay? Assume that every student eats the same amount each day.
+
+\begin{center}
+\ricefig
+\end{center}
+
+\given rice for 300 students for 90 days; after 20 days, 50 students leave.
+\tofind the number of days the remaining rice lasts.\par
+After 20 days, the rice left is enough for 300 students for $90-20=70$ days. This is $300\times70=21\,000$ days of rice for one student. Now $300-50=250$ students stay, so the rice lasts $21\,000\div250=84$ days.
+
+\answer the remaining rice lasts 84 more days.
+\end{example}
+
+\facilitatornote{Students often use 90 days instead of 70 days. Ask: on day 20, how much rice is left, and for how many students?}
+
+\medskip
+\needspace{6\baselineskip}\noindent\textbf{Try this:}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A farmer has enough cattle feed for 28 animals for 9 days. How long would the feed last if there were 8 more animals?
+\ansin{Now there are $28+8=36$ animals. The feed is $28\times9=252$ days of feed for one animal, so it lasts $252\div36=7$ days.}
+\item After a flood, a relief camp has enough food for 900 people for 42 days. On the first day, 500 more people arrive at the camp. How many days will the food last now?
+\ansin{Now there are $900+500=1400$ people. The food is $900\times42=37\,800$ days of food for one person, so it lasts $37\,800\div1400=27$ days.}
+\item At a sports training camp, the food bought would last 24 days for 75 players. On the first day, some players leave the camp, and the food now lasts 30 days. How many players left?
+\ansin{The food is $75\times24=1800$ days of food for one player. If it lasts 30 days, it feeds $1800\div30=60$ players. So $75-60=15$ players left.}
+\end{enumerate}
+
+\needspace{17\baselineskip}\section*{6. Working together}
+
+\begin{example}
+Amit alone can paint a wall in 2 hours. Sumit alone can paint the same wall in 3 hours. How long will they take if they paint it together?
+
+\begin{center}
+\paintfig
+\end{center}
+
+\given Amit takes 2 hours alone and Sumit takes 3 hours alone.
+\tofind the time they take together.\par
+Think of the wall as 6 equal strips, because both 2 and 3 divide 6 exactly. Amit paints $6\div2=3$ strips in 1 hour. Sumit paints $6\div3=2$ strips in 1 hour. Together they paint $3+2=5$ strips in 1 hour.
+So the 6 strips take $\dfrac{6}{5}$ hours, which is 1 hour 12 minutes.
+
+\answer together they paint the wall in 1 hour 12 minutes.
+\end{example}
+
+\facilitatornote{\lineskiplimit=2pt\lineskip=4pt Splitting the job into equal parts avoids adding fractions. Students who know fractions can also say: in 1 hour Amit paints $\dfrac{1}{2}$ of the wall and Sumit paints $\dfrac{1}{3}$, so together they paint $\dfrac{5}{6}$ of it.}
+
+\medskip
+\needspace{6\baselineskip}\noindent\textbf{Try this:}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Pump A can fill a tank in 15 hours. Pump B can fill the same tank in 12 hours. If both pumps are used together, how long will they take to fill the tank?
+\ansin{Think of the tank as 60 equal parts. Pump A fills $60\div15=4$ parts and pump B fills $60\div12=5$ parts in 1 hour, so together they fill 9 parts in 1 hour. The 60 parts take $\dfrac{60}{9}=6\dfrac{2}{3}$ hours, which is 6 hours 40 minutes.}
+\item Ravi can type a project report alone in 6 hours. When his sister helps him, they finish it in 4 hours. How long would his sister take to type it alone?
+\ansin{Think of the report as 12 equal parts. Ravi types $12\div6=2$ parts and both together type $12\div4=3$ parts in 1 hour, so his sister types 1 part in 1 hour. Alone she takes 12 hours.}
+\item Meena says: ``Ajay takes 4 hours to clean a hall and Divya takes 6 hours, so together they take $(4+6)\div2=5$ hours.'' Find her mistake, and find the correct time.
+\ansin{Working together must be faster than the faster person alone, so the time must be less than 4 hours. Think of the hall as 12 equal parts. Ajay cleans 3 parts and Divya cleans 2 parts in 1 hour, so together they clean 5 parts in 1 hour. They take $\dfrac{12}{5}$ hours, which is 2 hours 24 minutes.}
+\needspace{12\baselineskip}\item A tap fills an empty tank in 3 hours. A pipe at the bottom empties the full tank in 6 hours. Someone leaves the tap and the pipe both open. How long does the empty tank take to fill?
+
+\begin{center}
+\leakfig
+\end{center}
+\ansin{Think of the tank as 6 equal parts. In 1 hour the tap puts in 2 parts and the pipe lets out 1 part, so the tank gains 1 part each hour. It takes 6 hours to fill.}
+\end{enumerate}
+
+\section*{7. Direct, inverse or neither?}
+
+For each pair, say whether the two quantities are in direct proportion, in inverse proportion, or neither. Give a reason.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The number of notebooks bought at \rupee\,40 each, and the total cost.
+\ansin{Direct proportion. Twice as many notebooks cost twice as much.}
+\item The number of children sharing 48 pencils equally, and the number of pencils each child gets.
+\ansin{Inverse proportion. The product is always 48, the number of pencils.}
+\item A child's age, and the child's height.
+\ansin{Neither. A child of 10 is not twice as tall as a child of 5.}
+\item The speed of a car, and the distance it covers in 2 hours.
+\ansin{Direct proportion. The time is fixed at 2 hours, so twice the speed covers twice the distance. (When the distance is fixed instead, the speed and the time are in inverse proportion.)}
+\end{enumerate}
+
+\medskip
+\needspace{6\baselineskip}Now think about what we assume when we use inverse proportion:
+
+\begin{enumerate}[label=(\alph*),start=5,leftmargin=*]
+\item One worker, working 8 hours a day, can dig a small well in 20 days. Kumar says: ``Then 20 workers can dig it in 1 day, and 160 workers can dig it in 1 hour.'' Is he right? Explain.
+\ansin{No. Only a few workers can fit in a well at one time, and more workers would get in each other's way. Inverse proportion works only when every extra worker can work at the same speed.}
+\item Suppose 6 cows eat the grass of a field in 28 days. We say that 12 cows would take 14 days. What are we assuming about the grass? Is that true in real life?
+\ansin{We are assuming that no new grass grows during those days. In real life, new grass keeps growing. In 14 days less new grass grows than in 28 days, so 12 cows would really finish a little sooner than 14 days. The answer is only an estimate.}
+\end{enumerate}
+
+\facilitatornote{Part (d) links back to class 4. The same two quantities can be in direct proportion or in inverse proportion, depending on which quantity is kept fixed.}
+
+\begin{exercise}{5}
+
+\needspace{6\baselineskip}\item 12 people can dig a pond in 8 days.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How many people are needed to dig the same pond in 6 days?
+\ansin{The pond takes $12\times8=96$ days of work by one person. In 6 days it needs $96\div6=16$ people.}
+\item On the first day, only 4 people turn up, and only these 4 people work on the pond. How many days will they take?
+\ansin{The 4 people take $96\div4=24$ days.}
+\end{enumerate}
+
+\needspace{6\baselineskip}\item A school has 9 periods a day, each of 40 minutes.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How long would each period be if the school had 8 periods a day, for the same school hours?
+\ansin{The school hours are $9\times40=360$ minutes. With 8 periods, each period is $360\div8=45$ minutes.}
+\item How many periods would the school have if each period were 30 minutes long?
+\ansin{There would be $360\div30=12$ periods.}
+\end{enumerate}
+
+\needspace{6\baselineskip}\item
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $x$ and $y$ are in inverse proportion, and $y=6$ when $x=15$. Find $y$ when $x=9$.
+\ansin{The product is $15\times6=90$. So $y=90\div9=10$.}
+\item $x$ and $y$ are in inverse proportion, and $y=8$ when $x=18$. Find $x$ when $y=16$.
+\ansin{The product is $18\times8=144$. So $x=144\div16=9$.}
+\end{enumerate}
+
+\needspace{6\baselineskip}\item A rectangle has an area of 48 square cm. Its length and breadth are whole numbers of cm.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Write four different pairs of length and breadth that it could have.
+\ansin{Four possible pairs are 12 cm by 4 cm, 8 cm by 6 cm, 16 cm by 3 cm and 24 cm by 2 cm.}
+\item Are the length and breadth in inverse proportion? Explain.
+\ansin{Yes. The product, length $\times$ breadth, is always 48, the area.}
+\item Draw rough diagrams of two of your rectangles and mark their sides.
+\ansin{Two rough diagrams are shown below.}
+\ifteacher
+\begin{center}
+\rectpair
+\end{center}
+\fi
+\end{enumerate}
+
+\needspace{6\baselineskip}\item Arjun says: ``4 painters take 10 days to paint a house. 8 is twice 4, so 8 painters take 20 days.'' Find his mistake, and find the correct number of days.
+\ansin{More painters need less time, not more. Twice as many painters take half the time, so 8 painters take 5 days.}
+
+\needspace{10\baselineskip}\item[] Choose the correct answer:
+
+\needspace{6\baselineskip}\item 6 pipes fill a tank in 120 minutes. Then 5 pipes will fill it in\\
+(a)\ 100 minutes\qquad (b)\ 144 minutes\qquad (c)\ 140 minutes\qquad (d)\ 108 minutes
+\ansin{The correct option is (b). One pipe alone would take $6\times120=720$ minutes, so 5 pipes take $720\div5=144$ minutes.}
+
+\needspace{6\baselineskip}\item 3 persons can build a wall in 4 days. Then 4 persons can build it in\\
+(a)\ $5\dfrac{1}{3}$ days\qquad (b)\ 3 days\qquad (c)\ $4\dfrac{1}{3}$ days\qquad (d)\ none of these
+\ansin{The correct option is (b). The wall is $3\times4=12$ days of work by one person, and $12\div4=3$ days.}
+
+\needspace{6\baselineskip}\item A car takes 2 hours to reach a place, travelling at 60 km per hour. How long will it take at 80 km per hour?\\
+(a)\ 1 hour 30 minutes\qquad (b)\ 1 hour 40 minutes\qquad (c)\ 2 hours 40 minutes\qquad (d)\ none of these
+\ansin{The correct option is (a). The distance is $60\times2=120$ km, and $120\div80=1\dfrac{1}{2}$ hours, which is 1 hour 30 minutes.}
+
+\needspace{6\baselineskip}\item Fill in the blanks:
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The number of persons doing a job and the time taken to finish it are \underline{\hspace{1.9cm}} \mbox{proportional}.
+\ansin{The missing word is ``inversely''.}
+\item If 15 persons can do a piece of work in 8 days, then 20 persons can do it in \underline{\hspace{1.5cm}} days.
+\ansin{The work is $15\times8=120$ days of work by one person, so 20 persons take $120\div20=6$ days.}
+\end{enumerate}
+
+\needspace{6\baselineskip}\item Write True or False, and give a reason:
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $x$ and $y$ are in inverse proportion, then $x\div y$ stays the same.
+\ansin{False. In inverse proportion the product $xy$ stays the same, not $x\div y$.}
+\item If $x$ is in direct proportion to the square of $z$, then $\dfrac{x}{z^2}$ stays the same.
+\ansin{True. In direct proportion, one quantity divided by the other stays the same. Here the other quantity is $z^2$.}
+\end{enumerate}
+
+\needspace{6\baselineskip}\item[] In questions 11 and 12, each question has an Assertion (A) and a Reason (R). Choose the correct option:\\
+\hspace*{1.5em}(a)\ Both A and R are true, and R is the correct explanation of A.\\
+\hspace*{1.5em}(b)\ Both A and R are true, but R is not the correct explanation of A.\\
+\hspace*{1.5em}(c)\ A is true but R is false.\\
+\hspace*{1.5em}(d)\ A is false but R is true.
+
+\needspace{6\baselineskip}\item Assertion (A): If $x$ and $y$ are in inverse proportion, then $xy=k$, where $k$ is a positive number that stays the same.\\
+Reason (R): In inverse proportion, as $x$ increases, $y$ decreases.
+\ansin{The correct option is (b). Both statements are true. But R does not explain A. The value of $y$ can decrease while the product $xy$ changes. For example, the pages left in a book decrease as the pages read increase, but their product does not stay the same.}
+
+\needspace{6\baselineskip}\item Assertion (A): If 25 persons can finish a job in 10 days, then 5 persons will finish it in 2 days.\\
+Reason (R): More persons take less time to do a job.
+\ansin{The correct option is (d). The job is $25\times10=250$ days of work by one person, so 5 persons take 50 days, not 2 days. A is false and R is true.}
+
+\needspace{6\baselineskip}\item Three quantities $x$, $y$ and $z$ are such that $x$ and $y$ are in direct proportion, and $y$ and $z$ are in inverse proportion. When $x=12$, $y=72$ and $z=8$.
+\ansin{From $x=12$ and $y=72$, we get $y\div x=6$, so $y$ is always 6 times $x$. From $y=72$ and $z=8$, we get $yz=576$, so the product of $y$ and $z$ is always 576.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $y=42$, then $x$ is equal to:\quad (i)\ 6\quad (ii)\ 7\quad (iii)\ 8\quad (iv)\ 10
+\ansin{The correct option is (ii), because $x=42\div6=7$.}
+\item If $z=12$, then $y$ is equal to:\quad (i)\ 36\quad (ii)\ 48\quad (iii)\ 60\quad (iv)\ 64
+\ansin{The correct option is (ii), because $y=576\div12=48$.}
+\item Which of these cannot be a pair of values of $x$ and $y$?\\ (i)\ 6.5 and 39\quad (ii)\ 9 and 54\quad (iii)\ 47 and 282\quad (iv)\ 52 and 260
+\ansin{The correct option is (iv). Here $6\times52=312$, not 260. The other pairs all have $y=6\times x$.}
+\item If $x=24$, then $z$ is equal to:\quad (i)\ 4\quad (ii)\ 6\quad (iii)\ 8\quad (iv)\ 12
+\ansin{The correct option is (i). When $x=24$, $y=6\times24=144$, so $z=576\div144=4$.}
+\end{enumerate}
+
+\needspace{6\baselineskip}\item Kumar can harvest his paddy field alone in 12 days. His son can harvest the same field alone in 24 days.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item How many days will they take if they work together?
+\ansin{Think of the field as 24 equal parts. Kumar harvests 2 parts and his son harvests 1 part in a day, so together they harvest 3 parts a day. They take $24\div3=8$ days.}
+\item They work together for 4 days. Then Kumar has to leave. How many more days does his son need to finish the field?
+\ansin{In 4 days they harvest $4\times3=12$ parts, so $24-12=12$ parts are left. The son harvests 1 part a day, so he needs 12 more days.}
+\end{enumerate}
+
+\end{exercise}
+
+\end{document}
