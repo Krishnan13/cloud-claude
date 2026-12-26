@@ -1,0 +1,219 @@
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Surface Area and Volume}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 3: Cones and Pyramids}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims:} Students open a cone into a sector and find its curved and total surface area. They use $l^2=h^2+r^2$ to find the height, radius or slant height of a cone. They see the volume of a cone and of a pyramid as one third of base area $\times$ height, and find surfaces and volumes of cones, pyramids and cones made by spinning a triangle. They also estimate the volume of the Great Pyramid.\par\smallskip
+\textbf{Before the class:} Students should know the circumference and area of a circle, the Theorem of Pythagoras, and class 2 (cylinders).\par\smallskip
+\textbf{Materials:} A4 paper and a geometry box.\par\smallskip
+\textbf{How the class works:} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par}
+\smallskip}}
+\else
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. Two caps from one circle size}
+
+Work in pairs, with one A4 sheet each. Draw a circle of radius $10$ cm and tear it out. Student A marks a sector of $144^\circ$ and tears it away. Student B marks a sector of $72^\circ$ and tears it away. Curl what is left of each circle until the two straight edges meet, to make a cap.
+
+\figcaps
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Guess: which cap holds more, or do they hold the same? Write your guess and keep it.
+\ansin{Accept any guess. The answer comes in Section 5.}
+
+\item Student A tears away a sector of $144^\circ$ and Student B tears away a sector of $72^\circ$. What angle is left in each piece?
+\ansin{Cap A keeps $360^\circ-144^\circ=216^\circ$. Cap B keeps $360^\circ-72^\circ=288^\circ$.}
+
+\item Which part of the paper becomes the round edge of the cap? Which length becomes the distance from the tip to the round edge?
+\ansin{The arc becomes the round edge. The $10$ cm radius becomes the slant distance.}
+
+\item Each circle has radius $10$ cm. Find the length of each arc in terms of $\pi$, and from it the radius of each cap's round edge.
+\ansin{For Cap A, the arc is
+\[ \dfrac{216}{360}\times 2\pi\times 10=12\pi\ \text{cm}, \]
+so $2\pi r=12\pi$, giving $r=6$ cm.
+For Cap B, the arc is
+\[ \dfrac{288}{360}\times 2\pi\times 10=16\pi\ \text{cm}, \]
+so $2\pi r=16\pi$, giving $r=8$ cm.}
+\end{enumerate}
+
+\section*{2. How tall is the cap?}
+
+Stand one of your caps on the table. Its height $h$ goes straight down from the tip to the centre of the base, its base radius is $r$, and its slant height $l$ goes from the tip to a point on the edge.
+
+\begin{center}
+\conefig{0.8}{1.6}{$r$}{$h$}{$l$}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The cap is a cone with height $h$, base radius $r$ and slant height $l$. Which three lengths make a right triangle? Which is the longest side?
+\ansin{The lengths $h$, $r$ and $l$ make a right triangle. The slant height $l$ is the longest side, the hypotenuse, so $l^2=h^2+r^2$.}
+
+\item Each cap has slant height $l=10$ cm, and its base radius is $6$ cm for Cap A and $8$ cm for Cap B. Find the height of each cap.
+\ansin{For Cap A, the height is
+\[ h^2=l^2-r^2=10^2-6^2=100-36=64, \]
+so $h=8$ cm. For Cap B, the height is
+\[ h^2=10^2-8^2=100-64=36, \]
+so $h=6$ cm.}
+
+\item Can the slant height of a cone ever equal its height? Explain.
+\ansin{No. If $l=h$, then $l^2=h^2+r^2$ gives $r=0$, and then there is no cone.}
+\end{enumerate}
+
+\section*{3. Paper needed for a cone}
+
+Cut a cone along a slant edge from the tip to a point on the base and open it flat. Its curved surface becomes a sector of a circle of radius $l$.
+
+\figopen
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The cone has base radius $r$ and slant height $l$. What are the radius and the arc length of the opened sector?
+\ansin{The radius of the sector is the slant height $l$, and its arc length is the distance round the base of the cone, $2\pi r$.}
+
+\item The sector is what fraction of the full circle of radius $l$?
+\ansin{The fraction is
+\[ \dfrac{2\pi r}{2\pi l}=\dfrac{r}{l}. \]}
+
+\item Write the area of the sector.
+\ansin{The area is
+\[ \dfrac{r}{l}\times\pi l^2=\pi rl. \]}
+\end{enumerate}
+
+\begin{definition}
+For a cone with base radius $r$, height $h$ and slant height $l$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Curved surface area $=\pi rl$.
+\item Total surface area of a closed cone $=\pi rl+\pi r^2$.
+\item $l^2=h^2+r^2$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+A joker's cap is in the shape of a right circular cone of base radius $7$ cm and height $24$ cm. Find the area of the sheet required to make $10$ such caps.
+
+\begin{center}
+\conefig{0.7}{2.0}{$7$ cm}{$24$ cm}{$l$}
+\end{center}
+
+\given Base radius $r=7$ cm; height $h=24$ cm; number of caps $=10$.
+\tofind the area of the sheet required for $10$ caps.
+
+Slant height of the cone:
+\[ l=\sqrt{h^2+r^2}=\sqrt{24^2+7^2}=\sqrt{576+49}=\sqrt{625}=25\ \text{cm}. \]
+Curved surface area of one cap:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 25=550\ \text{cm}^2. \]
+Area of the sheet for $10$ caps:
+\[ 10\times 550=5500\ \text{cm}^2. \]
+\answer $5500$ cm$^2$.
+\end{example}
+
+\begin{example}
+A closed solid cone has base radius $14$ cm and height $48$ cm. Find its total surface area.
+
+\begin{center}
+\conefig{0.7}{2.2}{$14$ cm}{$48$ cm}{$l$}
+\end{center}
+
+\given Base radius $r=14$ cm; height $h=48$ cm.
+\tofind the total surface area of the cone.
+
+Slant height of the cone:
+\[ l=\sqrt{h^2+r^2}=\sqrt{48^2+14^2}=\sqrt{2304+196}=\sqrt{2500}=50\ \text{cm}. \]
+Curved surface area:
+\[ \pi rl=\dfrac{22}{7}\times 14\times 50=2200\ \text{cm}^2. \]
+Area of the base:
+\[ \pi r^2=\dfrac{22}{7}\times 14^2=\dfrac{22}{7}\times 196=616\ \text{cm}^2. \]
+Total surface area:
+\[ 2200+616=2816\ \text{cm}^2. \]
+\answer $2816$ cm$^2$.
+\end{example}
+
+\begin{exercise}{1}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item The curved surface area of a cone is $308$ cm$^2$ and its slant height is $14$ cm. Find (a) the radius of the cone, (b) its total surface area.
+\begin{answerblock}
+\begin{center}
+\conefig{0.7}{1.5}{$r$}{$h$}{$14$ cm}
+\end{center}
+\given Curved surface area $=308$ cm$^2$; slant height $l=14$ cm.
+\tofind (a) the radius, (b) the total surface area.
+
+Let the base radius be $r$ cm.
+\[ \pi rl=308 \;\Rightarrow\; \dfrac{22}{7}\times r\times 14=308 \;\Rightarrow\; 44r=308 \;\Rightarrow\; r=7\ \text{cm}. \]
+Area of the base:
+\[ \pi r^2=\dfrac{22}{7}\times 7^2=154\ \text{cm}^2. \]
+Total surface area:
+\[ 308+154=462\ \text{cm}^2. \]
+\answer (a) The radius is $7$ cm, (b) the total surface area is $462$ cm$^2$.
+\end{answerblock}
+
+\item A cone has base radius $21$ cm and height $28$ cm. Anu writes the curved surface area as
+\[ \dfrac{22}{7}\times 21\times 28=1848\ \text{cm}^2. \]
+What mistake did Anu make? Find the correct curved surface area.
+\begin{answerblock}
+\begin{center}
+\conefig{0.9}{1.4}{$21$ cm}{$28$ cm}{$l$}
+\end{center}
+\given Base radius $r=21$ cm; height $h=28$ cm.
+\tofind the mistake in Anu's working and the correct curved surface area.
+
+Anu used the height $h=28$ cm in place of the slant height $l$ in the formula $\pi rl$.
+Slant height:
+\[ l=\sqrt{h^2+r^2}=\sqrt{28^2+21^2}=\sqrt{784+441}=\sqrt{1225}=35\ \text{cm}. \]
+Correct curved surface area:
+\[ \pi rl=\dfrac{22}{7}\times 21\times 35=2310\ \text{cm}^2. \]
+\answer Anu used $h$ for $l$; the correct curved surface area is $2310$ cm$^2$.
+\end{answerblock}
+
+\item A circus tent is a cone of base radius $7$ m and height $24$ m. Only the slanting side is covered with cloth. The cloth comes in a roll $5$ m wide. It is cut and stitched to fit, and no cloth is wasted. Find the length of cloth needed.
+\begin{answerblock}
+\begin{center}
+\conefig{0.7}{2.0}{$7$ m}{$24$ m}{$l$}
+\end{center}
+\given Base radius $r=7$ m; height $h=24$ m; width of cloth $=5$ m.
+\tofind the length of cloth needed.
+
+Slant height:
+\[ l=\sqrt{h^2+r^2}=\sqrt{24^2+7^2}=\sqrt{576+49}=\sqrt{625}=25\ \text{m}. \]
+Curved surface area, which is the area of cloth:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 25=550\ \text{m}^2. \]
+Length of cloth:
+\[ \text{Length}=\dfrac{550}{5}=110\ \text{m}. \]
+\answer $110$ m.
+\end{answerblock}
+
+\item A sector of a circle of radius $21$ cm and angle $120^\circ$ is curled into a cone. Find (a) the radius of the cone's base, (b) its curved surface area in two ways: as the area of the sector, and by using $\pi rl$.
+\begin{answerblock}
+\figsectorcone
+\given Sector radius $=21$ cm; angle of the sector $=120^\circ$.
+\tofind (a) the radius of the cone, (b) its curved surface area in two ways.
+
+Arc length of the sector, which is the circumference of the cone's base:
+\[ \dfrac{120}{360}\times 2\pi\times 21=\dfrac{1}{3}\times 2\times\dfrac{22}{7}\times 21=44\ \text{cm}. \]
+Base radius of the cone:
+\[ 2\pi r=44 \;\Rightarrow\; 2\times\dfrac{22}{7}\times r=44 \;\Rightarrow\; r=7\ \text{cm}. \]
+First way, as the area of the sector:
+\[ \dfrac{120}{360}\times\pi\times 21^2=\dfrac{1}{3}\times\dfrac{22}{7}\times 441=462\ \text{cm}^2. \]
+Second way, as the curved surface of the cone with $r=7$ cm and slant height $l=21$ cm:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 21=462\ \text{cm}^2. \]
+\answer (a) The radius is $7$ cm, (b) the curved surface area is $462$ cm$^2$ either way.
+\end{answerblock}
+\end{exercise}

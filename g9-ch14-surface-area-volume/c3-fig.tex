@@ -1,0 +1,21 @@
+\AtBeginEnvironment{answerblock}{\needspace{5cm}}
+% \conebody{radius}{height}: cone at the current origin; sides drawn as true tangents to the base ellipse
+\newcommand{\conebody}[2]{%
+  \pgfmathsetmacro{\cb}{0.2*#1}\pgfmathsetmacro{\ct}{asin(\cb/(#2))}%
+  \pgfmathsetmacro{\cx}{#1*cos(\ct)}\pgfmathsetmacro{\cy}{\cb*sin(\ct)}%
+  \fill[black!8] (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;
+  \draw[dashed] (\cx,\cy) arc[start angle=\ct,end angle=180-\ct,x radius=#1,y radius=\cb];
+  \draw (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;}
+% \conefig{radius}{height}{radius label}{height label}{slant label}
+\newcommand{\conefig}[5]{%
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \conebody{#1}{#2}
+  \draw[dashed] (0,#2) -- (0,0) -- (#1,0);
+  \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
+  \draw[black!55] (-#1-0.35,0) -- (-#1-0.35,#2);
+  \draw[black!55] (-#1-0.43,0) -- (-#1-0.27,0) (-#1-0.43,#2) -- (-#1-0.27,#2);
+  \node[left=2pt,inner sep=1pt] at (-#1-0.35,0.5*#2) {#4};
+  \node[above right=1.5pt,inner sep=1pt] at (0.42*#1,0.58*#2) {#5};
+  \draw[black!55,-{Latex[length=1.5mm]}] (#1+0.35,-0.3*#1-0.12) -- (0.6*#1,-0.02);
+  \node[right,inner sep=1pt] at (#1+0.35,-0.3*#1-0.12) {#3};
+\end{tikzpicture}}

@@ -1,0 +1,992 @@
+\newif\ifteacher\teachertrue
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{.}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{.}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answer:} #1\par}\smallskip}
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\newcommand{\ansin}[1]{}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\begin{document}
+\usetikzlibrary{decorations.pathreplacing}
+\AtBeginEnvironment{answerblock}{\needspace{5cm}}
+% \conebody{radius}{height}: cone at the current origin; sides drawn as true tangents to the base ellipse
+\newcommand{\conebody}[2]{%
+  \pgfmathsetmacro{\cb}{0.2*#1}\pgfmathsetmacro{\ct}{asin(\cb/(#2))}%
+  \pgfmathsetmacro{\cx}{#1*cos(\ct)}\pgfmathsetmacro{\cy}{\cb*sin(\ct)}%
+  \fill[black!8] (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;
+  \draw[dashed] (\cx,\cy) arc[start angle=\ct,end angle=180-\ct,x radius=#1,y radius=\cb];
+  \draw (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;}
+% \conefig{radius}{height}{radius label}{height label}{slant label}
+\newcommand{\conefig}[5]{%
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \conebody{#1}{#2}
+  \draw[dashed] (0,#2) -- (0,0) -- (#1,0);
+  \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
+  \draw[black!55] (-#1-0.35,0) -- (-#1-0.35,#2);
+  \draw[black!55] (-#1-0.43,0) -- (-#1-0.27,0) (-#1-0.43,#2) -- (-#1-0.27,#2);
+  \node[left=2pt,inner sep=1pt] at (-#1-0.35,0.5*#2) {#4};
+  \node[above right=1.5pt,inner sep=1pt] at (0.42*#1,0.58*#2) {#5};
+  \draw[black!55,-{Latex[length=1.5mm]}] (#1+0.35,-0.3*#1-0.12) -- (0.6*#1,-0.02);
+  \node[right,inner sep=1pt] at (#1+0.35,-0.3*#1-0.12) {#3};
+\end{tikzpicture}}
+% cone figures
+\newcommand{\figcaps}{\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % Cap A: 144 degrees torn away (centred on the left), 216 degrees left
+  \fill[black!15] (0,0) -- (108:1.6) arc[start angle=108,end angle=252,radius=1.6] -- cycle;
+  \draw (0,0) circle[radius=1.6]; \draw (108:1.6) -- (0,0) -- (252:1.6);
+  \node at (180:0.85) {$144^\circ$};
+  \draw[black!55,-{Latex[length=1.5mm]}] (-1.75,1.75) -- (140:1.25);
+  \node[above,inner sep=2pt] at (-1.75,1.75) {torn away};
+  \draw[dashed] (0,0) -- (1.6,0); \node[above=2pt,inner sep=1pt] at (0.8,0) {$10$ cm};
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.8,0) -- (2.3,0);
+  \begin{scope}[shift={(3.55,-0.6)}]
+    \conebody{0.96}{1.28}
+    \node[above right=2pt,inner sep=1pt] at (0.48,0.64) {$10$ cm};
+    \node[below=8pt] at (0,-0.24) {Cap A};
+  \end{scope}
+  % Cap B: 72 degrees torn away, 288 degrees left
+  \begin{scope}[shift={(8,0)}]
+    \fill[black!15] (0,0) -- (144:1.6) arc[start angle=144,end angle=216,radius=1.6] -- cycle;
+    \draw (0,0) circle[radius=1.6]; \draw (144:1.6) -- (0,0) -- (216:1.6);
+    \node at (180:1.1) {$72^\circ$};
+    \draw[black!55,-{Latex[length=1.5mm]}] (-1.75,1.75) -- (155:1.35);
+    \node[above,inner sep=2pt] at (-1.75,1.75) {torn away};
+    \draw[dashed] (0,0) -- (1.6,0); \node[above=2pt,inner sep=1pt] at (0.8,0) {$10$ cm};
+    \draw[black!55,-{Latex[length=1.5mm]}] (1.8,0) -- (2.3,0);
+    \begin{scope}[shift={(3.85,-0.6)}]
+    \conebody{1.28}{0.96}
+      \node[above right=2pt,inner sep=1pt] at (0.64,0.48) {$10$ cm};
+      \node[below=8pt] at (0,-0.32) {Cap B};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figopen}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % ---- cone: base radius 1.0, height 2.2, slant 2.42
+  \fill[black!8] (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=0.25] -- (0,2.2) -- cycle;
+  \draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=0.25];
+  \draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=0.25];
+  \draw (-1,0) -- (0,2.2) -- (1,0);
+  \draw[dashed] (0,2.2) -- (0,0) -- (1,0);
+  \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
+  \node[left=2pt,inner sep=1pt] at (0,0.75) {$h$};
+  \node[right=4pt,inner sep=1pt] at (0.5,1.1) {$l$};
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.5,-0.5) -- (0.62,-0.04);
+  \node[right,inner sep=1pt] at (1.5,-0.5) {$r$};
+  % ---- arrow
+  \draw[black!55,-{Latex[length=1.5mm]}] (2.3,1.1) -- (3.2,1.1);
+  % ---- opened sector: radius 2.42, angle 149 (bisector horizontal)
+  \fill[black!8] (4,1.5) -- ($(4,1.5)+(-74.5:2.42)$)
+    arc[start angle=-74.5,end angle=74.5,radius=2.42] -- cycle;
+  \draw (4,1.5) -- ($(4,1.5)+(-74.5:2.42)$);
+  \draw (4,1.5) -- ($(4,1.5)+(74.5:2.42)$);
+  \draw ($(4,1.5)+(-74.5:2.42)$) arc[start angle=-74.5,end angle=74.5,radius=2.42];
+  \node[below left=3pt,inner sep=1pt] at ($(4,1.5)+(-74.5:1.21)$) {$l$};
+  \node[above left=3pt,inner sep=1pt] at ($(4,1.5)+(74.5:1.21)$) {$l$};
+  \node[right=3pt,inner sep=1pt] at (6.42,1.5) {$2\pi r$};
+\end{tikzpicture}
+\end{center}}
+
+
+\newcommand{\figsectorcone}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % ---- sector: radius 21 (2.73 cm at 0.13 cm/unit), angle 120
+  \fill[black!8] (0,1.3) -- ($(0,1.3)+(60:2.73)$)
+    arc[start angle=60,end angle=-60,radius=2.73] -- cycle;
+  \draw (0,1.3) -- ($(0,1.3)+(60:2.73)$)
+    node[sloped,above=3pt,inner sep=1pt,pos=0.5] {21 cm};
+  \draw (0,1.3) -- ($(0,1.3)+(-60:2.73)$);
+  \draw ($(0,1.3)+(60:2.73)$) arc[start angle=60,end angle=-60,radius=2.73];
+  \node[inner sep=1pt] at (1.15,1.3) {120$^\circ$};
+  % ---- arrow
+  \draw[black!55,-{Latex[length=1.5mm]}] (3.2,1.3) -- (4.3,1.3);
+  % ---- cone: base radius 7 (0.91 cm), height 19.8 (2.574 cm), slant 21 (2.73 cm)
+  \begin{scope}[shift={(5,0)}]
+    \fill[black!8] (-0.91,0) arc[start angle=180,end angle=360,x radius=0.91,y radius=0.2275] -- (0,2.574) -- cycle;
+    \draw[dashed] (0.91,0) arc[start angle=0,end angle=180,x radius=0.91,y radius=0.2275];
+    \draw (-0.91,0) arc[start angle=180,end angle=360,x radius=0.91,y radius=0.2275];
+    \draw (-0.91,0) -- (0,2.574) -- (0.91,0);
+    \draw[dashed] (0,2.574) -- (0,0) -- (0.91,0);
+    \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
+    \node[right=4pt,inner sep=1pt] at (0.455,1.287) {21 cm};
+    \draw[black!55,-{Latex[length=1.5mm]}] (1.26,-0.39) -- (0.55,-0.04);
+    \node[right,inner sep=1pt] at (1.26,-0.39) {$r$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figspin}{\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!15] (0,0) -- (0,1.76) -- (1.32,0) -- cycle;
+    \draw (0,0) -- (1.32,0) -- (0,1.76); \draw[line width=1pt] (0,0) -- (0,1.76);
+    \draw[dashed] (0.26,1.95) arc[start angle=0,end angle=180,x radius=0.26,y radius=0.08];
+    \draw[-{Latex[length=1.5mm]}] (-0.26,1.95) arc[start angle=180,end angle=360,x radius=0.26,y radius=0.08];
+    \node[left=2pt,inner sep=1pt] at (0,0.88) {$8$ cm};
+    \node[below=2pt,inner sep=1pt] at (0.66,0) {$6$ cm};
+    \node[above right=1.5pt,inner sep=1pt] at (0.66,0.88) {$10$ cm};
+    \begin{scope}[shift={(3.4,0)}]
+      \conebody{1.32}{1.76}
+      \fill[black!20] (0,0) -- (0,1.76) -- (1.32,0) -- cycle;
+      \draw (0,1.76) -- (1.32,0); \draw[dashed] (0,1.76) -- (0,0) -- (1.32,0);
+      \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
+    \end{scope}
+    \node at (2.00,-0.95) {Spun about the $8$ cm side};
+  \end{scope}
+  \begin{scope}[shift={(6.9,0)}]
+    \fill[black!15] (0,0) -- (0,1.32) -- (1.76,0) -- cycle;
+    \draw (0,0) -- (1.76,0) -- (0,1.32); \draw[line width=1pt] (0,0) -- (0,1.32);
+    \draw[dashed] (0.26,1.51) arc[start angle=0,end angle=180,x radius=0.26,y radius=0.08];
+    \draw[-{Latex[length=1.5mm]}] (-0.26,1.51) arc[start angle=180,end angle=360,x radius=0.26,y radius=0.08];
+    \node[left=2pt,inner sep=1pt] at (0,0.66) {$6$ cm};
+    \node[below=2pt,inner sep=1pt] at (0.88,0) {$8$ cm};
+    \node[above right=1.5pt,inner sep=1pt] at (0.88,0.66) {$10$ cm};
+    \begin{scope}[shift={(4.3,0)}]
+      \conebody{1.76}{1.32}
+      \fill[black!20] (0,0) -- (0,1.32) -- (1.76,0) -- cycle;
+      \draw (0,1.32) -- (1.76,0); \draw[dashed] (0,1.32) -- (0,0) -- (1.76,0);
+      \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
+    \end{scope}
+    \node at (2.45,-0.95) {Spun about the $6$ cm side};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+\newcommand{\figspintwo}{\begin{center}
+\begin{tabular}{@{}c@{\hspace{1.5cm}}c@{}}
+\conefig{0.75}{1.8}{$5$ cm}{$12$ cm}{$13$ cm} & \conefig{1.8}{0.75}{$12$ cm}{$5$ cm}{$13$ cm}\\[4pt]
+{\footnotesize First cone} & {\footnotesize Second cone}
+\end{tabular}
+\end{center}}
+
+\newcommand{\figcylcone}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % removed part: cylinder body minus cone
+  \fill[black!10] (0.91,0) arc[start angle=0,end angle=180,x radius=0.91,y radius=0.2275]
+    -- (-0.91,3.12) arc[start angle=180,end angle=360,x radius=0.91,y radius=0.2275] -- (0.91,0) -- cycle;
+  \fill[black!8] (0,3.12) ellipse[x radius=0.91,y radius=0.2275];
+  % cone left white
+  \fill[white] (-0.91,0) -- (0,3.12) -- (0.91,0)
+    arc[start angle=0,end angle=180,x radius=0.91,y radius=0.2275] -- cycle;
+  % outlines
+  \draw[dashed] (0.91,0) arc[start angle=0,end angle=180,x radius=0.91,y radius=0.2275];
+  \draw (-0.91,0) arc[start angle=180,end angle=360,x radius=0.91,y radius=0.2275];
+  \draw (-0.91,0) -- (-0.91,3.12) (0.91,0) -- (0.91,3.12);
+  \draw[dashed] (0,3.12) -- (0,0);
+  \draw (-0.91,0) -- (0,3.12) -- (0.91,0);
+  \draw[dashed] (0,0) -- (0.91,0);
+  \draw[dashed] (0.91,3.12) arc[start angle=0,end angle=180,x radius=0.91,y radius=0.2275];
+  \draw (-0.91,3.12) arc[start angle=180,end angle=360,x radius=0.91,y radius=0.2275];
+  % labels
+  \draw[black!55] (-1.26,0) -- (-1.26,3.12);
+  \draw[black!55] (-1.34,0) -- (-1.18,0) (-1.34,3.12) -- (-1.18,3.12);
+  \node[left=2pt,inner sep=1pt] at (-1.26,1.56) {24 cm};
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.35,-0.55) -- (0.55,-0.02);
+  \node[right=2pt,inner sep=1pt] at (1.35,-0.55) {7 cm};
+\end{tikzpicture}
+\end{center}}
+
+
+\newcommand{\figclay}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % cone: height 18, radius 6
+  \fill[black!8] (-0.78,0) arc[start angle=180,end angle=360,x radius=0.78,y radius=0.195] -- (0,2.34) -- cycle;
+  \draw[dashed] (0.78,0) arc[start angle=0,end angle=180,x radius=0.78,y radius=0.195];
+  \draw (-0.78,0) arc[start angle=180,end angle=360,x radius=0.78,y radius=0.195];
+  \draw (-0.78,0) -- (0,2.34) -- (0.78,0);
+  \draw[dashed] (0,2.34) -- (0,0) -- (0.78,0);
+  \draw[black!55] (-1.13,0) -- (-1.13,2.34);
+  \draw[black!55] (-1.21,0) -- (-1.05,0) (-1.21,2.34) -- (-1.05,2.34);
+  \node[left=2pt,inner sep=1pt] at (-1.13,1.17) {18 cm};
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.15,-0.40) -- (0.45,-0.02);
+  \node[right=2pt,inner sep=1pt] at (1.15,-0.40) {$r$};
+  % arrow between
+  \draw[-{Latex[length=2mm]},line width=0.6pt] (1.70,1.10) -- (2.35,1.10);
+  % cylinder: radius 6, height 6
+  \begin{scope}[shift={(3.3,0)}]
+    \fill[black!8] (-0.78,0) arc[start angle=180,end angle=360,x radius=0.78,y radius=0.195]
+      -- (0.78,0.78) arc[start angle=0,end angle=180,x radius=0.78,y radius=0.195] -- cycle;
+    \fill[black!8] (0,0.78) ellipse[x radius=0.78,y radius=0.195];
+    \draw[dashed] (0.78,0) arc[start angle=0,end angle=180,x radius=0.78,y radius=0.195];
+    \draw (-0.78,0) arc[start angle=180,end angle=360,x radius=0.78,y radius=0.195];
+    \draw (-0.78,0) -- (-0.78,0.78) (0.78,0) -- (0.78,0.78);
+    \draw[dashed] (0,0.78) -- (0,0) -- (0.78,0);
+    \draw[dashed] (0.78,0.78) arc[start angle=0,end angle=180,x radius=0.78,y radius=0.195];
+    \draw (-0.78,0.78) arc[start angle=180,end angle=360,x radius=0.78,y radius=0.195];
+    \draw[black!55] (-1.13,0) -- (-1.13,0.78);
+    \draw[black!55] (-1.21,0) -- (-1.05,0) (-1.21,0.78) -- (-1.05,0.78);
+    \node[left=2pt,inner sep=1pt] at (-1.13,0.39) {$h$};
+    \draw[black!55,-{Latex[length=1.5mm]}] (1.15,-0.40) -- (0.45,-0.02);
+    \node[right=2pt,inner sep=1pt] at (1.15,-0.40) {$r$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+
+\newcommand{\figvessel}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % water: tip (0,0) up to depth 12 of 24
+  \fill[black!15] (0,0) -- (-0.525,1.8)
+    arc[start angle=180,end angle=360,x radius=0.525,y radius=0.13] -- cycle;
+  \fill[black!15] (0,1.8) ellipse[x radius=0.525,y radius=0.13];
+  % cone walls and rims
+  \draw (-1.05,3.6) -- (0,0) -- (1.05,3.6);
+  \draw[dashed] (1.05,3.6) arc[start angle=0,end angle=180,x radius=1.05,y radius=0.26];
+  \draw (-1.05,3.6) arc[start angle=180,end angle=360,x radius=1.05,y radius=0.26];
+  \draw[dashed] (0.525,1.8) arc[start angle=0,end angle=180,x radius=0.525,y radius=0.13];
+  \draw (-0.525,1.8) arc[start angle=180,end angle=360,x radius=0.525,y radius=0.13];
+  \draw[dashed] (0,3.6) -- (1.05,3.6) (0,1.8) -- (0.525,1.8);
+  % 24 cm full depth, left
+  \draw[black!55] (-1.40,0) -- (-1.40,3.6);
+  \draw[black!55] (-1.48,0) -- (-1.32,0) (-1.48,3.6) -- (-1.32,3.6);
+  \node[left=2pt,inner sep=1pt] at (-1.40,1.8) {24 cm};
+  % 12 cm water depth, right
+  \draw[black!55] (0.69,0) -- (0.69,1.8);
+  \draw[black!55] (0.62,0) -- (0.76,0) (0.62,1.8) -- (0.76,1.8);
+  \node[right=2pt,inner sep=1pt] at (0.69,0.9) {12 cm};
+  % 3.5 cm water-surface radius, leader arrow
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.55,2.35) -- (0.3,1.83);
+  \node[right=2pt,inner sep=1pt] at (1.55,2.35) {3.5 cm};
+  % 7 cm top radius, leader arrow
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.95,4.05) -- (0.6,3.63);
+  \node[right=2pt,inner sep=1pt] at (1.95,4.05) {7 cm};
+\end{tikzpicture}
+\end{center}}
+
+
+\newcommand{\figtwocones}{\begin{center}
+\begin{tabular}{@{}c@{\hspace{1.5cm}}c@{}}
+\conefig{0.7}{2.8}{$r$}{$h_1$}{} & \conefig{1.4}{0.7}{$2r$}{$h_2$}{}\\[4pt]
+{\footnotesize First cone} & {\footnotesize Second cone}
+\end{tabular}
+\end{center}}
+
+% pyramid figures
+% oblique view: x right, y up, z = depth, drawn along (0.42,0.3)
+\newcommand{\figcube}{\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt,line join=round,x={(2.1cm,0cm)},y={(0cm,2.1cm)},z={(0.88cm,0.63cm)}]
+  % whole cube, tip at front bottom left corner (0,0,0)
+  \draw[dashed] (0,0,1)--(1,0,1) (0,0,1)--(0,1,1) (0,0,1)--(0,0,0);
+  \draw[black!55,dashed] (0,0,0)--(1,1,1) (0,0,0)--(1,0,1) (0,0,0)--(0,1,1);
+  \draw[black!55] (0,0,0)--(1,1,0);
+  \draw (0,0,0)--(1,0,0)--(1,1,0)--(0,1,0)--cycle (0,1,0)--(0,1,1)--(1,1,1)--(1,1,0) (1,0,0)--(1,0,1)--(1,1,1);
+  \fill (0,0,0) circle[radius=1.5pt];
+  \node[below left=1pt] at (0,0,0) {tip};
+  \node[below=3pt] at (0.5,0,0) {$12$ cm};
+  \draw[-{Latex[length=2mm]}] (1.62,0.62,0)--(1.95,0.62,0);
+  % pyramid with base on the right face x=1
+  \begin{scope}[shift={(4.7cm,0cm)}]
+    \fill[black!15] (1,0,0)--(1,0,1)--(1,1,1)--(1,1,0)--cycle;
+    \draw[dashed] (0,0,0)--(1,0,1);
+    \draw (0,0,0)--(1,0,0)--(1,0,1)--(1,1,1)--(1,1,0)--cycle (1,0,0)--(1,1,0);
+    \draw[dashed] (0,0,0)--(1,1,1);
+    \fill (0,0,0) circle[radius=1.5pt];
+  \end{scope}
+  % pyramid with base on the top face y=1
+  \begin{scope}[shift={(8.1cm,0cm)}]
+    \fill[black!15] (0,1,0)--(1,1,0)--(1,1,1)--(0,1,1)--cycle;
+    \draw[dashed] (0,0,0)--(0,1,1);
+    \draw (0,0,0)--(0,1,0)--(0,1,1)--(1,1,1)--(1,1,0)--cycle (0,0,0)--(1,1,0) (0,0,0)--(1,1,1);
+    \fill (0,0,0) circle[radius=1.5pt];
+  \end{scope}
+  % pyramid with base on the back face z=1
+  \begin{scope}[shift={(11.5cm,0cm)}]
+    \fill[black!15] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+    \draw[dashed] (0,0,0)--(0,0,1) (0,0,1)--(1,0,1) (0,0,1)--(0,1,1);
+    \draw (0,0,0)--(1,0,1)--(1,1,1)--(0,1,1)--cycle (0,0,0)--(1,1,1);
+    \fill (0,0,0) circle[radius=1.5pt];
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+% \pyrbody{half base}{height}: base centred at origin
+\newcommand{\pyrbody}[2]{%
+  \draw[dashed] (-#1,0,-#1)--(-#1,0,#1)--(#1,0,#1) (-#1,0,#1)--(0,#2,0);
+  \draw (-#1,0,-#1)--(#1,0,-#1)--(#1,0,#1)--(0,#2,0)--cycle (#1,0,-#1)--(0,#2,0);}
+\newcommand{\figpyrnet}{\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt,line join=round]
+\begin{scope}[x={(0.24cm,0cm)},y={(0cm,0.24cm)},z={(0.11cm,0.085cm)}]
+  \fill[black!15] (0,0,0)--(5,0,0)--(0,12,0)--cycle;
+  \pyrbody{5}{12}
+  \draw[dashed] (0,12,0)--(0,0,0)--(5,0,0)--cycle;
+  \draw (0,0.8,0)--(0.8,0.8,0)--(0.8,0,0);
+  \node[below=2pt] at (0,0,-5) {$10$ cm};
+  \draw[black!55] (-9,0,0)--(-9,12,0) (-9.35,0,0)--(-8.65,0,0) (-9.35,12,0)--(-8.65,12,0);
+  \node[left=2pt] at (-9,6,0) {$12$ cm};
+  \draw[black!55,-{Latex[length=1.5mm]}] (6.6,8.6,0)--(2.1,7.2,0);
+  \node[right,inner sep=1pt] at (6.7,8.7,0) {\ifteacher $13$ cm\else ?\fi};
+  \ifteacher
+  \draw[black!55,-{Latex[length=1.5mm]}] (8.6,-3.2,0)--(2.9,-0.1,0);
+  \node[right,inner sep=1pt] at (8.7,-3.3,0) {$5$ cm};
+  \fi
+\end{scope}
+\begin{scope}[shift={(7.6,0.45)},x=0.13cm,y=0.13cm]
+  \fill[black!8] (-5,-5) rectangle (5,5);
+  \draw (-5,-5) rectangle (5,5);
+  \draw (-5,5)--(0,18)--(5,5)--(18,0)--(5,-5)--(0,-18)--(-5,-5)--(-18,0)--cycle;
+  \node at (0,0) {$10$ cm};
+  \draw[dashed] (5,0)--(18,0);
+  \draw[black!55,-{Latex[length=1.5mm]}] (14,9)--(11,0.4);
+  \node[right,inner sep=1pt] at (14.2,9.4) {\ifteacher $13$ cm\else ?\fi};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+% \figpyr{base width}{height}{base label}{height label}{face-height label or empty}
+\newcommand{\figpyr}[5]{\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt,line join=round,x={(1cm,0cm)},y={(0cm,1cm)},z={(0.46cm,0.35cm)}]
+  \pyrbody{0.5*#1}{#2}
+  \draw[dashed] (0,#2,0)--(0,0,0);
+  \ifx\relax#5\relax\else
+    \draw[dashed] (0,0,0)--(0.5*#1,0,0)--(0,#2,0);
+    \draw[black!55,-{Latex[length=1.5mm]}] (0.5*#1+0.45,0.72*#2,0)--(0.21*#1,0.585*#2,0);
+    \node[right,inner sep=1pt] at (0.5*#1+0.47,0.73*#2,0) {#5};
+  \fi
+  \node[below=2pt] at (0,0,-0.5*#1) {#3};
+  \draw[black!55] (-0.8*#1-0.3,0,0)--(-0.8*#1-0.3,#2,0) (-0.8*#1-0.38,0,0)--(-0.8*#1-0.22,0,0) (-0.8*#1-0.38,#2,0)--(-0.8*#1-0.22,#2,0);
+  \node[left=2pt] at (-0.8*#1-0.3,0.5*#2,0) {#4};
+\end{tikzpicture}
+\end{center}}
+% base corners on the rim at angles 20, 110, 200, 290 of an ellipse 1.5 by 0.45
+\newcommand{\figpyrcyl}{\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt,line join=round]
+  \coordinate (A) at ({1.5*cos(20)},{0.45*sin(20)});  \coordinate (B) at ({1.5*cos(110)},{0.45*sin(110)});
+  \coordinate (C) at ({1.5*cos(200)},{0.45*sin(200)}); \coordinate (D) at ({1.5*cos(290)},{0.45*sin(290)});
+  \coordinate (T) at (0,2.6);
+  \fill[black!12] (C)--(D)--(T)--cycle; \fill[black!20] (D)--(A)--(T)--cycle;
+  \draw (-1.5,2.6)--(-1.5,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.45]--(1.5,2.6);
+  \draw[dashed] (1.5,0) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.45];
+  \draw (0,2.6) ellipse[x radius=1.5,y radius=0.45];
+  \draw (C)--(D)--(A) (C)--(T)--(D) (T)--(A);
+  \draw[dashed] (A)--(B)--(C) (B)--(T);
+  \fill (T) circle[radius=1.2pt];
+  \draw[dashed] (T)--(1.5,2.6);
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.9,3.25)--(0.85,2.64);
+  \node[right,inner sep=1pt] at (1.95,3.27) {$r$};
+  \draw[black!55] (-1.9,0)--(-1.9,2.6) (-1.98,0)--(-1.82,0) (-1.98,2.6)--(-1.82,2.6);
+  \node[left=2pt] at (-1.9,1.3) {$h$};
+\end{tikzpicture}
+\end{center}}
+\usetikzlibrary{decorations.pathreplacing}
+
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Surface Area and Volume}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 3: Cones and Pyramids}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims:} Students open a cone into a sector and find its curved and total surface area. They use $l^2=h^2+r^2$ to find the height, radius or slant height of a cone. They see the volume of a cone and of a pyramid as one third of base area $\times$ height, and find surfaces and volumes of cones, pyramids and cones made by spinning a triangle. They also estimate the volume of the Great Pyramid.\par\smallskip
+\textbf{Before the class:} Students should know the circumference and area of a circle, the Theorem of Pythagoras, and class 2 (cylinders).\par\smallskip
+\textbf{Materials:} A4 paper and a geometry box.\par\smallskip
+\textbf{How the class works:} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par}
+\smallskip}}
+\else
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\section*{1. Two caps from one circle size}
+
+Work in pairs, with one A4 sheet each. Draw a circle of radius $10$ cm and tear it out. Student A marks a sector of $144^\circ$ and tears it away. Student B marks a sector of $72^\circ$ and tears it away. Curl what is left of each circle until the two straight edges meet, to make a cap.
+
+\figcaps
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Guess: which cap holds more, or do they hold the same? Write your guess and keep it.
+\ansin{Accept any guess. The answer comes in Section 5.}
+
+\item Student A tears away a sector of $144^\circ$ and Student B tears away a sector of $72^\circ$. What angle is left in each piece?
+\ansin{Cap A keeps $360^\circ-144^\circ=216^\circ$. Cap B keeps $360^\circ-72^\circ=288^\circ$.}
+
+\item Which part of the paper becomes the round edge of the cap? Which length becomes the distance from the tip to the round edge?
+\ansin{The arc becomes the round edge. The $10$ cm radius becomes the slant distance.}
+
+\item Each circle has radius $10$ cm. Find the length of each arc in terms of $\pi$, and from it the radius of each cap's round edge.
+\ansin{For Cap A, the arc is
+\[ \dfrac{216}{360}\times 2\pi\times 10=12\pi\ \text{cm}, \]
+so $2\pi r=12\pi$, giving $r=6$ cm.
+For Cap B, the arc is
+\[ \dfrac{288}{360}\times 2\pi\times 10=16\pi\ \text{cm}, \]
+so $2\pi r=16\pi$, giving $r=8$ cm.}
+\end{enumerate}
+
+\section*{2. How tall is the cap?}
+
+Stand one of your caps on the table. Its height $h$ goes straight down from the tip to the centre of the base, its base radius is $r$, and its slant height $l$ goes from the tip to a point on the edge.
+
+\begin{center}
+\conefig{0.8}{1.6}{$r$}{$h$}{$l$}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The cap is a cone with height $h$, base radius $r$ and slant height $l$. Which three lengths make a right triangle? Which is the longest side?
+\ansin{The lengths $h$, $r$ and $l$ make a right triangle. The slant height $l$ is the longest side, the hypotenuse, so $l^2=h^2+r^2$.}
+
+\item Each cap has slant height $l=10$ cm, and its base radius is $6$ cm for Cap A and $8$ cm for Cap B. Find the height of each cap.
+\ansin{For Cap A, the height is
+\[ h^2=l^2-r^2=10^2-6^2=100-36=64, \]
+so $h=8$ cm. For Cap B, the height is
+\[ h^2=10^2-8^2=100-64=36, \]
+so $h=6$ cm.}
+
+\item Can the slant height of a cone ever equal its height? Explain.
+\ansin{No. If $l=h$, then $l^2=h^2+r^2$ gives $r=0$, and then there is no cone.}
+\end{enumerate}
+
+\section*{3. Paper needed for a cone}
+
+Cut a cone along a slant edge from the tip to a point on the base and open it flat. Its curved surface becomes a sector of a circle of radius $l$.
+
+\figopen
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The cone has base radius $r$ and slant height $l$. What are the radius and the arc length of the opened sector?
+\ansin{The radius of the sector is the slant height $l$, and its arc length is the distance round the base of the cone, $2\pi r$.}
+
+\item The sector is what fraction of the full circle of radius $l$?
+\ansin{The fraction is
+\[ \dfrac{2\pi r}{2\pi l}=\dfrac{r}{l}. \]}
+
+\item Write the area of the sector.
+\ansin{The area is
+\[ \dfrac{r}{l}\times\pi l^2=\pi rl. \]}
+\end{enumerate}
+
+\begin{definition}
+For a cone with base radius $r$, height $h$ and slant height $l$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Curved surface area $=\pi rl$.
+\item Total surface area of a closed cone $=\pi rl+\pi r^2$.
+\item $l^2=h^2+r^2$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+A joker's cap is in the shape of a right circular cone of base radius $7$ cm and height $24$ cm. Find the area of the sheet required to make $10$ such caps.
+
+\begin{center}
+\conefig{0.7}{2.0}{$7$ cm}{$24$ cm}{$l$}
+\end{center}
+
+\given Base radius $r=7$ cm; height $h=24$ cm; number of caps $=10$.
+\tofind the area of the sheet required for $10$ caps.
+
+Slant height of the cone:
+\[ l=\sqrt{h^2+r^2}=\sqrt{24^2+7^2}=\sqrt{576+49}=\sqrt{625}=25\ \text{cm}. \]
+Curved surface area of one cap:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 25=550\ \text{cm}^2. \]
+Area of the sheet for $10$ caps:
+\[ 10\times 550=5500\ \text{cm}^2. \]
+\answer $5500$ cm$^2$.
+\end{example}
+
+\begin{example}
+A closed solid cone has base radius $14$ cm and height $48$ cm. Find its total surface area.
+
+\begin{center}
+\conefig{0.7}{2.2}{$14$ cm}{$48$ cm}{$l$}
+\end{center}
+
+\given Base radius $r=14$ cm; height $h=48$ cm.
+\tofind the total surface area of the cone.
+
+Slant height of the cone:
+\[ l=\sqrt{h^2+r^2}=\sqrt{48^2+14^2}=\sqrt{2304+196}=\sqrt{2500}=50\ \text{cm}. \]
+Curved surface area:
+\[ \pi rl=\dfrac{22}{7}\times 14\times 50=2200\ \text{cm}^2. \]
+Area of the base:
+\[ \pi r^2=\dfrac{22}{7}\times 14^2=\dfrac{22}{7}\times 196=616\ \text{cm}^2. \]
+Total surface area:
+\[ 2200+616=2816\ \text{cm}^2. \]
+\answer $2816$ cm$^2$.
+\end{example}
+
+\begin{exercise}{1}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item The curved surface area of a cone is $308$ cm$^2$ and its slant height is $14$ cm. Find (a) the radius of the cone, (b) its total surface area.
+\begin{answerblock}
+\begin{center}
+\conefig{0.7}{1.5}{$r$}{$h$}{$14$ cm}
+\end{center}
+\given Curved surface area $=308$ cm$^2$; slant height $l=14$ cm.
+\tofind (a) the radius, (b) the total surface area.
+
+Let the base radius be $r$ cm.
+\[ \pi rl=308 \;\Rightarrow\; \dfrac{22}{7}\times r\times 14=308 \;\Rightarrow\; 44r=308 \;\Rightarrow\; r=7\ \text{cm}. \]
+Area of the base:
+\[ \pi r^2=\dfrac{22}{7}\times 7^2=154\ \text{cm}^2. \]
+Total surface area:
+\[ 308+154=462\ \text{cm}^2. \]
+\answer (a) The radius is $7$ cm, (b) the total surface area is $462$ cm$^2$.
+\end{answerblock}
+
+\item A cone has base radius $21$ cm and height $28$ cm. Anu writes the curved surface area as
+\[ \dfrac{22}{7}\times 21\times 28=1848\ \text{cm}^2. \]
+What mistake did Anu make? Find the correct curved surface area.
+\begin{answerblock}
+\begin{center}
+\conefig{0.9}{1.4}{$21$ cm}{$28$ cm}{$l$}
+\end{center}
+\given Base radius $r=21$ cm; height $h=28$ cm.
+\tofind the mistake in Anu's working and the correct curved surface area.
+
+Anu used the height $h=28$ cm in place of the slant height $l$ in the formula $\pi rl$.
+Slant height:
+\[ l=\sqrt{h^2+r^2}=\sqrt{28^2+21^2}=\sqrt{784+441}=\sqrt{1225}=35\ \text{cm}. \]
+Correct curved surface area:
+\[ \pi rl=\dfrac{22}{7}\times 21\times 35=2310\ \text{cm}^2. \]
+\answer Anu used $h$ for $l$; the correct curved surface area is $2310$ cm$^2$.
+\end{answerblock}
+
+\item A circus tent is a cone of base radius $7$ m and height $24$ m. Only the slanting side is covered with cloth. The cloth comes in a roll $5$ m wide. It is cut and stitched to fit, and no cloth is wasted. Find the length of cloth needed.
+\begin{answerblock}
+\begin{center}
+\conefig{0.7}{2.0}{$7$ m}{$24$ m}{$l$}
+\end{center}
+\given Base radius $r=7$ m; height $h=24$ m; width of cloth $=5$ m.
+\tofind the length of cloth needed.
+
+Slant height:
+\[ l=\sqrt{h^2+r^2}=\sqrt{24^2+7^2}=\sqrt{576+49}=\sqrt{625}=25\ \text{m}. \]
+Curved surface area, which is the area of cloth:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 25=550\ \text{m}^2. \]
+Length of cloth:
+\[ \text{Length}=\dfrac{550}{5}=110\ \text{m}. \]
+\answer $110$ m.
+\end{answerblock}
+
+\item A sector of a circle of radius $21$ cm and angle $120^\circ$ is curled into a cone. Find (a) the radius of the cone's base, (b) its curved surface area in two ways: as the area of the sector, and by using $\pi rl$.
+\begin{answerblock}
+\figsectorcone
+\given Sector radius $=21$ cm; angle of the sector $=120^\circ$.
+\tofind (a) the radius of the cone, (b) its curved surface area in two ways.
+
+Arc length of the sector, which is the circumference of the cone's base:
+\[ \dfrac{120}{360}\times 2\pi\times 21=\dfrac{1}{3}\times 2\times\dfrac{22}{7}\times 21=44\ \text{cm}. \]
+Base radius of the cone:
+\[ 2\pi r=44 \;\Rightarrow\; 2\times\dfrac{22}{7}\times r=44 \;\Rightarrow\; r=7\ \text{cm}. \]
+First way, as the area of the sector:
+\[ \dfrac{120}{360}\times\pi\times 21^2=\dfrac{1}{3}\times\dfrac{22}{7}\times 441=462\ \text{cm}^2. \]
+Second way, as the curved surface of the cone with $r=7$ cm and slant height $l=21$ cm:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 21=462\ \text{cm}^2. \]
+\answer (a) The radius is $7$ cm, (b) the curved surface area is $462$ cm$^2$ either way.
+\end{answerblock}
+\end{exercise}
+\needspace{9cm}
+\section*{4. How much does it hold?}
+
+A cube of edge $12$ cm is cut into three equal pyramids that share one corner as their tip. The base of each pyramid is shaded in the figure.
+
+\figcube
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Each pyramid has a face of the $12$ cm cube as its base. What is its height?
+\ansin{The height is $12$ cm, the edge of the cube.}
+
+\item The three pyramids are equal. Find the volume of one pyramid.
+\ansin{Volume of the cube:
+\[ 12^3 = 1728\ \text{cm}^3. \]
+Volume of one pyramid:
+\[ \dfrac{1728}{3} = 576\ \text{cm}^3. \]}
+
+\item Compare the volume of one pyramid with its base area multiplied by its height.
+\ansin{The base area multiplied by the height is:
+\[ 144\times 12 = 1728\ \text{cm}^3. \]
+So the volume of one pyramid is one third of base area $\times$ height.}
+\end{enumerate}
+
+The same one third holds for every pyramid and for a cone. If you fill a cone with salt and pour it into a cylinder of the same base and height, it takes exactly $3$ pours.
+
+\facilitatornote{The cube shows one special pyramid. The general result is accepted at this level and is not proved.}
+
+\begin{definition}
+For a cone with base radius $r$ and height $h$, and for any pyramid:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Volume of a cone $=\dfrac{1}{3}\pi r^2h$.
+\item Volume of a pyramid $=\dfrac{1}{3}\times\text{base area}\times\text{height}$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+After the harvest, paddy is heaped in the shape of a cone with radius $6$ m and height $3.5$ m. Each bag holds $0.1$ m$^3$ of paddy. Find (a) the volume of the heap, (b) the number of bags it fills.
+
+\begin{center}
+\conefig{1.1}{1.0}{$6$ m}{$3.5$ m}{}
+\end{center}
+\given Radius $r=6$ m; height $h=3.5$ m.
+\tofind the volume of the heap and the number of bags of $0.1$ m$^3$ it fills.
+
+\textbf{(a)} Volume of the cone:
+\[ V = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times\dfrac{22}{7}\times 6^2\times 3.5 = 132\ \text{m}^3. \]
+\textbf{(b)} Number of bags:
+\[ \text{Number of bags} = \dfrac{132}{0.1} = 1320. \]
+\answer (a) The volume is $132$ m$^3$. (b) The heap fills $1320$ bags.
+\end{example}
+
+\begin{exercise}{2}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item A paper cup is a cone of radius $3.5$ cm and height $12$ cm. How many such cups can be filled from $1.54$ litres of buttermilk?
+\begin{answerblock}
+\begin{center}
+\conefig{0.6}{2.05}{$3.5$ cm}{$12$ cm}{}
+\end{center}
+\given Radius $r=3.5$ cm; height $h=12$ cm; buttermilk $=1.54$ litres.
+\tofind the number of cups that can be filled.
+
+Amount of buttermilk in cubic centimetres:
+\[ 1.54\ \text{litres} = 1.54\times 1000 = 1540\ \text{cm}^3. \]
+Volume of one cup:
+\[ V = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times\dfrac{22}{7}\times 3.5^2\times 12 = 154\ \text{cm}^3. \]
+Number of cups:
+\[ \text{Number of cups} = \dfrac{1540}{154} = 10. \]
+\answer The buttermilk fills $10$ cups.
+\end{answerblock}
+
+\item A cone has volume $1232$ cm$^3$ and radius $7$ cm. Find its height and curved surface area.
+\begin{answerblock}
+\begin{center}
+\conefig{0.7}{2.2}{$7$ cm}{$h$}{$l$}
+\end{center}
+\given Volume $=1232$ cm$^3$; radius $r=7$ cm.
+\tofind the height and the curved surface area.
+
+From the volume of the cone:
+\[ 1232 = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times\dfrac{22}{7}\times 7^2\times h = \dfrac{154h}{3}. \]
+Height:
+\[ h = \dfrac{1232\times 3}{154} = 24\ \text{cm}. \]
+Slant height:
+\[ l = \sqrt{h^2+r^2} = \sqrt{24^2+7^2} = \sqrt{576+49} = \sqrt{625} = 25\ \text{cm}. \]
+Curved surface area:
+\[ \text{Curved surface area} = \pi rl = \dfrac{22}{7}\times 7\times 25 = 550\ \text{cm}^2. \]
+\answer The height is $24$ cm and the curved surface area is $550$ cm$^2$.
+\end{answerblock}
+
+\item The largest possible cone is carved from a wooden cylinder of radius $7$ cm and height $24$ cm. The rest of the wood is cut away as waste. Find (a) the volume of the waste wood, (b) what fraction of the cylinder is wasted.
+\begin{answerblock}
+\figcylcone
+\given Cylinder radius $r=7$ cm; height $h=24$ cm; the cone has the same radius and height.
+\tofind (a) the volume of the waste wood, (b) the fraction of the cylinder it is.
+
+Volume of the cylinder:
+\[ V_{\text{cylinder}} = \pi r^2h = \dfrac{22}{7}\times 7^2\times 24 = 3696\ \text{cm}^3. \]
+Volume of the largest cone:
+\[ V_{\text{cone}} = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times 3696 = 1232\ \text{cm}^3. \]
+Waste wood:
+\[ 3696 - 1232 = 2464\ \text{cm}^3. \]
+Fraction of the cylinder:
+\[ \dfrac{2464}{3696} = \dfrac{2}{3}. \]
+\answer (a) The waste wood is $2464$ cm$^3$. (b) It is $\dfrac{2}{3}$ of the cylinder.
+\end{answerblock}
+
+\item A clay cone of height $18$ cm is reshaped into a cylinder with the same radius. Find the height of the cylinder. Explain why you do not need to know the radius.
+\begin{answerblock}
+\figclay
+\given Cone height $=18$ cm; the cylinder has the same radius.
+\tofind the height of the cylinder.
+
+Let the common radius be $r$. Volume of the cone:
+\[ V_{\text{cone}} = \dfrac{1}{3}\pi r^2\times 18 = 6\pi r^2. \]
+Let the height of the cylinder be $h$. Volume of the cylinder:
+\[ V_{\text{cylinder}} = \pi r^2h. \]
+The volumes are equal, so:
+\[ \pi r^2h = 6\pi r^2 \;\Rightarrow\; h = 6\ \text{cm}. \]
+Explanation: a cone has one third of the volume of a cylinder with the same base and height, so the same clay makes a cylinder of the same radius with one third of the height. The factor $\pi r^2$ is the same on both sides and cancels, so the radius is not needed.
+\answer The height of the cylinder is $6$ cm.
+\end{answerblock}
+
+\item A cone-shaped vessel, with radius $7$ cm and depth $24$ cm, is held with its tip pointing down. Water fills it to half its depth. At that level the radius is also half. What fraction of the vessel is full?
+\begin{answerblock}
+\figvessel
+\given Radius of the vessel $r=7$ cm; depth $h=24$ cm; the vessel is filled to half its depth, where the radius is half.
+\tofind the fraction of the vessel that is full.
+
+Volume of the full vessel:
+\[ V_{\text{full}} = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times\dfrac{22}{7}\times 7^2\times 24 = 1232\ \text{cm}^3. \]
+For the filled part, the depth is $12$ cm and the radius is $3.5$ cm:
+\[ V_{\text{filled}} = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times\dfrac{22}{7}\times 3.5^2\times 12 = 154\ \text{cm}^3. \]
+Fraction full:
+\[ \dfrac{154}{1232} = \dfrac{1}{8}. \]
+\answer The fraction of the vessel that is full is $\dfrac{1}{8}$.
+\end{answerblock}
+\end{exercise}
+
+\needspace{9cm}
+\section*{5. Spinning a triangle}
+
+A right triangle has sides $6$ cm, $8$ cm and $10$ cm. Spin it about the $8$ cm side, and it sweeps out a cone. Spin it about the $6$ cm side, and it sweeps out a different cone.
+
+\figspin
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Write the radius, height and slant height of each cone. Which cone matches Cap A of Section 1, and which matches Cap B?
+\ansin{About the $8$ cm side, the radius is $6$ cm, the height is $8$ cm and the slant height is $10$ cm. This is Cap A of Section 1. About the $6$ cm side, the radius is $8$ cm, the height is $6$ cm and the slant height is $10$ cm. This is Cap B of Section 1.}
+
+\item Find the volume of each cone in terms of $\pi$. Which cap holds more? Was your guess in Section 1 right?
+\ansin{About the $8$ cm side:
+\[ V = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\pi\times 6^2\times 8 = 96\pi\ \text{cm}^3. \]
+About the $6$ cm side:
+\[ V = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\pi\times 8^2\times 6 = 128\pi\ \text{cm}^3. \]
+Cap B holds more, because $128\pi$ is greater than $96\pi$.}
+
+\item Find the curved surface area of each cone in terms of $\pi$. Which cap uses more paper?
+\ansin{About the $8$ cm side:
+\[ \text{Curved surface area} = \pi rl = \pi\times 6\times 10 = 60\pi\ \text{cm}^2. \]
+About the $6$ cm side:
+\[ \text{Curved surface area} = \pi rl = \pi\times 8\times 10 = 80\pi\ \text{cm}^2. \]
+Cap B uses more paper.}
+\end{enumerate}
+
+\begin{exercise}{3}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item A right triangle with sides $5$ cm, $12$ cm and $13$ cm is spun about the $12$ cm side to make one cone, and about the $5$ cm side to make another. Find the ratio of the volume of the first cone to the volume of the second.
+\begin{answerblock}
+\figspintwo
+\given Right triangle sides $5$ cm, $12$ cm, $13$ cm; spun about the $12$ cm side, then about the $5$ cm side.
+\tofind the ratio of the volumes of the two cones.
+
+About the $12$ cm side, the radius is $5$ cm and the height is $12$ cm:
+\[ V_1 = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\pi\times 5^2\times 12 = 100\pi\ \text{cm}^3. \]
+About the $5$ cm side, the radius is $12$ cm and the height is $5$ cm:
+\[ V_2 = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\pi\times 12^2\times 5 = 240\pi\ \text{cm}^3. \]
+Ratio of the volumes:
+\[ V_1:V_2 = 100\pi:240\pi = 5:12. \]
+\answer The volumes are $100\pi$ cm$^3$ and $240\pi$ cm$^3$; the ratio is $5:12$.
+\end{answerblock}
+
+\item Two cones have equal volumes. The radius of the second cone is twice the radius of the first. Find the ratio of the height of the first cone to the height of the second.
+\begin{answerblock}
+\figtwocones
+\given The two cones have equal volumes; the second radius is twice the first.
+\tofind the ratio of their heights.
+
+Let the radii be $r$ and $2r$, and let the heights be $h_1$ and $h_2$. Equal volumes give:
+\[ \dfrac{1}{3}\pi r^2h_1 = \dfrac{1}{3}\pi (2r)^2h_2. \]
+So:
+\[ r^2h_1 = 4r^2h_2 \;\Rightarrow\; h_1 = 4h_2. \]
+Ratio of the heights:
+\[ h_1:h_2 = 4:1. \]
+\answer The ratio of the heights is $4:1$.
+\end{answerblock}
+
+\item A cone has radius $7$ cm and height $24$ cm. Both are doubled to make a bigger cone. How many times the old curved surface area is the new one? How many times the old volume is the new one?
+\begin{answerblock}
+\begin{center}
+\conefig{0.7}{2.2}{$7$ cm}{$24$ cm}{$25$ cm}
+\end{center}
+\given Radius $r=7$ cm; height $h=24$ cm; both are doubled.
+\tofind how many times the old curved surface area and the old volume the new ones are.
+
+For the original cone, the slant height is:
+\[ l = \sqrt{24^2+7^2} = 25\ \text{cm}. \]
+Curved surface area of the original cone:
+\[ \text{Curved surface area} = \pi rl = \dfrac{22}{7}\times 7\times 25 = 550\ \text{cm}^2. \]
+Volume of the original cone:
+\[ V = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times\dfrac{22}{7}\times 7^2\times 24 = 1232\ \text{cm}^3. \]
+For the doubled cone, the radius is $14$ cm and the height is $48$ cm, so the slant height is:
+\[ l = \sqrt{48^2+14^2} = \sqrt{2304+196} = \sqrt{2500} = 50\ \text{cm}. \]
+Curved surface area of the doubled cone:
+\[ \text{Curved surface area} = \dfrac{22}{7}\times 14\times 50 = 2200\ \text{cm}^2. \]
+Volume of the doubled cone:
+\[ V = \dfrac{1}{3}\times\dfrac{22}{7}\times 14^2\times 48 = 9856\ \text{cm}^3. \]
+Compare the new values with the old ones:
+\[ \dfrac{2200}{550} = 4, \qquad \dfrac{9856}{1232} = 8. \]
+\answer The new curved surface area is $4$ times the old one, and the new volume is $8$ times the old one.
+\end{answerblock}
+\end{exercise}
+
+\needspace{9cm}
+\section*{6. Pyramids}
+
+A square pyramid has base edge $10$ cm and height $12$ cm. Its tip is directly above the centre of the base.
+
+\figpyrnet
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Find the height of each triangular face, measured along the sloping face.
+\ansin{Half the base edge is $5$ cm. The height of each triangular face is the hypotenuse of the right triangle with sides $12$ cm and $5$ cm:
+\[ \sqrt{12^2+5^2} = \sqrt{169} = 13\ \text{cm}. \]
+So the height of each triangular face is $13$ cm.}
+
+\item Find the total surface area.
+\ansin{Area of the square base:
+\[ 10^2 = 100\ \text{cm}^2. \]
+Area of one triangular face:
+\[ \dfrac{1}{2}\times 10\times 13 = 65\ \text{cm}^2. \]
+Total surface area:
+\[ 100 + 4\times 65 = 360\ \text{cm}^2. \]}
+
+\item Find the volume.
+\ansin{Volume of the pyramid:
+\[ V = \dfrac{1}{3}\times\text{base area}\times\text{height} = \dfrac{1}{3}\times 100\times 12 = 400\ \text{cm}^3. \]}
+\end{enumerate}
+
+\begin{exercise}{4}
+\item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
+\setcounter{enumi}{0}
+
+\item The roof of a small mandapam is a square pyramid of base edge $6$ m and height $4$ m, with its tip above the centre of the base. Find the area of roofing sheet for the four sloping faces.
+\begin{answerblock}
+\figpyr{1.5}{2.0}{$6$ m}{$4$ m}{$5$ m}
+\given Square base edge $=6$ m; height $=4$ m.
+\tofind the area of roofing sheet for the four sloping faces.
+
+Half the base edge:
+\[ \dfrac{6}{2} = 3\ \text{m}. \]
+Height of each triangular face:
+\[ l = \sqrt{4^2+3^2} = \sqrt{16+9} = \sqrt{25} = 5\ \text{m}. \]
+Area of the four sloping faces:
+\[ 4\times\dfrac{1}{2}\times 6\times 5 = 60\ \text{m}^2. \]
+\answer The area of roofing sheet is $60$ m$^2$.
+\end{answerblock}
+
+\item The Great Pyramid of Giza was about $147$ m tall on a square base of side about $230$ m. Estimate its volume.
+\begin{answerblock}
+\figpyr{2.3}{1.47}{$230$ m}{$147$ m}{}
+\given Height $=147$ m; square base side $=230$ m.
+\tofind the volume of the pyramid.
+
+Area of the square base:
+\[ 230^2 = 52\,900\ \text{m}^2. \]
+Volume of the pyramid:
+\[ V = \dfrac{1}{3}\times 52\,900\times 147 = 52\,900\times 49 = 2\,592\,100\ \text{m}^3. \]
+This is about $26$ lakh m$^3$.
+\answer The estimated volume is $2\,592\,100$ m$^3$, about $26$ lakh m$^3$.
+\end{answerblock}
+
+\item A square pyramid fits inside a cylinder: the base corners are on the rim and the tip is at the centre of the top. Find the ratio of the volume of the pyramid to the volume of the cylinder.
+\begin{answerblock}
+\figpyrcyl
+\given A square pyramid fits inside a cylinder; the base corners are on the rim and the tip is at the centre of the top.
+\tofind the ratio of the volume of the pyramid to the volume of the cylinder.
+
+Let the cylinder have radius $r$ and height $h$. The diagonal of the square base is the diameter $2r$, so the side of the square is:
+\[ \dfrac{2r}{\sqrt{2}} = r\sqrt{2}. \]
+Base area of the pyramid:
+\[ (r\sqrt{2})^2 = 2r^2. \]
+Volume of the pyramid:
+\[ V_{\text{pyramid}} = \dfrac{1}{3}\times 2r^2\times h = \dfrac{2r^2h}{3}. \]
+Volume of the cylinder:
+\[ V_{\text{cylinder}} = \pi r^2h. \]
+Ratio of the volumes:
+\[ V_{\text{pyramid}}:V_{\text{cylinder}} = \dfrac{2r^2h}{3}:\pi r^2h = \dfrac{2}{3}:\pi = 2:3\pi. \]
+Taking $\pi=\dfrac{22}{7}$, we get $3\pi=\dfrac{66}{7}$, so the ratio is:
+\[ 2:\dfrac{66}{7} = 14:66 = 7:33. \]
+\answer The ratio of the volumes is $2:3\pi$, which is $7:33$.
+\end{answerblock}
+\end{exercise}
+\end{document}

@@ -1,6 +1,6 @@
 # Class 3 content: Cones and Pyramids (Grade 9, Surface Area and Volume)
 
-DRAFT for Shashi's OK. Book questions (cone exercise) to be slotted into Exercises 1-3 when the photos arrive; the rest go to problem set 3.
+Plan OK'd by Shashi 26 Dec 2026. Final question wording is in c3-a.tex and c3-b.tex. Book questions to be slotted in when the photos arrive.
 Build rules: same as spec-class2.md, plus: labels end with a colon; no ratio or number straight after a label (say "the ratio is 3 : 4"); fc mark on every fc page; end the build with ../check-fc.sh. Materials: A4 paper and geometry box only.
 fc = teacher-only answer, placed directly under its own part.
 
