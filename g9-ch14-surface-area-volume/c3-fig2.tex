@@ -32,35 +32,28 @@
 \end{tikzpicture}
 \end{center}}
 
-\newcommand{\figopen}{%
-\begin{center}
-\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
-  % ---- cone: base radius 1.0, height 2.2, slant 2.42
-  \fill[black!8] (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=0.25] -- (0,2.2) -- cycle;
-  \draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=0.25];
-  \draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=0.25];
-  \draw (-1,0) -- (0,2.2) -- (1,0);
+\newcommand{\figopen}{\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt,scale=0.85]
+  \conebody{1}{2.2}
   \draw[dashed] (0,2.2) -- (0,0) -- (1,0);
   \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
-  \node[left=2pt,inner sep=1pt] at (0,0.75) {$h$};
-  \node[right=4pt,inner sep=1pt] at (0.5,1.1) {$l$};
-  \draw[black!55,-{Latex[length=1.5mm]}] (1.5,-0.5) -- (0.62,-0.04);
-  \node[right,inner sep=1pt] at (1.5,-0.5) {$r$};
-  % ---- arrow
-  \draw[black!55,-{Latex[length=1.5mm]}] (2.3,1.1) -- (3.2,1.1);
-  % ---- opened sector: radius 2.42, angle 149 (bisector horizontal)
-  \fill[black!8] (4,1.5) -- ($(4,1.5)+(-74.5:2.42)$)
-    arc[start angle=-74.5,end angle=74.5,radius=2.42] -- cycle;
-  \draw (4,1.5) -- ($(4,1.5)+(-74.5:2.42)$);
-  \draw (4,1.5) -- ($(4,1.5)+(74.5:2.42)$);
-  \draw ($(4,1.5)+(-74.5:2.42)$) arc[start angle=-74.5,end angle=74.5,radius=2.42];
-  \node[below left=3pt,inner sep=1pt] at ($(4,1.5)+(-74.5:1.21)$) {$l$};
-  \node[above left=3pt,inner sep=1pt] at ($(4,1.5)+(74.5:1.21)$) {$l$};
-  \node[right=3pt,inner sep=1pt] at (6.42,1.5) {$2\pi r$};
+  \node[left=2pt,inner sep=1pt] at (0,0.8) {$h$};
+  \node[above right=1.5pt,inner sep=1pt] at (0.45,1.21) {$l$};
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.45,-0.5) -- (0.62,-0.03);
+  \node[right,inner sep=1pt] at (1.45,-0.5) {$r$};
+  \node[align=center] at (0,-1.05) {base: small circle\\of radius $r$};
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.8,1.1) -- (2.8,1.1);
+  % true proportions: slant 2.42, sector angle 360*1/2.417 = 149 degrees
+  \fill[black!8] (5.8,1.1) -- ++(-74.5:2.42) arc[start angle=-74.5,end angle=74.5,radius=2.42] -- cycle;
+  \draw[dotted,line width=0.7pt] (5.8,1.1) ++(74.5:2.42) arc[start angle=74.5,end angle=285.5,radius=2.42];
+  \draw[line width=0.9pt] (5.8,1.1) ++(-74.5:2.42) arc[start angle=-74.5,end angle=74.5,radius=2.42];
+  \draw (5.8,1.1) -- ++(74.5:2.42) (5.8,1.1) -- ++(-74.5:2.42);
+  \node[left=2pt,inner sep=1pt] at ($(5.8,1.1)+(74.5:1.3)$) {$l$};
+  \node[left=2pt,inner sep=1pt] at ($(5.8,1.1)+(-74.5:1.3)$) {$l$};
+  \node[right=4pt,inner sep=1pt,align=left] at (8.22,1.1) {$2\pi r$\\(the rim of the base)};
+  \node at (5.8,-1.75) {dotted: the rest of the big circle of radius $l$};
 \end{tikzpicture}
 \end{center}}
-
-
 \newcommand{\figsectorcone}{%
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
