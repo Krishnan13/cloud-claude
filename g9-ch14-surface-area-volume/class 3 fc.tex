@@ -126,8 +126,8 @@
 \newcommand{\figcaps}{\begin{center}
 \begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
   % Cap A: 144 degrees torn away (centred on the left), 216 degrees left
-  \fill[black!15] (0,0) -- (108:1.6) arc[start angle=108,end angle=252,radius=1.6] -- cycle;
-  \draw (0,0) circle[radius=1.6]; \draw (108:1.6) -- (0,0) -- (252:1.6);
+  \fill[black!8] (0,0) -- (-108:1.6) arc[start angle=-108,end angle=108,radius=1.6] -- cycle;
+  \draw (0,0) -- (-108:1.6) arc[start angle=-108,end angle=108,radius=1.6] -- cycle; \draw[dotted,line width=0.7pt] (108:1.6) arc[start angle=108,end angle=252,radius=1.6];
   \node at (180:0.85) {$144^\circ$};
   \draw[black!55,-{Latex[length=1.5mm]}] (-1.75,1.75) -- (140:1.25);
   \node[above,inner sep=2pt] at (-1.75,1.75) {torn away};
@@ -140,10 +140,10 @@
   \end{scope}
   % Cap B: 72 degrees torn away, 288 degrees left
   \begin{scope}[shift={(8,0)}]
-    \fill[black!15] (0,0) -- (144:1.6) arc[start angle=144,end angle=216,radius=1.6] -- cycle;
-    \draw (0,0) circle[radius=1.6]; \draw (144:1.6) -- (0,0) -- (216:1.6);
+    \fill[black!8] (0,0) -- (-144:1.6) arc[start angle=-144,end angle=144,radius=1.6] -- cycle;
+    \draw (0,0) -- (-144:1.6) arc[start angle=-144,end angle=144,radius=1.6] -- cycle; \draw[dotted,line width=0.7pt] (144:1.6) arc[start angle=144,end angle=216,radius=1.6];
     \node at (180:1.1) {$72^\circ$};
-    \draw[black!55,-{Latex[length=1.5mm]}] (-1.75,1.75) -- (155:1.35);
+    \draw[black!55,-{Latex[length=1.5mm]}] (-1.75,1.75) -- (166:1.42);
     \node[above,inner sep=2pt] at (-1.75,1.75) {torn away};
     \draw[dashed] (0,0) -- (1.6,0); \node[above=2pt,inner sep=1pt] at (0.8,0) {$10$ cm};
     \draw[black!55,-{Latex[length=1.5mm]}] (1.8,0) -- (2.3,0);
@@ -157,25 +157,28 @@
 \end{center}}
 
 \newcommand{\figopen}{\begin{center}
-\begin{tikzpicture}[font=\footnotesize,line width=0.4pt,scale=0.85]
-  \conebody{1}{2.2}
-  \draw[dashed] (0,2.2) -- (0,0) -- (1,0);
+\begin{tikzpicture}[font=\footnotesize,line width=0.4pt]
+  % Cap A's shape: r : h : l = 6 : 8 : 10, sector angle 216 degrees
+  \conebody{1.2}{1.6}
+  \draw[dashed] (0,1.6) -- (0,0) -- (1.2,0);
   \draw (0,0.14) -- (0.14,0.14) -- (0.14,0);
-  \node[left=2pt,inner sep=1pt] at (0,0.8) {$h$};
-  \node[above right=1.5pt,inner sep=1pt] at (0.45,1.21) {$l$};
-  \draw[black!55,-{Latex[length=1.5mm]}] (1.45,-0.5) -- (0.62,-0.03);
-  \node[right,inner sep=1pt] at (1.45,-0.5) {$r$};
-  \node[align=center] at (0,-1.05) {base: small circle\\of radius $r$};
-  \draw[black!55,-{Latex[length=1.5mm]}] (1.8,1.1) -- (2.8,1.1);
-  % true proportions: slant 2.42, sector angle 360*1/2.417 = 149 degrees
-  \fill[black!8] (5.8,1.1) -- ++(-74.5:2.42) arc[start angle=-74.5,end angle=74.5,radius=2.42] -- cycle;
-  \draw[dotted,line width=0.7pt] (5.8,1.1) ++(74.5:2.42) arc[start angle=74.5,end angle=285.5,radius=2.42];
-  \draw[line width=0.9pt] (5.8,1.1) ++(-74.5:2.42) arc[start angle=-74.5,end angle=74.5,radius=2.42];
-  \draw (5.8,1.1) -- ++(74.5:2.42) (5.8,1.1) -- ++(-74.5:2.42);
-  \node[left=2pt,inner sep=1pt] at ($(5.8,1.1)+(74.5:1.3)$) {$l$};
-  \node[left=2pt,inner sep=1pt] at ($(5.8,1.1)+(-74.5:1.3)$) {$l$};
-  \node[right=4pt,inner sep=1pt,align=left] at (8.22,1.1) {$2\pi r$\\(the rim of the base)};
-  \node at (5.8,-1.75) {dotted: the rest of the big circle of radius $l$};
+  \node[left=2pt,inner sep=1pt] at (0,0.65) {$h$};
+  \node[above right=1.5pt,inner sep=1pt] at (0.6,0.8) {$l$};
+  \draw[black!55,-{Latex[length=1.5mm]}] (1.55,-0.45) -- (0.75,-0.03);
+  \node[right,inner sep=1pt] at (1.55,-0.45) {$r$};
+  \node[align=center] at (0,-0.95) {base: small circle\\of radius $r$};
+  \draw[black!55,-{Latex[length=1.5mm]}] (2.1,0.8) -- (3.2,0.8);
+  \begin{scope}[shift={(5.9,0.8)}]
+    \fill[black!8] (0,0) -- (-108:2) arc[start angle=-108,end angle=108,radius=2] -- cycle;
+    \draw[dotted,line width=0.7pt] (108:2) arc[start angle=108,end angle=252,radius=2];
+    \draw[line width=1.1pt] (-108:2) arc[start angle=-108,end angle=108,radius=2];
+    \draw (108:2) -- (0,0) -- (-108:2);
+    \node[left=5pt,inner sep=1pt] at (108:1.05) {$l$};
+    \node[left=5pt,inner sep=1pt] at (-108:1.05) {$l$};
+    \node[align=center] at (0.9,0) {paper of\\the cone};
+    \node[right=4pt,inner sep=1pt,align=left] at (2,0) {solid arc $=2\pi r$\\(the rim of the base)};
+    \node at (0.4,-2.4) {dotted: the rest of the big circle of radius $l$ (not part of the cone)};
+  \end{scope}
 \end{tikzpicture}
 \end{center}}
 \newcommand{\figsectorcone}{%
@@ -719,7 +722,7 @@ so $h=6$ cm.}
 
 \section*{3. Paper needed for a cone}
 
-Cut a cone along a slant edge from the tip to a point on the base and open it flat. Its curved surface becomes a sector. There are two circles here. The base of the cone is a small circle of radius $r$. The sector is a part of a big circle of radius $l$.
+Cut a cone along a slant edge from the tip to a point on the base and open it flat. Its curved surface becomes a sector. There are two circles here. The base of the cone is a small circle of radius $r$. The shaded sector is the paper of the cone. It is a part of a big circle of radius $l$.
 
 \figopen
 
