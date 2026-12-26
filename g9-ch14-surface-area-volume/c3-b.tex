@@ -49,6 +49,27 @@ After the harvest, paddy is heaped in the shape of a cone with radius $6$ m and 
 \answer (a) The volume is $132$ m$^3$. (b) The heap fills $1320$ bags.
 \end{example}
 
+\begin{example}
+A tent is a cylinder with a cone on top. The diameter of the cylinder is 24 m and its height is 11 m. The tip of the cone is 16 m above the ground. The floor is not covered. Find the area of canvas required.
+
+\figtent{1.8}{1.65}{0.75}{$12$ m}{$11$ m}{$5$ m}{$l$}
+\given Diameter of the cylinder $=24$ m, so radius $r=12$ m; height of the cylinder $=11$ m; tip of the cone $16$ m above the ground.
+\tofind the area of canvas required, the floor not being covered.
+
+Height of the cone:
+\[ 16-11=5\ \text{m}. \]
+Slant height of the cone:
+\[ l=\sqrt{12^2+5^2}=\sqrt{144+25}=\sqrt{169}=13\ \text{m}. \]
+Curved surface of the cylindrical part:
+\[ 2\pi rh=2\pi\times 12\times 11=264\pi\ \text{m}^2. \]
+Curved surface of the conical part:
+\[ \pi rl=\pi\times 12\times 13=156\pi\ \text{m}^2. \]
+Total area of canvas:
+\[ 264\pi+156\pi=420\pi=420\times\dfrac{22}{7}=1320\ \text{m}^2. \]
+\answer The area of canvas required is $1320$ m$^2$.
+\end{example}
+
+\ifteacher\needspace{10cm}\fi
 \begin{exercise}{2}
 \item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
 \setcounter{enumi}{0}
@@ -70,25 +91,28 @@ Number of cups:
 \answer The buttermilk fills $10$ cups.
 \end{answerblock}
 
-\item A cone has volume $1232$ cm$^3$ and radius $7$ cm. Find its height and curved surface area.
+\ifteacher\needspace{7.5cm}\fi
+\item A man uses a piece of canvas of area 551 m$^2$ to make a conical tent of base radius 7 m. About 1 m$^2$ of it is lost in stitching and cutting. The floor is not covered. Find the volume of the tent.
 \begin{answerblock}
 \begin{center}
-\conefig{0.7}{2.2}{$7$ cm}{$h$}{$l$}
+\conefig{0.6}{2.05}{$7$ m}{$h$}{$l$}
 \end{center}
-\given Volume $=1232$ cm$^3$; radius $r=7$ cm.
-\tofind the height and the curved surface area.
+\given Area of canvas $=551$ m$^2$; canvas lost $=1$ m$^2$; base radius $r=7$ m.
+\tofind the volume of the tent.
 
-From the volume of the cone:
-\[ 1232 = \dfrac{1}{3}\pi r^2h = \dfrac{1}{3}\times\dfrac{22}{7}\times 7^2\times h = \dfrac{154h}{3}. \]
-Height:
-\[ h = \dfrac{1232\times 3}{154} = 24\ \text{cm}. \]
-Slant height:
-\[ l = \sqrt{h^2+r^2} = \sqrt{24^2+7^2} = \sqrt{576+49} = \sqrt{625} = 25\ \text{cm}. \]
-Curved surface area:
-\[ \text{Curved surface area} = \pi rl = \dfrac{22}{7}\times 7\times 25 = 550\ \text{cm}^2. \]
-\answer The height is $24$ cm and the curved surface area is $550$ cm$^2$.
+Canvas used for the tent:
+\[ 551-1=550\ \text{m}^2. \]
+Curved surface area of the tent:
+\[ \pi rl=550. \]
+\[ \dfrac{22}{7}\times 7\times l=550\quad\Rightarrow\quad 22l=550\quad\Rightarrow\quad l=25\ \text{m}. \]
+Height of the tent:
+\[ h=\sqrt{l^2-r^2}=\sqrt{25^2-7^2}=\sqrt{625-49}=\sqrt{576}=24\ \text{m}. \]
+Volume of the tent:
+\[ V=\dfrac{1}{3}\pi r^2h=\dfrac{1}{3}\times\dfrac{22}{7}\times 7^2\times 24=1232\ \text{m}^3. \]
+\answer The volume of the tent is $1232$ m$^3$.
 \end{answerblock}
 
+\ifteacher\needspace{7.5cm}\fi
 \item The largest possible cone is carved from a wooden cylinder of radius $7$ cm and height $24$ cm. The rest of the wood is cut away as waste. Find (a) the volume of the waste wood, (b) what fraction of the cylinder is wasted.
 \begin{answerblock}
 \figcylcone
@@ -106,6 +130,7 @@ Fraction of the cylinder:
 \answer (a) The waste wood is $2464$ cm$^3$. (b) It is $\dfrac{2}{3}$ of the cylinder.
 \end{answerblock}
 
+\ifteacher\needspace{7.5cm}\fi
 \item A clay cone of height $18$ cm is reshaped into a cylinder with the same radius. Find the height of the cylinder. Explain why you do not need to know the radius.
 \begin{answerblock}
 \figclay
@@ -122,6 +147,7 @@ Explanation: a cone has one third of the volume of a cylinder with the same base
 \answer The height of the cylinder is $6$ cm.
 \end{answerblock}
 
+\ifteacher\needspace{7.5cm}\fi
 \item A cone-shaped vessel, with radius $7$ cm and depth $24$ cm, is held with its tip pointing down. Water fills it to half its depth. At that level the radius is also half. What fraction of the vessel is full?
 \begin{answerblock}
 \figvessel
@@ -136,6 +162,44 @@ Fraction full:
 \[ \dfrac{154}{1232} = \dfrac{1}{8}. \]
 \answer The fraction of the vessel that is full is $\dfrac{1}{8}$.
 \end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item The height of a cone is 30 cm. A small cone is cut off at the top by a cut parallel to the base. The volume of the small cone is $\dfrac{1}{27}$ of the volume of the whole cone. In such a cut, if the height of the small cone is $\dfrac{1}{k}$ of the whole height, its radius is also $\dfrac{1}{k}$ of the whole radius. At what height above the base is the cut made?
+\begin{answerblock}
+\figcutcone
+\given Height of the whole cone $=30$ cm; the volume of the small cone is $\dfrac{1}{27}$ of the volume of the whole cone.
+\tofind the height of the cut above the base.
+
+Let $R$ be the radius of the whole cone. The small cone has height $\dfrac{30}{k}$ and radius $\dfrac{R}{k}$.
+Volume of the small cone:
+\[ \dfrac{1}{3}\pi\left(\dfrac{R}{k}\right)^2\left(\dfrac{30}{k}\right)=\dfrac{1}{k^3}\times\dfrac{1}{3}\pi R^2\times 30=\dfrac{1}{k^3}\times\text{volume of the whole cone}. \]
+\[ \dfrac{1}{k^3}=\dfrac{1}{27}\quad\Rightarrow\quad k^3=27\quad\Rightarrow\quad k=3. \]
+Height of the small cone:
+\[ \dfrac{30}{3}=10\ \text{cm}. \]
+Height of the cut above the base:
+\[ 30-10=20\ \text{cm}. \]
+\answer The cut is made $20$ cm above the base.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item An iron pillar has a cylindrical part 2.8 m high and 20 cm in diameter, with a cone 42 cm high on top. Find the weight of the pillar if 1 cm$^3$ of iron weighs 7.5 g.
+\begin{answerblock}
+\figtent{0.35}{2.6}{0.6}{$10$ cm}{$280$ cm}{$42$ cm}{}
+{\centering\footnotesize The figure is not drawn to scale.\par}
+\given Diameter $=20$ cm, so radius $r=10$ cm; height of the cylindrical part $=2.8$ m $=280$ cm; height of the cone $=42$ cm; weight of 1 cm$^3$ of iron $=7.5$ g.
+\tofind the weight of the pillar.
+
+Volume of the cylindrical part:
+\[ \pi r^2h=\dfrac{22}{7}\times 10^2\times 280=88\,000\ \text{cm}^3. \]
+Volume of the conical part:
+\[ \dfrac{1}{3}\pi r^2h=\dfrac{1}{3}\times\dfrac{22}{7}\times 10^2\times 42=4400\ \text{cm}^3. \]
+Total volume:
+\[ 88\,000+4400=92\,400\ \text{cm}^3. \]
+Weight of the pillar:
+\[ 92\,400\times 7.5=693\,000\ \text{g}=693\ \text{kg}. \]
+\answer The weight of the pillar is $693$ kg.
+\end{answerblock}
+
 \end{exercise}
 
 \needspace{9cm}
@@ -164,6 +228,7 @@ About the $6$ cm side:
 Cap B uses more paper.}
 \end{enumerate}
 
+\ifteacher\needspace{10cm}\fi
 \begin{exercise}{3}
 \item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
 \setcounter{enumi}{0}
@@ -183,6 +248,26 @@ Ratio of the volumes:
 \answer The volumes are $100\pi$ cm$^3$ and $240\pi$ cm$^3$; the ratio is $5:12$.
 \end{answerblock}
 
+\ifteacher\needspace{7.5cm}\fi
+\item Two cones have their heights in the ratio $1:3$ and the radii of their bases in the ratio $3:1$. Show that their volumes are in the ratio $3:1$.
+\begin{answerblock}
+\begin{center}
+\conefig{1.5}{0.8}{$3r$}{$h$}{}\hspace{1.2cm}\conefig{0.5}{2.4}{$r$}{$3h$}{}
+\end{center}
+\given Heights of the cones are in the ratio $1:3$; radii of their bases are in the ratio $3:1$.
+\par\noindent\textbf{To show:} the volumes are in the ratio $3:1$.
+
+Let the heights be $h$ and $3h$, and the radii be $3r$ and $r$.
+Volume of the first cone:
+\[ V_1=\dfrac{1}{3}\pi(3r)^2h=\dfrac{1}{3}\pi\times 9r^2h=3\pi r^2h. \]
+Volume of the second cone:
+\[ V_2=\dfrac{1}{3}\pi r^2(3h)=\pi r^2h. \]
+Ratio of the volumes:
+\[ V_1:V_2=3\pi r^2h:\pi r^2h=3:1. \]
+\answer The ratio of their volumes is $3:1$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
 \item Two cones have equal volumes. The radius of the second cone is twice the radius of the first. Find the ratio of the height of the first cone to the height of the second.
 \begin{answerblock}
 \figtwocones
@@ -198,6 +283,7 @@ Ratio of the heights:
 \answer The ratio of the heights is $4:1$.
 \end{answerblock}
 
+\ifteacher\needspace{7.5cm}\fi
 \item A cone has radius $7$ cm and height $24$ cm. Both are doubled to make a bigger cone. How many times the old curved surface area is the new one? How many times the old volume is the new one?
 \begin{answerblock}
 \begin{center}
@@ -250,6 +336,7 @@ Total surface area:
 \[ V = \dfrac{1}{3}\times\text{base area}\times\text{height} = \dfrac{1}{3}\times 100\times 12 = 400\ \text{cm}^3. \]}
 \end{enumerate}
 
+\ifteacher\needspace{10cm}\fi
 \begin{exercise}{4}
 \item[] {\small\itshape Take $\pi=\dfrac{22}{7}$.}
 \setcounter{enumi}{0}
@@ -269,6 +356,7 @@ Area of the four sloping faces:
 \answer The area of roofing sheet is $60$ m$^2$.
 \end{answerblock}
 
+\ifteacher\needspace{7.5cm}\fi
 \item The Great Pyramid of Giza was about $147$ m tall on a square base of side about $230$ m. Estimate its volume.
 \begin{answerblock}
 \figpyr{2.3}{1.47}{$230$ m}{$147$ m}{}
@@ -283,6 +371,7 @@ This is about $26$ lakh m$^3$.
 \answer The estimated volume is $2\,592\,100$ m$^3$, about $26$ lakh m$^3$.
 \end{answerblock}
 
+\ifteacher\needspace{7.5cm}\fi
 \item A square pyramid fits inside a cylinder: the base corners are on the rim and the tip is at the centre of the top. Find the ratio of the volume of the pyramid to the volume of the cylinder.
 \begin{answerblock}
 \figpyrcyl

@@ -1,4 +1,5 @@
-\AtBeginEnvironment{answerblock}{\needspace{5cm}}
+\lineskiplimit=1.5pt\lineskip=3pt
+\ifteacher\AtBeginEnvironment{answerblock}{\needspace{5cm}}\fi
 % \conebody{radius}{height}: cone at the current origin; sides drawn as true tangents to the base ellipse
 \newcommand{\conebody}[2]{%
   \pgfmathsetmacro{\cb}{0.2*#1}\pgfmathsetmacro{\ct}{asin(\cb/(#2))}%
