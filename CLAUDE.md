@@ -30,7 +30,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 
   - `deepseek/deepseek-v4.1-flash` (or fast: `deepseek/deepseek-v4.1-flash-fast`): routine work.
   - `z-ai/glm-5.3-flash`: visual and design work (TikZ diagrams, figures, page layout). DeepSeek does the rest (Shashi, 21 Dec 2026).
-  - `deepseek/deepseek-v4.1-flash` (normal mode, a separate job): independent re-solve of every answer (never show it the answers). Muse is no longer used (Shashi, 21 Dec 2026).
+  - Independent re-solve of every answer (never show it the answers): **GPT 6.2 Sol** (Shashi, 26 Dec 2026: "it does a good job"). Sol is not in the cloud plan (403), so run it through Codex on Shashi's laptop via a Remote Control session on `E:\tuition content`. If the laptop can't be reached, fall back to `deepseek/deepseek-v4.1-flash` (normal mode, a separate job) and say so. Muse is no longer used.
   - Snippet jobs: `-t 3`, a scratch `-d`, and say "output only ..., do not create files". Strip DeepSeek's ```latex fence.
   - It runs with full tools: point `-d` only at a scratch or target folder.
   - Big papers: 2-3 DeepSeek jobs in parallel, one section each, then assemble.
@@ -59,6 +59,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - Stay within what has been taught. Do not repeat earlier questions.
 - Few rules and names: students should get the idea implicitly by solving, not by memorising labels and rule boxes (e.g. no antecedent/consequent, extremes/means). Name a term only when it is really needed (Shashi, 8 Dec 2026).
 - Exercises: no drill for its own sake. Some repetition for practice is fine, but each question should show the idea from a new angle; merge or drop look-alike questions. Claude judges the count (Shashi, 21 Dec 2026).
+- Figures: put in figures that make a sheet student friendly and less dry, and give diagrams with problems where they genuinely help (a tank with taps, a wall with workers, a shared box of sweets). Never a figure forced in for its own sake (Shashi, 26 Dec 2026).
 - Build every chapter to keep students interested: real situations, puzzles and things they do or find out themselves, not a dry list of rules and drills (Shashi, 7 Dec 2026).
 - Number every sheet in its heading: "Problem Set 1", "Problem Set 2", "Test 1" (Shashi, 12 Dec 2026).
 - fc copies say "fc" at the top. Student copies never mention fc or teacher copies (Shashi, 12 Dec 2026).
