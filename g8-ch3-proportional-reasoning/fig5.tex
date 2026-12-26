@@ -1,20 +1,21 @@
 % ---- class 5 figures ----
 \usetikzlibrary{decorations.pathreplacing}
-\newcommand{\laddooplate}[2]{% x, y
-\draw[line width=0.6pt, fill=black!6] (#1,#2) ellipse (0.5 and 0.16);
-\foreach \a/\b in {-0.2/0.08,0/0.08,0.2/0.08,-0.1/0.24,0.1/0.24} \draw[line width=0.4pt, fill=black!30] (#1+\a,#2+\b) circle (0.1);}
+\newcommand{\emptyplate}[2]{% x, y
+\draw[line width=0.6pt, fill=black!6] (#1,#2) ellipse (0.48 and 0.2);
+\draw[line width=0.4pt, black!55] (#1,#2) ellipse (0.33 and 0.12);}
+% exactly 60 laddoos: 6 rows of 10, box seen from above
 \newcommand{\laddoofig}{%
 \begin{tikzpicture}
-\foreach \r in {0,1,2} \foreach \c in {0,1,2,3} \draw[line width=0.4pt, fill=black!30] (0.35+0.45*\c,0.27+0.43*\r) circle (0.2);
-\draw[line width=1pt] (-0.12,1.75) -- (0,1.5) -- (0,0) -- (2.05,0) -- (2.05,1.5) -- (2.17,1.75);
-\node[below, font=\small] at (1.02,-0.08) {box of 60 laddoos};
-\draw[-{Stealth}, line width=0.8pt, black!70] (2.55,0.9) -- (3.25,1.35);
-\draw[-{Stealth}, line width=0.8pt, black!70] (2.55,0.6) -- (3.25,0.15);
-\node[right, font=\small] at (3.35,1.5) {3 guests};
-\foreach \i in {0,1,2} {\laddooplate{5.6+1.15*\i}{1.4}}
-\node[right, font=\small] at (3.35,0.1) {6 guests};
-\foreach \i in {0,...,5} {\laddooplate{5.6+1.15*\i}{0}}
-\node[font=\small\itshape] at (8.5,-0.6) {How many laddoos go on each plate?};
+\draw[line width=1pt, fill=black!4, rounded corners=2pt] (-0.1,-0.1) rectangle (3.5,2.14);
+\foreach \r in {0,...,5} \foreach \c in {0,...,9} \draw[line width=0.4pt, fill=black!30] (0.17+0.34*\c,0.17+0.34*\r) circle (0.15);
+\node[below, font=\small] at (1.7,-0.15) {box of 60 laddoos};
+\draw[-{Stealth}, line width=0.8pt, black!70] (3.7,1.2) -- (4.3,1.6);
+\draw[-{Stealth}, line width=0.8pt, black!70] (3.7,0.85) -- (4.3,0.45);
+\node[right, font=\small] at (4.4,1.7) {3 guests};
+\foreach \i in {0,1,2} {\emptyplate{6.5+1.1*\i}{1.7}}
+\node[right, font=\small] at (4.4,0.4) {6 guests};
+\foreach \i in {0,...,5} {\emptyplate{6.5+1.1*\i}{0.4}}
+\node[font=\small\itshape] at (8.3,-0.4) {How many laddoos will each guest get?};
 \end{tikzpicture}}
 % \worker{x}{y}{right hand end}{left hand end}, hands relative to the shoulder
 \newcommand{\worker}[4]{%
@@ -25,23 +26,25 @@
 \draw[fill=white, line width=0.7pt] (0,1.12) circle (0.16);
 \draw[fill=black!45, line width=0.6pt] (-0.2,1.17) arc (180:0:0.2) -- cycle;
 \end{scope}}
+% exactly 14 workers: 7 on each side, passing bricks to the wall
 \newcommand{\wallfig}{%
 \begin{tikzpicture}
-\foreach \r/\n in {0/9,1/8,2/7,3/5,4/3} {
- \pgfmathsetmacro\s{0.35*mod(\r,2)}
- \ifodd\r \draw[line width=0.5pt, fill=black!18] (0,0.34*\r) rectangle (0.33,0.34*\r+0.32);\fi
- \foreach \c in {1,...,\n} \draw[line width=0.5pt, fill=black!18] (\s+0.7*\c-0.7,0.34*\r) rectangle (\s+0.7*\c-0.02,0.34*\r+0.32);}
-\draw[line width=0.6pt] (-1.6,0) -- (10.6,0);
-\worker{-0.75}{0}{(0.35,0.95)}{(-0.28,0.5)}
-\draw[line width=0.6pt, fill=black!55] (-0.42,0.88) -- (-0.14,0.95) -- (-0.36,1.04) -- cycle;
-\worker{6.75}{0}{(0.3,0.55)}{(-0.4,0.8)}
-\draw[line width=0.5pt, fill=black!18] (6.02,0.74) rectangle (6.4,0.94);
-\worker{8.2}{0}{(0.28,1.35)}{(-0.28,1.35)}
-\draw[line width=0.5pt, fill=black!18] (7.75,1.38) rectangle (8.65,1.58);
-\worker{9.7}{0}{(0.3,0.5)}{(-0.35,0.6)}
-\draw[line width=0.6pt, fill=black!30] (9.13,0.25) -- (9.53,0.25) -- (9.48,0) -- (9.18,0) -- cycle;
-\draw[line width=0.5pt] (9.15,0.25) arc (180:0:0.18 and 0.33);
-\node[below, font=\small] at (4.5,-0.1) {14 workers take 45 hours};
+\foreach \r in {0,...,4} {
+ \ifodd\r
+  \draw[line width=0.5pt, fill=black!18] (0,0.3*\r) rectangle (0.28,0.3*\r+0.28);
+  \foreach \c in {0,...,3} \draw[line width=0.5pt, fill=black!18] (0.3+0.6*\c,0.3*\r) rectangle (0.88+0.6*\c,0.3*\r+0.28);
+  \draw[line width=0.5pt, fill=black!18] (2.7,0.3*\r) rectangle (2.98,0.3*\r+0.28);
+ \else
+  \foreach \c in {0,...,4} \draw[line width=0.5pt, fill=black!18] (0.6*\c,0.3*\r) rectangle (0.6*\c+0.58,0.3*\r+0.28);
+ \fi}
+\draw[line width=0.6pt] (-5.3,0) -- (8.3,0);
+\foreach \i in {0,...,6} {
+ \worker{-0.5-0.72*\i}{0}{(0.3,0.68)}{(-0.3,0.68)}
+ \worker{3.5+0.72*\i}{0}{(0.3,0.68)}{(-0.3,0.68)}}
+\foreach \i in {0,2,4} {
+ \draw[line width=0.5pt, fill=black!18] (-1.02-0.72*\i,0.66) rectangle (-0.7-0.72*\i,0.82);
+ \draw[line width=0.5pt, fill=black!18] (3.7+0.72*\i,0.66) rectangle (4.02+0.72*\i,0.82);}
+\node[below, font=\small] at (1.5,-0.1) {14 workers take 45 hours};
 \end{tikzpicture}}
 \newcommand{\onetap}[1]{%
 \begin{scope}[shift={(#1,2.75)}]

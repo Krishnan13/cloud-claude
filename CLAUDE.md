@@ -60,6 +60,7 @@ If this file, the handbook and Shashi disagree: what Shashi says now wins, then 
 - Few rules and names: students should get the idea implicitly by solving, not by memorising labels and rule boxes (e.g. no antecedent/consequent, extremes/means). Name a term only when it is really needed (Shashi, 8 Dec 2026).
 - Exercises: no drill for its own sake. Some repetition for practice is fine, but each question should show the idea from a new angle; merge or drop look-alike questions. Claude judges the count (Shashi, 21 Dec 2026).
 - Figures: put in figures that make a sheet student friendly and less dry, and give diagrams with problems where they genuinely help (a tank with taps, a wall with workers, a shared box of sweets). Never a figure forced in for its own sake (Shashi, 26 Dec 2026).
+- Every figure must agree with its problem when a student counts or measures it: 60 laddoos means exactly 60 drawn, 14 workers means 14 drawn, strips and bars in true proportion, models the same shape as the real thing. If the true number is too many to draw, leave the objects out or use a labelled bar. Before sharing, count every object in every figure against the text (Shashi, 26 Dec 2026).
 - Build every chapter to keep students interested: real situations, puzzles and things they do or find out themselves, not a dry list of rules and drills (Shashi, 7 Dec 2026).
 - Number every sheet in its heading: "Problem Set 1", "Problem Set 2", "Test 1" (Shashi, 12 Dec 2026).
 - fc copies say "fc" at the top. Student copies never mention fc or teacher copies (Shashi, 12 Dec 2026).
