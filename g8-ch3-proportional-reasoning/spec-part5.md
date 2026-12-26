@@ -38,7 +38,7 @@ FIGURE: \laddoofig
 (a) A box of 60 laddoos is shared equally among some guests. The number of guests, and the number of laddoos each guest gets.
 \ansin: Yes. When 3 guests share, each gets 20 laddoos. When 6 guests share, each gets 10 laddoos. Twice the guests means half as many laddoos each.
 
-(b) A bus travels a fixed route of 120 km between two towns. The speed of the bus, and the time it takes.
+(b) A bus travels a fixed route of 120 km between two towns without stopping. The speed of the bus, and the time it takes.
 \ansin: Yes. At 30 km per hour the bus takes 4 hours. At 60 km per hour it takes 2 hours. Twice the speed means half the time.
 
 (c) Priya has \rupee\,100 of pocket money and spends \rupee\,5 every day. The number of days that have passed, and the money she has left.
@@ -161,8 +161,8 @@ Try this:
 (a) 7 taps of the same size fill a tank in 1 hour 36 minutes. How long will 8 such taps take?
 \ansin: The time 1 hour 36 minutes is 96 minutes. One tap alone would take $7\times96=672$ minutes, so 8 taps take $672\div8=84$ minutes, which is 1 hour 24 minutes.
 
-(b) 8 taps of the same size fill a tank in 27 minutes. If two taps stop working, how long will the remaining taps take to fill the tank?
-\ansin: Two taps stop, so 6 taps are left. One tap alone would take $8\times27=216$ minutes, so 6 taps take $216\div6=36$ minutes.
+(b) 8 taps of the same size fill an empty tank in 27 minutes. One day, two of the taps are not working. How long will the other taps take to fill the empty tank?
+\ansin: Two taps are not working, so 6 taps fill the tank. One tap alone would take $8\times27=216$ minutes, so 6 taps take $216\div6=36$ minutes.
 
 (c) A cyclist and a scooter both travel the same 24 km road. The cyclist rides at 12 km per hour and the scooter goes at 48 km per hour. How many times as long does the cyclist take? Explain why.
 \ansin: The cyclist takes $24\div12=2$ hours and the scooter takes $24\div48=\dfrac{1}{2}$ hour, so the cyclist takes 4 times as long. The scooter is 4 times as fast, and for a fixed distance 4 times the speed gives one fourth of the time.
@@ -186,10 +186,10 @@ Try this:
 (a) A farmer has enough cattle feed for 28 animals for 9 days. How long would the feed last if there were 8 more animals?
 \ansin: Now there are $28+8=36$ animals. The feed is $28\times9=252$ days of feed for one animal, so it lasts $252\div36=7$ days.
 
-(b) After a flood, a relief camp has enough food for 900 people for 42 days. On the first day, 500 more people arrive at the camp. How many days will the food last now?
+(b) After a flood, a relief camp has enough food for 900 people for 42 days. Before any of the food is used, 500 more people arrive at the camp. How many days will the food last now?
 \ansin: Now there are $900+500=1400$ people. The food is $900\times42=37\,800$ days of food for one person, so it lasts $37\,800\div1400=27$ days.
 
-(c) At a sports training camp, the food bought would last 24 days for 75 players. On the first day, some players leave the camp, and the food now lasts 30 days. How many players left?
+(c) At a sports training camp, the food bought would last 24 days for 75 players. Before any of the food is used, some players leave the camp, and the food now lasts 30 days. How many players left?
 \ansin: The food is $75\times24=1800$ days of food for one player. If it lasts 30 days, it feeds $1800\div30=60$ players. So $75-60=15$ players left.
 
 ---------------------------------------------------------------
@@ -220,7 +220,7 @@ Try this:
 (c) Meena says: "Ajay takes 4 hours to clean a hall and Divya takes 6 hours, so together they take $(4+6)\div2=5$ hours." Find her mistake, and find the correct time.
 \ansin: Working together must be faster than the faster person alone, so the time must be less than 4 hours. Think of the hall as 12 equal parts. Ajay cleans 3 parts and Divya cleans 2 parts in 1 hour, so together they clean 5 parts in 1 hour. They take $\dfrac{12}{5}$ hours, which is 2 hours 24 minutes.
 
-(d) A tap fills an empty tank in 3 hours. A pipe at the bottom empties the full tank in 6 hours. Someone leaves the tap and the pipe both open. How long does the empty tank take to fill?
+(d) A tap fills an empty tank in 3 hours. A pipe at the bottom empties the full tank in 6 hours. Someone leaves the tap and the pipe both open. How long does the empty tank take to fill? Assume that the water always flows out of the pipe at the same rate.
 \ansin: Think of the tank as 6 equal parts. In 1 hour the tap puts in 2 parts and the pipe lets out 1 part, so the tank gains 1 part each hour. It takes 6 hours to fill.
 
 ---------------------------------------------------------------
@@ -245,7 +245,7 @@ Text: "What are we assuming?"
 (e) One worker, working 8 hours a day, can dig a small well in 20 days. Kumar says: "Then 20 workers can dig it in 1 day, and 160 workers can dig it in 1 hour." Is he right? Explain.
 \ansin: No. Only a few workers can fit in a well at one time, and more workers would get in each other's way. Inverse proportion works only when every extra worker can work at the same speed.
 
-(f) Suppose 6 cows eat the grass of a field in 28 days. We say that 12 cows would take 14 days. What are we assuming about the grass? Is that true in real life?
+(f) Suppose 6 cows really did eat all the grass of a field in 28 days. We say that 12 cows would take 14 days. What are we assuming about the grass? Is that true in real life?
 \ansin: We are assuming that no new grass grows during those days. In real life, new grass keeps growing. In 14 days less new grass grows than in 28 days, so 12 cows would really finish a little sooner than 14 days. The answer is only an estimate.
 
 \facilitatornote{Part (d) links back to class 4. The same two quantities can be in direct proportion or in inverse proportion, depending on which quantity is kept fixed.}
@@ -256,14 +256,14 @@ Text: "What are we assuming?"
 1. 12 people can dig a pond in 8 days.
 (a) How many people are needed to dig the same pond in 6 days?
 \ansin: The pond takes $12\times8=96$ days of work by one person. In 6 days it needs $96\div6=16$ people.
-(b) On the first day, only 4 people turn up, and only these 4 people work on the pond. How many days will they take?
+(b) Suppose only 4 people come, and these 4 people dig the whole pond. How many days will they take?
 \ansin: The 4 people take $96\div4=24$ days.
 
 2. A school has 9 periods a day, each of 40 minutes.
-(a) How long would each period be if the school had 8 periods a day, for the same school hours?
-\ansin: The school hours are $9\times40=360$ minutes. With 8 periods, each period is $360\div8=45$ minutes.
-(b) How many periods would the school have if each period were 30 minutes long?
-\ansin: There would be $360\div30=12$ periods.
+(a) How long would each period be if the school had 8 periods a day, with the same total class time?
+\ansin: The total class time is $9\times40=360$ minutes a day. With 8 periods, each period is $360\div8=45$ minutes.
+(b) How many periods would there be in the same total class time if each period were 30 minutes long?
+\ansin: The total class time is 360 minutes a day, so there would be $360\div30=12$ periods.
 
 3. (a) $x$ and $y$ are in inverse proportion, and $y=6$ when $x=15$. Find $y$ when $x=9$.
 \ansin: The product is $15\times6=90$. So $y=90\div9=10$.
@@ -284,7 +284,7 @@ FIGURE (fc only, inside \ifteacher ... \fi, after this \ansin): \rectpair
 
 Text before question 6: "Choose the correct answer:"
 
-6. 6 pipes fill a tank in 120 minutes. Then 5 pipes will fill it in
+6. 6 pipes of the same size fill a tank in 120 minutes. Then 5 such pipes will fill it in
 (a) 100 minutes  (b) 144 minutes  (c) 140 minutes  (d) 108 minutes
 \ansin: The correct option is (b). One pipe alone would take $6\times120=720$ minutes, so 5 pipes take $720\div5=144$ minutes.
 
@@ -305,7 +305,7 @@ Text before question 6: "Choose the correct answer:"
 10. Write True or False, and give a reason:
 (a) If $x$ and $y$ are in inverse proportion, then $x\div y$ stays the same.
 \ansin: False. In inverse proportion the product $xy$ stays the same, not $x\div y$.
-(b) If $x$ is in direct proportion to the square of $z$, then $\dfrac{x}{z^2}$ stays the same.
+(b) If $x$ is in direct proportion to the square of $z$, then $\dfrac{x}{z^2}$ stays the same. (Here $z$ is not 0.)
 \ansin: True. In direct proportion, one quantity divided by the other stays the same. Here the other quantity is $z^2$.
 
 Text before question 11 (both copies): "In questions 11 and 12, each question has an Assertion (A) and a Reason (R). Choose the correct option:
@@ -314,7 +314,7 @@ Text before question 11 (both copies): "In questions 11 and 12, each question ha
 (c) A is true but R is false.
 (d) A is false but R is true."
 
-11. Assertion (A): If $x$ and $y$ are in inverse proportion, then $xy=k$, where $k$ is a positive number that stays the same.
+11. Assertion (A): If two positive quantities $x$ and $y$ are in inverse proportion, then $xy=k$, where $k$ is a positive number that stays the same.
 Reason (R): In inverse proportion, as $x$ increases, $y$ decreases.
 \ansin: The correct option is (b). Both statements are true. But R does not explain A. The value of $y$ can decrease while the product $xy$ changes. For example, the pages left in a book decrease as the pages read increase, but their product does not stay the same.
 
