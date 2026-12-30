@@ -1,0 +1,181 @@
+\lineskiplimit=1.5pt\lineskip=3pt
+\ifteacher\AtBeginEnvironment{answerblock}{\needspace{5cm}}\fi
+\newcommand{\tf}[1]{\ifteacher\textcolor{muted}{#1}\fi}
+\tikzset{c4/.style={font=\footnotesize,line width=0.4pt},ar/.style={black!55,-{Latex[length=1.5mm]}}}
+% dimension line: \dimv{x}{y1}{y2}{label}{left|right}
+\newcommand{\dimv}[5]{\draw[black!55] (#1,#2) -- (#1,#3) (#1-0.08,#2) -- (#1+0.08,#2) (#1-0.08,#3) -- (#1+0.08,#3);\node[#5=2pt,inner sep=1pt] at (#1,{(#2+#3)/2}) {#4};}
+\newcommand{\dimh}[4]{\draw[black!55] (#1,#3) -- (#2,#3) (#1,#3-0.08) -- (#1,#3+0.08) (#2,#3-0.08) -- (#2,#3+0.08);\node[below=2pt,inner sep=1pt] at ({(#1+#2)/2},#3) {#4};}
+% solids at the current origin (origin = centre of ball / centre of bottom face)
+\newcommand{\ballbody}[1]{\fill[black!8] (0,0) circle[radius=#1];\draw (0,0) circle[radius=#1];
+  \draw (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1];
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\hemibody}[1]{\fill[black!8] (-#1,0) arc[start angle=180,end angle=0,radius=#1] arc[start angle=0,end angle=-180,x radius=#1,y radius=0.2*#1];
+  \draw (#1,0) arc[start angle=0,end angle=180,radius=#1] arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1];
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\cylbody}[2]{\fill[black!8] (-#1,#2) -- (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1] -- (#1,#2) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];
+  \draw (0,#2) ellipse[x radius=#1,y radius=0.2*#1];
+  \draw (-#1,#2) -- (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1] -- (#1,#2);
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\conebody}[2]{%
+  \pgfmathsetmacro{\cb}{0.2*#1}\pgfmathsetmacro{\ct}{asin(\cb/(#2))}%
+  \pgfmathsetmacro{\cx}{#1*cos(\ct)}\pgfmathsetmacro{\cy}{\cb*sin(\ct)}%
+  \fill[black!8] (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;
+  \draw[dashed] (\cx,\cy) arc[start angle=\ct,end angle=180-\ct,x radius=#1,y radius=\cb];
+  \draw (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;}
+\newcommand{\dotO}{\fill (0,0) circle[radius=0.8pt];}
+% radius drawn inside with outside label: \radout{r}{label}
+\newcommand{\radout}[2]{\draw[dashed] (0,0) -- (#1,0);\dotO\draw[ar] (#1+0.4,0.55) -- (0.62*#1,0.03);\node[right,inner sep=1pt] at (#1+0.4,0.55) {#2};}
+\newcommand{\radlow}[2]{\draw[dashed] (0,0) -- (#1,0);\dotO\draw[ar] (#1+0.35,-0.42) -- (0.62*#1,-0.03);\node[right,inner sep=1pt] at (#1+0.35,-0.45) {#2};}
+\newcommand{\ballfig}[2]{\begin{center}\begin{tikzpicture}[c4]\ballbody{#1}\radout{#1}{#2}\end{tikzpicture}\end{center}}
+\newcommand{\hemifig}[2]{\begin{center}\begin{tikzpicture}[c4]\hemibody{#1}\radout{#1}{#2}\end{tikzpicture}\end{center}}
+\newcommand{\twoballs}[4]{\begin{center}\begin{tikzpicture}[c4]
+  \ballbody{#1}\node[below] at (0,-#2-0.05) {#3};
+  \begin{scope}[shift={(#1+#2+1.6,0)}]\ballbody{#2}\node[below] at (0,-#2-0.05) {#4};\end{scope}\end{tikzpicture}\end{center}}
+
+\newcommand{\figthree}{\begin{center}\begin{tikzpicture}[c4]
+  \conebody{1.3}{1.3}\node[below] at (0,-0.35) {cone};
+  \begin{scope}[shift={(4,0)}]\hemibody{1.3}\node[below] at (0,-0.35) {half-ball};\end{scope}
+  \begin{scope}[shift={(8,0)}]\cylbody{1.3}{1.3}\radlow{1.3}{$r$}\dimv{1.6}{0}{1.3}{$r$}{right}\node[below] at (0,-0.35) {cylinder};\end{scope}
+  \draw[black!35,dashed] (-1.6,1.3) -- (6.6,1.3);
+\end{tikzpicture}\end{center}}
+
+% cut at height 6 cm, scale 0.2 cm per cm (radius 10 -> 2)
+\newcommand{\figslice}{\begin{center}\begin{tikzpicture}[c4]
+  \node at (0,2.55) {half-ball, seen from the side};
+  \fill[black!8] (2,0) arc[start angle=0,end angle=180,radius=2] -- cycle;
+  \draw (2,0) arc[start angle=0,end angle=180,radius=2] -- cycle;
+  \draw[line width=1.1pt] (-1.6,1.2) -- (1.6,1.2);
+  \draw[dashed] (0,0) -- (0,1.2) (0,0) -- (1.6,1.2);\dotO
+  \draw (0,1.06) -- (0.14,1.06) -- (0.14,1.2);
+  \node[left,inner sep=2pt] at (0,0.6) {$6$ cm};\node[below right,inner sep=1pt] at (0.98,0.52) {$10$ cm};\node[above,inner sep=2.5pt] at (0.8,1.2) {?};
+  \begin{scope}[shift={(7,0)}]
+  \node at (0,2.55) {cylinder with a cone scooped out, seen from the side};
+  \fill[black!8] (-2,0) rectangle (2,2);\fill[white] (0,0) -- (-2,2) -- (2,2) -- cycle;
+  \draw (-2,2) -- (-2,0) -- (2,0) -- (2,2) (-2,2) -- (0,0) -- (2,2);\draw[dashed] (-2,2) -- (2,2);
+  \draw[line width=1.1pt] (-2,1.2) -- (-1.2,1.2) (1.2,1.2) -- (2,1.2);
+  \draw[dashed] (0,0) -- (0,1.2) -- (1.2,1.2);
+  \node[left,inner sep=2pt] at (0,0.95) {$6$ cm};\node[above,inner sep=2.5pt] at (0.6,1.2) {$6$ cm};
+  \dimv{2.3}{0}{2}{$10$ cm}{right}\dimh{0}{2}{-0.22}{$10$ cm}
+  \end{scope}
+  \begin{scope}[shift={(0,-2.9)}]\fill[black!20] (0,0) circle[radius=1.6];\draw (0,0) circle[radius=1.6];\dotO\node[below] at (0,-2.05) {its slice at $6$ cm, seen from above};\end{scope}
+  \begin{scope}[shift={(7,-2.9)}]\fill[black!20,even odd rule] (0,0) circle[radius=2] (0,0) circle[radius=1.2];\draw (0,0) circle[radius=2] circle[radius=1.2];\dotO
+   \draw[dashed] (0,0) -- (1.2,0);\node[above,inner sep=1.5pt] at (0.6,0) {$6$ cm};\node at (0,-0.45) {hole};
+   \draw[dashed] (0,0) -- (140:2);\draw[ar] (-2.3,1.55) -- (143:1.75);\node[left,inner sep=1pt] at (-2.3,1.6) {$10$ cm};
+   \node[below] at (0,-2.05) {its slice at $6$ cm, seen from above};\end{scope}
+\end{tikzpicture}\end{center}}
+
+\newcommand{\balltin}[1]{% ball radius #1 in a tin, origin bottom centre
+  \draw (0,2*#1) ellipse[x radius=#1,y radius=0.2*#1];
+  \draw (-#1,2*#1) -- (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1] -- (#1,2*#1);
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\figballtin}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,1.2)}]\ballbody{1.2}\radout{1.2}{$r$}\end{scope}
+  \balltin{1.2}
+\end{tikzpicture}\end{center}}
+
+\newcommand{\figballcyl}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,0.8)}]\ballbody{0.9}\radout{0.9}{$r$}\end{scope}
+  \draw[ar,line width=0.8pt] (1.6,0.7) -- (2.5,0.7);
+  \begin{scope}[shift={(4,0.05)}]\cylbody{0.9}{1.2}\radlow{0.9}{$r$}\dimv{1.2}{0}{1.2}{$h$}{right}\end{scope}
+\end{tikzpicture}\end{center}}
+\newcommand{\figballcube}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(1.36,1.31)}]\ballbody{1.05}\draw[dashed] (0,0) -- (1.05,0);\dotO\draw[ar] (1.8,0.4) -- (0.65,0.03);\node[right,inner sep=1pt] at (1.8,0.42) {$10.5$ cm};\end{scope}
+  \draw (0,0) rectangle (2.1,2.1) (0,2.1) -- (0.62,2.62) -- (2.72,2.62) -- (2.1,2.1) (2.72,2.62) -- (2.72,0.52) -- (2.1,0);
+  \draw[dashed] (0,0) -- (0.62,0.52) -- (2.72,0.52) (0.62,0.52) -- (0.62,2.62);
+  \dimh{0}{2.1}{-0.25}{$21$ cm}
+\end{tikzpicture}\end{center}}
+\newcommand{\figcan}{\begin{center}\begin{tikzpicture}[c4]
+  \foreach \y in {0.62,1.86,3.1}{\begin{scope}[shift={(0,\y)}]\ballbody{0.62}\end{scope}}
+  \draw (0,3.72) ellipse[x radius=0.62,y radius=0.124];
+  \draw (-0.62,3.72) -- (-0.62,0) arc[start angle=180,end angle=360,x radius=0.62,y radius=0.124] -- (0.62,3.72);
+  \draw[dashed] (0.62,0) arc[start angle=0,end angle=180,x radius=0.62,y radius=0.124];
+\end{tikzpicture}\end{center}}
+\newcommand{\figladdoo}{\begin{center}\begin{tikzpicture}[c4]
+  \cylbody{1.4}{1.8}\radlow{1.4}{$14$ cm}\dimv{-1.7}{0}{1.8}{$18$ cm}{left}
+  \draw[ar,line width=0.8pt] (2,0.8) -- (3,0.8);
+  \begin{scope}[shift={(3.9,0.8)}]\ballbody{0.3}\node[below] at (0,-0.35) {one laddoo, radius $3$ cm};\end{scope}
+\end{tikzpicture}\end{center}}
+% cone tip down r=3 h=10, ball r=3 on the rim; scale 0.27
+\newcommand{\figscoop}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (0,2.82) circle[radius=0.81];
+  \fill[white] (-0.81,2.7) arc[start angle=180,end angle=360,x radius=0.81,y radius=0.13] -- (0,0) -- cycle;
+  \draw (0.8,2.7) arc[start angle=-8.5,end angle=188.5,radius=0.81];
+  \draw[dashed] (-0.8,2.7) arc[start angle=188.5,end angle=351.5,radius=0.81];
+  \draw (0,0) -- (-0.81,2.7) arc[start angle=180,end angle=360,x radius=0.81,y radius=0.13] -- cycle;
+  \dimv{-1.15}{0}{2.7}{$10$ cm}{left}
+  \draw[black!55] (-0.81,3.85) -- (0,3.85) (-0.81,3.77) -- (-0.81,3.93) (0,3.77) -- (0,3.93);\node[above=1pt,inner sep=1pt] at (-0.4,3.85) {$3$ cm};
+  \draw[black!35,dashed] (0,3.77) -- (0,2.82) (-0.81,3.77) -- (-0.81,2.9);\fill (0,2.82) circle[radius=0.8pt];
+\end{tikzpicture}\end{center}}
+
+\newcommand{\figthin}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (0,0) circle[radius=1.7];\draw (0,0) circle[radius=1.7];
+  \foreach \a in {2,20,...,344}{\draw[black!45] (0,0) -- (\a:1.7);}
+  \fill[black!28] (0,0) -- (20:1.7) arc[start angle=20,end angle=38,radius=1.7] -- cycle;\draw (0,0) -- (20:1.7) (0,0) -- (38:1.7);\dotO
+  \draw[ar] (29:1.9) to[bend left=12] (4.2,1.25);
+  \begin{scope}[shift={(4.6,0.35)},rotate=0]
+   \coordinate (T) at (0,0);\fill[black!28] (0,0) -- (1.62,0.27) arc[start angle=90,end angle=-90,x radius=0.08,y radius=0.27] -- cycle;
+   \draw (0,0) -- (1.62,0.27) (0,0) -- (1.62,-0.27);\draw[fill=black!10] (1.62,0) ellipse[x radius=0.08,y radius=0.27];
+   \node[left,inner sep=2pt] at (0,0) {centre};\node[right,inner sep=2pt] at (1.75,0) {base on the surface, area $B$};
+   \draw[black!55] (0,-0.5) -- (1.62,-0.5) (0,-0.58) -- (0,-0.42) (1.62,-0.58) -- (1.62,-0.42);\node[below=2pt,inner sep=1pt] at (0.81,-0.5) {$r$};
+  \end{scope}
+  \node[below] at (0,-1.75) {the ball, cut through its centre};\node[below] at (5.4,-0.55) {one thin piece};
+\end{tikzpicture}\end{center}}
+
+\newcommand{\figballcone}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,1.2)}]\ballbody{1.25}\radout{1.25}{$5$ cm}\end{scope}
+  \begin{scope}[shift={(4,0.2)}]\conebody{1.0}{0.75}\draw[dashed] (0,0.75) -- (0,0) -- (1,0);\dimv{-1.25}{0}{0.75}{$h$}{left}\node[above right,inner sep=1.5pt] at (0.45,0.42) {$l$};\draw[ar] (1.4,-0.35) -- (0.6,-0.02);\node[right,inner sep=1pt] at (1.4,-0.35) {$4$ cm};\end{scope}
+\end{tikzpicture}\end{center}}
+\newcommand{\figpeel}{\begin{center}\begin{tikzpicture}[c4]
+  \ballbody{0.6}\node[below] at (0,-1.3) {orange};
+  \draw[ar,line width=0.8pt] (0.9,0) -- (1.5,0);
+  \foreach \x/\y in {2.4/0.62,3.64/0.62,2.4/-0.62,3.64/-0.62}{\begin{scope}[shift={(\x,\y)}]\draw[fill=black!8] (0,0) circle[radius=0.6];\draw[dashed] (0,0) -- (0.6,0);\dotO\end{scope}}
+  \node[below] at (3.02,-1.3) {four circles of radius $3.5$ cm};
+  \node at (5.1,0) {or};
+  \begin{scope}[shift={(7.1,0)}]\draw[fill=black!8] (0,0) circle[radius=1.2];\draw[dashed] (0,0) -- (1.2,0);\dotO\node[above,inner sep=1.5pt] at (0.6,0) {$7$ cm};\node[below] at (0,-1.3) {one circle of radius $7$ cm};\end{scope}
+\end{tikzpicture}\end{center}}
+
+\newcommand{\bowlbody}[1]{% open side up, origin = centre of rim
+  \fill[black!8] (-#1,0) arc[start angle=180,end angle=360,radius=#1] arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];
+  \draw (-#1,0) arc[start angle=180,end angle=360,radius=#1];\draw[fill=white] (0,0) ellipse[x radius=#1,y radius=0.2*#1];}
+\newcommand{\fighemis}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,0.2)}]\ballbody{1.2}\radout{1.2}{$r$}\end{scope}
+  \draw[ar,line width=0.8pt] (1.6,0.2) -- (2.6,0.2);
+  \begin{scope}[shift={(4.2,0.45)}]\hemibody{1.2}\end{scope}
+  \begin{scope}[shift={(4.2,-0.15)}]\fill[black!8] (-1.2,0) arc[start angle=180,end angle=360,radius=1.2] -- cycle;\draw (-1.2,0) arc[start angle=180,end angle=360,radius=1.2];\draw[fill=black!22] (0,0) ellipse[x radius=1.2,y radius=0.24];
+   \draw[ar] (1.7,-0.5) -- (0.7,-0.02);\node[right,inner sep=1pt] at (1.7,-0.55) {new flat face};\end{scope}
+\end{tikzpicture}\end{center}}
+% bowl radii 4 and 5, scale .36: 1.44, 1.8
+\newcommand{\figbowl}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (-1.8,0) arc[start angle=180,end angle=360,radius=1.8] -- cycle;\draw (-1.8,0) arc[start angle=180,end angle=360,radius=1.8];
+  \draw[fill=black!25] (0,0) ellipse[x radius=1.8,y radius=0.36];\draw[fill=white] (0,0) ellipse[x radius=1.44,y radius=0.288];
+  \draw[dashed] (-1.44,0) arc[start angle=180,end angle=360,radius=1.44];
+  \draw[ar] (2.3,0.45) -- (1.62,0.05);\node[right,inner sep=1pt] at (2.3,0.5) {flat rim};
+  \draw[ar] (2.3,-0.75) -- (1.68,-0.68);\node[right,inner sep=1pt] at (2.3,-0.75) {outside};
+  \node at (0,-0.85) {inside};\dotO
+  \draw[black!55] (0,0.62) -- (1.44,0.62) (0,0.54) -- (0,0.7) (1.44,0.54) -- (1.44,0.7);\node[above=1pt,inner sep=1pt] at (0.72,0.62) {$4$ cm};
+  \draw[black!55] (-1.8,0.62) -- (0,0.62) (-1.8,0.54) -- (-1.8,0.7);\node[above=1pt,inner sep=1pt] at (-0.9,0.62) {$5$ cm};
+  \draw[black!35,dashed] (0,0) -- (0,0.62) (1.44,0) -- (1.44,0.54) (-1.8,0) -- (-1.8,0.54);
+\end{tikzpicture}\end{center}}
+\newcommand{\figbowlcup}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,1.35)}]\bowlbody{1.35}\draw[dashed] (0,0) -- (1.35,0);\dotO\node[above=3pt,inner sep=1pt] at (0.67,0.18) {$9$ cm};\end{scope}
+  \draw[ar,line width=0.8pt] (1.8,0.6) -- (2.6,0.6);
+  \foreach \i in {0,...,8}{\begin{scope}[shift={(3.3+1.02*\i,0.1)}]\cylbody{0.45}{0.9}\end{scope}}
+  \node[below] at (7.4,-0.1) {$9$ cups, each of radius $3$ cm, filled to $6$ cm};
+\end{tikzpicture}\end{center}}
+% toy: r=7,h=24, scale .11 : .77, 2.64
+\newcommand{\figtoy}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (-0.77,0) arc[start angle=180,end angle=360,radius=0.77] -- (0,2.64) -- cycle;
+  \draw (-0.77,0) arc[start angle=180,end angle=360,radius=0.77] -- (0,2.64) -- cycle;
+  \draw (-0.77,0) arc[start angle=180,end angle=360,x radius=0.77,y radius=0.15];\draw[dashed] (0.77,0) arc[start angle=0,end angle=180,x radius=0.77,y radius=0.15];
+  \draw[dashed] (0,2.64) -- (0,0) -- (0.77,0);\dotO
+  \dimv{-1.1}{0}{2.64}{$24$ cm}{left}\draw[ar] (1.25,0.5) -- (0.5,0.03);\node[right,inner sep=1pt] at (1.25,0.55) {$7$ cm};
+\end{tikzpicture}\end{center}}
+\newcommand{\figthreeballs}{\begin{center}\begin{tikzpicture}[c4]
+  \foreach \x/\r/\t in {0/0.45/3,2.4/0.9/6,6/1.35/9}{\begin{scope}[shift={(\x,\r)}]\ballbody{\r}\draw[dashed] (0,0) -- (\r,0);\dotO\end{scope}\node[below] at (\x,-0.05) {radius $\t$ cm};}
+\end{tikzpicture}\end{center}}
+\newcommand{\figmelt}{\begin{center}\begin{tikzpicture}[c4]
+  \foreach \i in {0,...,8}\foreach \j in {0,1,2}{\begin{scope}[shift={(0.62*\i,0.62*\j-0.62)}]\ballbody{0.28}\end{scope}}
+  \node[below] at (2.48,-0.95) {$27$ balls of radius $2$ cm};
+  \draw[ar,line width=0.8pt] (5.6,0) -- (6.5,0);
+  \begin{scope}[shift={(7.8,0)}]\ballbody{0.84}\radout{0.84}{$R$}\node[below] at (0,-0.95) {one big ball};\end{scope}
+\end{tikzpicture}\end{center}}

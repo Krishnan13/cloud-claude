@@ -1,0 +1,970 @@
+\newif\ifteacher\teacherfalse
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+\usepackage{fouriernc}
+\usepackage{microtype}
+\usepackage{tfrupee}
+\linespread{1.04}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{38,52,70}
+\definecolor{panel}{RGB}{236,238,241}
+
+\newtheoremstyle{brand}{9pt}{9pt}{\itshape}{}{\bfseries\color{accent}}{:}{ }{}
+\newtheoremstyle{branddef}{9pt}{9pt}{}{}{\bfseries\color{accent}}{:}{ }{}
+\theoremstyle{brand}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{branddef}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{illus}{Illustration}
+\newtheorem{remark}{Remark}
+\newtheorem*{activity}{Activity}
+
+\newcommand{\tr}{\triangle}
+\newenvironment{exercise}[1]
+  {\par\medskip\Needspace{7\baselineskip}\noindent{\large\bfseries\color{accent}Exercise #1}
+   \par\smallskip
+   \begin{enumerate}[leftmargin=*,itemsep=4pt]}
+  {\end{enumerate}}
+\definecolor{muted}{RGB}{70,72,76}
+\newcommand{\nl}{\\[3pt]}
+\ifteacher
+\newenvironment{answerblock}
+  {\par\smallskip\begingroup\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answers:}\par}
+  {\par\endgroup\medskip}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\ansin}[1]{\par\smallskip{\small\linespread{1.15}\selectfont\color{muted}\lineskiplimit=2pt\lineskip=4pt\noindent\textit{Answer:} #1\par}\smallskip}
+\else
+\usepackage{comment}
+\excludecomment{answerblock}
+\newcommand{\ansin}[1]{}
+\fi
+\newcommand{\figph}[1]{\begin{center}\fbox{FIGURE #1}\end{center}}
+\newcommand{\rememberbox}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \medskip
+      \textbf{\color{accent}\large Things to Remember}
+      \par\smallskip #1 \medskip}}
+  \par\medskip}
+\ifteacher
+\newcommand{\facilitatornote}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \smallskip
+      {\small\textbf{Note for the teacher:}\ #1}
+      \smallskip}}
+  \par\medskip}
+\else
+\newcommand{\facilitatornote}[1]{}
+\fi
+
+
+\pagestyle{plain}
+
+% fc label on every page of the facilitator copy (Shashi, 12 Dec 2026)
+\ifteacher
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\Large\bfseries fc}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\fi
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+% plain ruled panels instead of coloured boxes
+\renewcommand{\colorbox}[2]{\par\smallskip\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{3pt}\noindent#2\par\vspace{2pt}\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+% solution format used in examples and fc answers
+\newcommand{\given}{\par\noindent\textbf{Given:}\ }
+\newcommand{\tofind}{\par\noindent\textbf{To find:}\ }
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\ }
+\begin{document}
+\usetikzlibrary{decorations.pathreplacing}
+\lineskiplimit=1.5pt\lineskip=3pt
+\ifteacher\AtBeginEnvironment{answerblock}{\needspace{5cm}}\fi
+\newcommand{\tf}[1]{\ifteacher\textcolor{muted}{#1}\fi}
+\tikzset{c4/.style={font=\footnotesize,line width=0.4pt},ar/.style={black!55,-{Latex[length=1.5mm]}}}
+% dimension line: \dimv{x}{y1}{y2}{label}{left|right}
+\newcommand{\dimv}[5]{\draw[black!55] (#1,#2) -- (#1,#3) (#1-0.08,#2) -- (#1+0.08,#2) (#1-0.08,#3) -- (#1+0.08,#3);\node[#5=2pt,inner sep=1pt] at (#1,{(#2+#3)/2}) {#4};}
+\newcommand{\dimh}[4]{\draw[black!55] (#1,#3) -- (#2,#3) (#1,#3-0.08) -- (#1,#3+0.08) (#2,#3-0.08) -- (#2,#3+0.08);\node[below=2pt,inner sep=1pt] at ({(#1+#2)/2},#3) {#4};}
+% solids at the current origin (origin = centre of ball / centre of bottom face)
+\newcommand{\ballbody}[1]{\fill[black!8] (0,0) circle[radius=#1];\draw (0,0) circle[radius=#1];
+  \draw (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1];
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\hemibody}[1]{\fill[black!8] (-#1,0) arc[start angle=180,end angle=0,radius=#1] arc[start angle=0,end angle=-180,x radius=#1,y radius=0.2*#1];
+  \draw (#1,0) arc[start angle=0,end angle=180,radius=#1] arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1];
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\cylbody}[2]{\fill[black!8] (-#1,#2) -- (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1] -- (#1,#2) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];
+  \draw (0,#2) ellipse[x radius=#1,y radius=0.2*#1];
+  \draw (-#1,#2) -- (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1] -- (#1,#2);
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\conebody}[2]{%
+  \pgfmathsetmacro{\cb}{0.2*#1}\pgfmathsetmacro{\ct}{asin(\cb/(#2))}%
+  \pgfmathsetmacro{\cx}{#1*cos(\ct)}\pgfmathsetmacro{\cy}{\cb*sin(\ct)}%
+  \fill[black!8] (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;
+  \draw[dashed] (\cx,\cy) arc[start angle=\ct,end angle=180-\ct,x radius=#1,y radius=\cb];
+  \draw (0,#2) -- (-\cx,\cy) arc[start angle=180-\ct,end angle=360+\ct,x radius=#1,y radius=\cb] -- cycle;}
+\newcommand{\dotO}{\fill (0,0) circle[radius=0.8pt];}
+% radius drawn inside with outside label: \radout{r}{label}
+\newcommand{\radout}[2]{\draw[dashed] (0,0) -- (#1,0);\dotO\draw[ar] (#1+0.4,0.55) -- (0.62*#1,0.03);\node[right,inner sep=1pt] at (#1+0.4,0.55) {#2};}
+\newcommand{\radlow}[2]{\draw[dashed] (0,0) -- (#1,0);\dotO\draw[ar] (#1+0.35,-0.42) -- (0.62*#1,-0.03);\node[right,inner sep=1pt] at (#1+0.35,-0.45) {#2};}
+\newcommand{\ballfig}[2]{\begin{center}\begin{tikzpicture}[c4]\ballbody{#1}\radout{#1}{#2}\end{tikzpicture}\end{center}}
+\newcommand{\hemifig}[2]{\begin{center}\begin{tikzpicture}[c4]\hemibody{#1}\radout{#1}{#2}\end{tikzpicture}\end{center}}
+\newcommand{\twoballs}[4]{\begin{center}\begin{tikzpicture}[c4]
+  \ballbody{#1}\node[below] at (0,-#2-0.05) {#3};
+  \begin{scope}[shift={(#1+#2+1.6,0)}]\ballbody{#2}\node[below] at (0,-#2-0.05) {#4};\end{scope}\end{tikzpicture}\end{center}}
+
+\newcommand{\figthree}{\begin{center}\begin{tikzpicture}[c4]
+  \conebody{1.3}{1.3}\node[below] at (0,-0.35) {cone};
+  \begin{scope}[shift={(4,0)}]\hemibody{1.3}\node[below] at (0,-0.35) {half-ball};\end{scope}
+  \begin{scope}[shift={(8,0)}]\cylbody{1.3}{1.3}\radlow{1.3}{$r$}\dimv{1.6}{0}{1.3}{$r$}{right}\node[below] at (0,-0.35) {cylinder};\end{scope}
+  \draw[black!35,dashed] (-1.6,1.3) -- (6.6,1.3);
+\end{tikzpicture}\end{center}}
+
+% cut at height 6 cm, scale 0.2 cm per cm (radius 10 -> 2)
+\newcommand{\figslice}{\begin{center}\begin{tikzpicture}[c4]
+  \node at (0,2.55) {half-ball, seen from the side};
+  \fill[black!8] (2,0) arc[start angle=0,end angle=180,radius=2] -- cycle;
+  \draw (2,0) arc[start angle=0,end angle=180,radius=2] -- cycle;
+  \draw[line width=1.1pt] (-1.6,1.2) -- (1.6,1.2);
+  \draw[dashed] (0,0) -- (0,1.2) (0,0) -- (1.6,1.2);\dotO
+  \draw (0,1.06) -- (0.14,1.06) -- (0.14,1.2);
+  \node[left,inner sep=2pt] at (0,0.6) {$6$ cm};\node[below right,inner sep=1pt] at (0.98,0.52) {$10$ cm};\node[above,inner sep=2.5pt] at (0.8,1.2) {?};
+  \begin{scope}[shift={(7,0)}]
+  \node at (0,2.55) {cylinder with a cone scooped out, seen from the side};
+  \fill[black!8] (-2,0) rectangle (2,2);\fill[white] (0,0) -- (-2,2) -- (2,2) -- cycle;
+  \draw (-2,2) -- (-2,0) -- (2,0) -- (2,2) (-2,2) -- (0,0) -- (2,2);\draw[dashed] (-2,2) -- (2,2);
+  \draw[line width=1.1pt] (-2,1.2) -- (-1.2,1.2) (1.2,1.2) -- (2,1.2);
+  \draw[dashed] (0,0) -- (0,1.2) -- (1.2,1.2);
+  \node[left,inner sep=2pt] at (0,0.95) {$6$ cm};\node[above,inner sep=2.5pt] at (0.6,1.2) {$6$ cm};
+  \dimv{2.3}{0}{2}{$10$ cm}{right}\dimh{0}{2}{-0.22}{$10$ cm}
+  \end{scope}
+  \begin{scope}[shift={(0,-2.9)}]\fill[black!20] (0,0) circle[radius=1.6];\draw (0,0) circle[radius=1.6];\dotO\node[below] at (0,-2.05) {its slice at $6$ cm, seen from above};\end{scope}
+  \begin{scope}[shift={(7,-2.9)}]\fill[black!20,even odd rule] (0,0) circle[radius=2] (0,0) circle[radius=1.2];\draw (0,0) circle[radius=2] circle[radius=1.2];\dotO
+   \draw[dashed] (0,0) -- (1.2,0);\node[above,inner sep=1.5pt] at (0.6,0) {$6$ cm};\node at (0,-0.45) {hole};
+   \draw[dashed] (0,0) -- (140:2);\draw[ar] (-2.3,1.55) -- (143:1.75);\node[left,inner sep=1pt] at (-2.3,1.6) {$10$ cm};
+   \node[below] at (0,-2.05) {its slice at $6$ cm, seen from above};\end{scope}
+\end{tikzpicture}\end{center}}
+
+\newcommand{\balltin}[1]{% ball radius #1 in a tin, origin bottom centre
+  \draw (0,2*#1) ellipse[x radius=#1,y radius=0.2*#1];
+  \draw (-#1,2*#1) -- (-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.2*#1] -- (#1,2*#1);
+  \draw[dashed] (#1,0) arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];}
+\newcommand{\figballtin}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,1.2)}]\ballbody{1.2}\radout{1.2}{$r$}\end{scope}
+  \balltin{1.2}
+\end{tikzpicture}\end{center}}
+
+\newcommand{\figballcyl}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,0.8)}]\ballbody{0.9}\radout{0.9}{$r$}\end{scope}
+  \draw[ar,line width=0.8pt] (1.6,0.7) -- (2.5,0.7);
+  \begin{scope}[shift={(4,0.05)}]\cylbody{0.9}{1.2}\radlow{0.9}{$r$}\dimv{1.2}{0}{1.2}{$h$}{right}\end{scope}
+\end{tikzpicture}\end{center}}
+\newcommand{\figballcube}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(1.36,1.31)}]\ballbody{1.05}\draw[dashed] (0,0) -- (1.05,0);\dotO\draw[ar] (1.8,0.4) -- (0.65,0.03);\node[right,inner sep=1pt] at (1.8,0.42) {$10.5$ cm};\end{scope}
+  \draw (0,0) rectangle (2.1,2.1) (0,2.1) -- (0.62,2.62) -- (2.72,2.62) -- (2.1,2.1) (2.72,2.62) -- (2.72,0.52) -- (2.1,0);
+  \draw[dashed] (0,0) -- (0.62,0.52) -- (2.72,0.52) (0.62,0.52) -- (0.62,2.62);
+  \dimh{0}{2.1}{-0.25}{$21$ cm}
+\end{tikzpicture}\end{center}}
+\newcommand{\figcan}{\begin{center}\begin{tikzpicture}[c4]
+  \foreach \y in {0.62,1.86,3.1}{\begin{scope}[shift={(0,\y)}]\ballbody{0.62}\end{scope}}
+  \draw (0,3.72) ellipse[x radius=0.62,y radius=0.124];
+  \draw (-0.62,3.72) -- (-0.62,0) arc[start angle=180,end angle=360,x radius=0.62,y radius=0.124] -- (0.62,3.72);
+  \draw[dashed] (0.62,0) arc[start angle=0,end angle=180,x radius=0.62,y radius=0.124];
+\end{tikzpicture}\end{center}}
+\newcommand{\figladdoo}{\begin{center}\begin{tikzpicture}[c4]
+  \cylbody{1.4}{1.8}\radlow{1.4}{$14$ cm}\dimv{-1.7}{0}{1.8}{$18$ cm}{left}
+  \draw[ar,line width=0.8pt] (2,0.8) -- (3,0.8);
+  \begin{scope}[shift={(3.9,0.8)}]\ballbody{0.3}\node[below] at (0,-0.35) {one laddoo, radius $3$ cm};\end{scope}
+\end{tikzpicture}\end{center}}
+% cone tip down r=3 h=10, ball r=3 on the rim; scale 0.27
+\newcommand{\figscoop}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (0,2.82) circle[radius=0.81];
+  \fill[white] (-0.81,2.7) arc[start angle=180,end angle=360,x radius=0.81,y radius=0.13] -- (0,0) -- cycle;
+  \draw (0.8,2.7) arc[start angle=-8.5,end angle=188.5,radius=0.81];
+  \draw[dashed] (-0.8,2.7) arc[start angle=188.5,end angle=351.5,radius=0.81];
+  \draw (0,0) -- (-0.81,2.7) arc[start angle=180,end angle=360,x radius=0.81,y radius=0.13] -- cycle;
+  \dimv{-1.15}{0}{2.7}{$10$ cm}{left}
+  \draw[black!55] (-0.81,3.85) -- (0,3.85) (-0.81,3.77) -- (-0.81,3.93) (0,3.77) -- (0,3.93);\node[above=1pt,inner sep=1pt] at (-0.4,3.85) {$3$ cm};
+  \draw[black!35,dashed] (0,3.77) -- (0,2.82) (-0.81,3.77) -- (-0.81,2.9);\fill (0,2.82) circle[radius=0.8pt];
+\end{tikzpicture}\end{center}}
+
+\newcommand{\figthin}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (0,0) circle[radius=1.7];\draw (0,0) circle[radius=1.7];
+  \foreach \a in {2,20,...,344}{\draw[black!45] (0,0) -- (\a:1.7);}
+  \fill[black!28] (0,0) -- (20:1.7) arc[start angle=20,end angle=38,radius=1.7] -- cycle;\draw (0,0) -- (20:1.7) (0,0) -- (38:1.7);\dotO
+  \draw[ar] (29:1.9) to[bend left=12] (4.2,1.25);
+  \begin{scope}[shift={(4.6,0.35)},rotate=0]
+   \coordinate (T) at (0,0);\fill[black!28] (0,0) -- (1.62,0.27) arc[start angle=90,end angle=-90,x radius=0.08,y radius=0.27] -- cycle;
+   \draw (0,0) -- (1.62,0.27) (0,0) -- (1.62,-0.27);\draw[fill=black!10] (1.62,0) ellipse[x radius=0.08,y radius=0.27];
+   \node[left,inner sep=2pt] at (0,0) {centre};\node[right,inner sep=2pt] at (1.75,0) {base on the surface, area $B$};
+   \draw[black!55] (0,-0.5) -- (1.62,-0.5) (0,-0.58) -- (0,-0.42) (1.62,-0.58) -- (1.62,-0.42);\node[below=2pt,inner sep=1pt] at (0.81,-0.5) {$r$};
+  \end{scope}
+  \node[below] at (0,-1.75) {the ball, cut through its centre};\node[below] at (5.4,-0.55) {one thin piece};
+\end{tikzpicture}\end{center}}
+
+\newcommand{\figballcone}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,1.2)}]\ballbody{1.25}\radout{1.25}{$5$ cm}\end{scope}
+  \begin{scope}[shift={(4,0.2)}]\conebody{1.0}{0.75}\draw[dashed] (0,0.75) -- (0,0) -- (1,0);\dimv{-1.25}{0}{0.75}{$h$}{left}\node[above right,inner sep=1.5pt] at (0.45,0.42) {$l$};\draw[ar] (1.4,-0.35) -- (0.6,-0.02);\node[right,inner sep=1pt] at (1.4,-0.35) {$4$ cm};\end{scope}
+\end{tikzpicture}\end{center}}
+\newcommand{\figpeel}{\begin{center}\begin{tikzpicture}[c4]
+  \ballbody{0.6}\node[below] at (0,-1.3) {orange};
+  \draw[ar,line width=0.8pt] (0.9,0) -- (1.5,0);
+  \foreach \x/\y in {2.4/0.62,3.64/0.62,2.4/-0.62,3.64/-0.62}{\begin{scope}[shift={(\x,\y)}]\draw[fill=black!8] (0,0) circle[radius=0.6];\draw[dashed] (0,0) -- (0.6,0);\dotO\end{scope}}
+  \node[below] at (3.02,-1.3) {four circles of radius $3.5$ cm};
+  \node at (5.1,0) {or};
+  \begin{scope}[shift={(7.1,0)}]\draw[fill=black!8] (0,0) circle[radius=1.2];\draw[dashed] (0,0) -- (1.2,0);\dotO\node[above,inner sep=1.5pt] at (0.6,0) {$7$ cm};\node[below] at (0,-1.3) {one circle of radius $7$ cm};\end{scope}
+\end{tikzpicture}\end{center}}
+
+\newcommand{\bowlbody}[1]{% open side up, origin = centre of rim
+  \fill[black!8] (-#1,0) arc[start angle=180,end angle=360,radius=#1] arc[start angle=0,end angle=180,x radius=#1,y radius=0.2*#1];
+  \draw (-#1,0) arc[start angle=180,end angle=360,radius=#1];\draw[fill=white] (0,0) ellipse[x radius=#1,y radius=0.2*#1];}
+\newcommand{\fighemis}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,0.2)}]\ballbody{1.2}\radout{1.2}{$r$}\end{scope}
+  \draw[ar,line width=0.8pt] (1.6,0.2) -- (2.6,0.2);
+  \begin{scope}[shift={(4.2,0.45)}]\hemibody{1.2}\end{scope}
+  \begin{scope}[shift={(4.2,-0.15)}]\fill[black!8] (-1.2,0) arc[start angle=180,end angle=360,radius=1.2] -- cycle;\draw (-1.2,0) arc[start angle=180,end angle=360,radius=1.2];\draw[fill=black!22] (0,0) ellipse[x radius=1.2,y radius=0.24];
+   \draw[ar] (1.7,-0.5) -- (0.7,-0.02);\node[right,inner sep=1pt] at (1.7,-0.55) {new flat face};\end{scope}
+\end{tikzpicture}\end{center}}
+% bowl radii 4 and 5, scale .36: 1.44, 1.8
+\newcommand{\figbowl}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (-1.8,0) arc[start angle=180,end angle=360,radius=1.8] -- cycle;\draw (-1.8,0) arc[start angle=180,end angle=360,radius=1.8];
+  \draw[fill=black!25] (0,0) ellipse[x radius=1.8,y radius=0.36];\draw[fill=white] (0,0) ellipse[x radius=1.44,y radius=0.288];
+  \draw[dashed] (-1.44,0) arc[start angle=180,end angle=360,radius=1.44];
+  \draw[ar] (2.3,0.45) -- (1.62,0.05);\node[right,inner sep=1pt] at (2.3,0.5) {flat rim};
+  \draw[ar] (2.3,-0.75) -- (1.68,-0.68);\node[right,inner sep=1pt] at (2.3,-0.75) {outside};
+  \node at (0,-0.85) {inside};\dotO
+  \draw[black!55] (0,0.62) -- (1.44,0.62) (0,0.54) -- (0,0.7) (1.44,0.54) -- (1.44,0.7);\node[above=1pt,inner sep=1pt] at (0.72,0.62) {$4$ cm};
+  \draw[black!55] (-1.8,0.62) -- (0,0.62) (-1.8,0.54) -- (-1.8,0.7);\node[above=1pt,inner sep=1pt] at (-0.9,0.62) {$5$ cm};
+  \draw[black!35,dashed] (0,0) -- (0,0.62) (1.44,0) -- (1.44,0.54) (-1.8,0) -- (-1.8,0.54);
+\end{tikzpicture}\end{center}}
+\newcommand{\figbowlcup}{\begin{center}\begin{tikzpicture}[c4]
+  \begin{scope}[shift={(0,1.35)}]\bowlbody{1.35}\draw[dashed] (0,0) -- (1.35,0);\dotO\node[above=3pt,inner sep=1pt] at (0.67,0.18) {$9$ cm};\end{scope}
+  \draw[ar,line width=0.8pt] (1.8,0.6) -- (2.6,0.6);
+  \foreach \i in {0,...,8}{\begin{scope}[shift={(3.3+1.02*\i,0.1)}]\cylbody{0.45}{0.9}\end{scope}}
+  \node[below] at (7.4,-0.1) {$9$ cups, each of radius $3$ cm, filled to $6$ cm};
+\end{tikzpicture}\end{center}}
+% toy: r=7,h=24, scale .11 : .77, 2.64
+\newcommand{\figtoy}{\begin{center}\begin{tikzpicture}[c4]
+  \fill[black!8] (-0.77,0) arc[start angle=180,end angle=360,radius=0.77] -- (0,2.64) -- cycle;
+  \draw (-0.77,0) arc[start angle=180,end angle=360,radius=0.77] -- (0,2.64) -- cycle;
+  \draw (-0.77,0) arc[start angle=180,end angle=360,x radius=0.77,y radius=0.15];\draw[dashed] (0.77,0) arc[start angle=0,end angle=180,x radius=0.77,y radius=0.15];
+  \draw[dashed] (0,2.64) -- (0,0) -- (0.77,0);\dotO
+  \dimv{-1.1}{0}{2.64}{$24$ cm}{left}\draw[ar] (1.25,0.5) -- (0.5,0.03);\node[right,inner sep=1pt] at (1.25,0.55) {$7$ cm};
+\end{tikzpicture}\end{center}}
+\newcommand{\figthreeballs}{\begin{center}\begin{tikzpicture}[c4]
+  \foreach \x/\r/\t in {0/0.45/3,2.4/0.9/6,6/1.35/9}{\begin{scope}[shift={(\x,\r)}]\ballbody{\r}\draw[dashed] (0,0) -- (\r,0);\dotO\end{scope}\node[below] at (\x,-0.05) {radius $\t$ cm};}
+\end{tikzpicture}\end{center}}
+\newcommand{\figmelt}{\begin{center}\begin{tikzpicture}[c4]
+  \foreach \i in {0,...,8}\foreach \j in {0,1,2}{\begin{scope}[shift={(0.62*\i,0.62*\j-0.62)}]\ballbody{0.28}\end{scope}}
+  \node[below] at (2.48,-0.95) {$27$ balls of radius $2$ cm};
+  \draw[ar,line width=0.8pt] (5.6,0) -- (6.5,0);
+  \begin{scope}[shift={(7.8,0)}]\ballbody{0.84}\radout{0.84}{$R$}\node[below] at (0,-0.95) {one big ball};\end{scope}
+\end{tikzpicture}\end{center}}
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Surface Area and Volume}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 4: Spheres and Hemispheres}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims:} Students compare slices of a half-ball with slices of a cylinder that has a cone scooped out, and find the volume of a hemisphere and a sphere. They use thin cones to find the surface area of a sphere. They choose the right surface of a hemisphere for a situation, and see how surface area and volume change when the radius changes.\par\smallskip
+\textbf{Before the class:} Students should know the Theorem of Pythagoras, class 2 (cylinders and their slices) and class 3 (volume of a cone).\par\smallskip
+\textbf{Materials:} A geometry box and a notebook.\par\smallskip
+\textbf{How the class works:} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par}
+\smallskip}}
+\else
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\needspace{9cm}
+\section*{1. Guess first}
+
+A ball is cut through its centre into two equal halves. One half-ball stands on its flat face. A cone and a cylinder stand beside it. All three have the same radius, and each one is as tall as its radius.
+
+\figthree
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Why is the half-ball exactly as tall as its radius?
+\ansin{Every point on the surface of a ball is at the same distance, the radius, from the centre. The top point is straight above the centre of the flat face, so its height is the radius.}
+
+\item Arrange the three solids from the least volume to the greatest. Give a reason.
+\ansin{The order is cone, half-ball, cylinder. The cone fits inside the half-ball, and the half-ball fits inside the cylinder.}
+
+\item The cone fills one third of the cylinder. What fraction of the cylinder does the half-ball fill? Write your guess and keep it.
+\ansin{Accept any fraction between one third and $1$. The answer comes in Section 2.}
+\end{enumerate}
+
+The surface of a ball is a \textbf{sphere}. Every point on it is at the same distance $r$ from the centre. Half of a sphere is a \textbf{hemisphere}.
+
+\needspace{9cm}
+\section*{2. Slice and compare}
+
+Take a half-ball of radius $10$ cm. Beside it, take a cylinder of radius $10$ cm and height $10$ cm, and scoop a cone out of it. The tip of the cone is at the centre of the bottom, and its round edge is the top rim. Now cut both solids at the same height above the table. The figure shows the cut at a height of $6$ cm.
+
+\figslice
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The half-ball has radius $10$ cm and the cut is $6$ cm above its centre. Find the radius of its round slice.
+\ansin{The radius of the slice, the height of the cut and the radius of the half-ball form a right triangle with hypotenuse $10$ cm and one side $6$ cm. Radius of the slice:
+\[ r=\sqrt{10^2-6^2}=\sqrt{64}=8\ \text{cm}. \]}
+
+\item The scooped-out cone is $10$ cm tall, and its radius at the top is $10$ cm. Why is the radius of the hole $6$ cm at a height of $6$ cm?
+\ansin{The radius grows steadily from $0$ at the tip to $10$ cm at a height of $10$ cm. So at every level the radius of the hole equals the height above the tip. At $6$ cm the radius is $6$ cm.}
+
+\item Copy the table and complete it. Write the areas in terms of $\pi$. The slice of the cut cylinder is a ring: the full circle of radius $10$ cm with the hole removed.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+Height of the cut & Radius of the half-ball's slice & Area of the half-ball's slice & Radius of the hole & Area of the ring \\
+\hline
+$0$ cm & \tf{$10$ cm} & \tf{$100\pi\ \text{cm}^2$} & \tf{$0$ cm} & \tf{$100\pi\ \text{cm}^2$} \\
+\hline
+$6$ cm & \tf{$8$ cm} & \tf{$64\pi\ \text{cm}^2$} & \tf{$6$ cm} & \tf{$100\pi-36\pi=64\pi\ \text{cm}^2$} \\
+\hline
+$8$ cm & \tf{$6$ cm} & \tf{$36\pi\ \text{cm}^2$} & \tf{$8$ cm} & \tf{$100\pi-64\pi=36\pi\ \text{cm}^2$} \\
+\hline
+$10$ cm & \tf{$0$ cm} & \tf{$0$} & \tf{$10$ cm} & \tf{$100\pi-100\pi=0$} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\item Now cut both solids at any height $y$ cm. Show that the two slices still have equal areas.
+\ansin{At a height of $y$ cm, the half-ball's slice has radius squared $100-y^2$, so its area is $\pi(100-y^2)$. The hole has radius $y$. Area of the ring:
+\[ 100\pi-\pi y^2=\pi(100-y^2). \]
+The two areas are equal.}
+
+\item The two solids have the same height, and their slices are equal at every level. What does this tell you about their volumes?
+\ansin{The volumes are equal. Think of each solid as a stack of very thin slices: every slice in one stack has a partner of the same area in the other.}
+
+\item Use a cylinder and a cone of radius $r$ and height $r$ to write the volume of a half-ball of radius $r$. What fraction of the cylinder is it? Was your guess in Section 1 close?
+\ansin{Volume of the cylinder:
+\[ \pi r^2\times r=\pi r^3. \]
+Volume of the cone:
+\[ \dfrac{1}{3}\pi r^3. \]
+Volume of the half-ball:
+\[ \pi r^3-\dfrac{1}{3}\pi r^3=\dfrac{2}{3}\pi r^3. \]
+The half-ball fills two thirds of the cylinder.}
+\end{enumerate}
+
+\facilitatornote{The textbook states the formula and leaves the proof for later grades. The step in (e), equal slices at every height give equal volumes, is accepted here without proof. It is known as Cavalieri's principle.}
+
+\needspace{9cm}
+\section*{3. Volume of a sphere}
+
+A ball of radius $r$ just fits inside a closed cylindrical tin. It touches the side all around, the top and the bottom.
+
+\figballtin
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A half-ball of radius $r$ has volume $\dfrac{2}{3}\pi r^3$. Write the volume of the whole ball.
+\ansin{Volume of the whole ball:
+\[ 2\times\dfrac{2}{3}\pi r^3=\dfrac{4}{3}\pi r^3. \]}
+
+\item The ball of radius $r$ touches the top and the bottom of the tin. Write the height and the volume of the tin.
+\ansin{The height is the diameter of the ball, $2r$. Volume of the tin:
+\[ \pi r^2\times 2r=2\pi r^3. \]}
+
+\item What fraction of the tin does the ball fill?
+\ansin{Fraction of the tin filled:
+\[ \dfrac{\frac{4}{3}\pi r^3}{2\pi r^3}=\dfrac{2}{3}. \]
+The ball fills two thirds of the tin.}
+\end{enumerate}
+
+\begin{definition}
+For a sphere of radius $r$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Volume of a sphere $=\dfrac{4}{3}\pi r^3$.
+\item Volume of a hemisphere $=\dfrac{2}{3}\pi r^3$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+Meena puts a string once around the middle of a football. The string is $66$ cm long. Find the volume of the football. Take $\pi=\dfrac{22}{7}$.
+
+\ballfig{1.05}{$r$}
+
+\given Circumference around the middle $=66$ cm.
+\tofind the volume of the football.
+
+Radius of the football:
+\[ 2\pi r=66 \;\Rightarrow\; 2\times\dfrac{22}{7}\times r=66 \;\Rightarrow\; r=10.5\ \text{cm}. \]
+Volume of the football:
+\[ \dfrac{4}{3}\times\dfrac{22}{7}\times 10.5^3=4851\ \text{cm}^3. \]
+\answer The volume of the football is $4851$ cm$^3$.
+\end{example}
+
+\ifteacher\needspace{11.5cm}\fi
+\begin{exercise}{1}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item A solid clay ball has volume $288\pi$ cm$^3$. (a) Find the radius of the ball. (b) The clay is reshaped into a cylinder with the same radius. Find the height of the cylinder.
+\begin{answerblock}
+\figballcyl
+\given Volume of the clay ball $=288\pi$ cm$^3$.
+\tofind (a) the radius of the ball, (b) the height of the cylinder.
+
+\textbf{(a)} Volume of the ball:
+\[ \dfrac{4}{3}\pi r^3=288\pi \;\Rightarrow\; r^3=216 \;\Rightarrow\; r=6\ \text{cm}. \]
+
+\textbf{(b)} The cylinder has the same radius $r=6$ cm. Volume of the cylinder:
+\[ \pi\times 6^2\times h=288\pi \;\Rightarrow\; 36h=288 \;\Rightarrow\; h=8\ \text{cm}. \]
+\answer (a) The radius of the ball is $6$ cm. (b) The height of the cylinder is $8$ cm.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A glass globe of radius $10.5$ cm is packed in a cubical box. It just touches all six faces. (a) Find the volume of the empty space in the box. (b) Meena says, ``A bigger globe packed in the same way in a bigger cubical box leaves a smaller fraction of the box empty.'' Is Meena right? Explain.
+\begin{answerblock}
+\figballcube
+\given Radius of the globe $=10.5$ cm; the globe just touches all six faces of a cubical box.
+\tofind (a) the volume of the empty space in the box, (b) whether Meena is right.
+
+\textbf{(a)} The edge of the box is the diameter of the globe:
+\[ 2\times 10.5=21\ \text{cm}. \]
+Volume of the box:
+\[ 21^3=9261\ \text{cm}^3. \]
+Volume of the globe:
+\[ \dfrac{4}{3}\times\dfrac{22}{7}\times 10.5^3=4851\ \text{cm}^3. \]
+Volume of the empty space:
+\[ 9261-4851=4410\ \text{cm}^3. \]
+
+\textbf{(b)} For any radius $r$, the edge of the box is $2r$. Volume of the box:
+\[ (2r)^3=8r^3. \]
+Volume of the globe:
+\[ \dfrac{4}{3}\pi r^3. \]
+Fraction of the box filled:
+\[ \dfrac{\frac{4}{3}\pi r^3}{8r^3}=\dfrac{\pi}{6}=\dfrac{11}{21}. \]
+The radius cancels. Fraction of the box that is empty:
+\[ 1-\dfrac{11}{21}=\dfrac{10}{21}. \]
+The empty fraction is $\dfrac{10}{21}$ for every size. Meena is not right.
+\answer (a) The empty space in the box is $4410$ cm$^3$. (b) Meena is not right; the empty fraction is $\dfrac{10}{21}$ for every size.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A can holds three tennis balls, one above another. The balls touch the side of the can, each other, the top and the bottom. What fraction of the can is empty? Explain why you do not need to know the radius of a ball.
+\figcan
+\begin{answerblock}
+\given Three tennis balls one above another in a cylindrical can; the balls touch the side, each other, the top and the bottom.
+\tofind the fraction of the can that is empty, and why the radius of a ball is not needed.
+
+Let the radius of each ball be $r$ cm. Height of the can:
+\[ 3\times 2r=6r. \]
+Volume of the can:
+\[ \pi r^2\times 6r=6\pi r^3. \]
+Volume of the three balls:
+\[ 3\times\dfrac{4}{3}\pi r^3=4\pi r^3. \]
+Volume of the empty space:
+\[ 6\pi r^3-4\pi r^3=2\pi r^3. \]
+Fraction of the can that is empty:
+\[ \dfrac{2\pi r^3}{6\pi r^3}=\dfrac{1}{3}. \]
+The factor $\pi r^3$ cancels, so the radius is not needed.
+\answer The fraction of the can that is empty is $\dfrac{1}{3}$. The radius cancels, so it is not needed.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A sweet maker fills a cylindrical vessel of radius $14$ cm to a depth of $18$ cm with laddoo mixture. All of it is rolled into laddoos of radius $3$ cm. How many laddoos are made?
+\begin{answerblock}
+\figladdoo
+\given Radius of the cylindrical vessel $=14$ cm; depth $=18$ cm; radius of each laddoo $=3$ cm.
+\tofind the number of laddoos made.
+
+Volume of the mixture:
+\[ \pi\times 14^2\times 18=3528\pi\ \text{cm}^3. \]
+Volume of one laddoo:
+\[ \dfrac{4}{3}\pi\times 3^3=36\pi\ \text{cm}^3. \]
+Number of laddoos:
+\[ \dfrac{3528\pi}{36\pi}=98. \]
+\answer The number of laddoos made is $98$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item An ice cream cone has radius $3$ cm and height $10$ cm. The cone is empty, and one full ball of ice cream of radius $3$ cm sits at the top of it. The ice cream melts and runs into the cone. Take the volume of the ice cream to stay the same when it melts. (a) Will the cone overflow? (b) What is the least height a cone of radius $3$ cm must have so that it does not overflow?
+\figscoop
+\begin{answerblock}
+\given Radius of the cone $=3$ cm; height of the cone $=10$ cm; radius of the ball of ice cream $=3$ cm.
+\tofind (a) whether the cone overflows, (b) the least height a cone of radius $3$ cm must have so that it does not overflow.
+
+\textbf{(a)} Volume of the ball of ice cream:
+\[ \dfrac{4}{3}\pi\times 3^3=36\pi\ \text{cm}^3. \]
+Volume of the cone:
+\[ \dfrac{1}{3}\pi\times 3^2\times 10=30\pi\ \text{cm}^3. \]
+Since $36\pi>30\pi$, the cone overflows.
+
+\textbf{(b)} Let the least height of the cone be $h$ cm. Volume of the cone:
+\[ \dfrac{1}{3}\pi\times 3^2\times h=36\pi \;\Rightarrow\; 3h=36 \;\Rightarrow\; h=12\ \text{cm}. \]
+\answer (a) Yes, the cone overflows. (b) The least height of the cone is $12$ cm.
+\end{answerblock}
+
+\end{exercise}
+\needspace{9cm}
+\section*{4. Surface of a sphere}
+
+Think of a solid ball of radius $r$ cut into a very large number of thin pieces. Every piece has its tip at the centre of the ball and its base on the surface. Each piece is very nearly a thin cone.
+
+\figthin
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The ball has radius $r$. What is the height of each thin cone?
+\ansin{The tip is at the centre and the base is on the surface, so the height of each thin cone is the radius, $r$.}
+
+\item One thin cone has base area $B$ and height $r$. Write its volume.
+\ansin{Volume of one thin cone:
+\[ \dfrac{1}{3}\times B\times r=\dfrac{1}{3}Br. \]}
+
+\item All the bases together cover the whole surface of the ball. Call this surface area $S$. Write the volume of the ball in terms of $S$ and $r$.
+\ansin{Adding the volumes of all the thin cones:
+\[ \dfrac{1}{3}\times(\text{sum of all base areas})\times r=\dfrac{1}{3}\times S\times r=\dfrac{1}{3}Sr. \]}
+
+\item The volume of the ball is also $\dfrac{4}{3}\pi r^3$. Use this to find $S$.
+\ansin{Equating the two expressions for the volume:
+\[ \dfrac{1}{3}Sr=\dfrac{4}{3}\pi r^3 \;\Rightarrow\; S=4\pi r^2. \]}
+
+\item A flat circle of radius $r$ has area $\pi r^2$. How many such circles have the same area as the surface of the ball?
+\ansin{Number of circles:
+\[ \dfrac{4\pi r^2}{\pi r^2}=4. \]
+So four such circles have the same area as the surface of the ball.}
+
+\item A ball of radius $r$ just fits inside a tin of radius $r$ and height $2r$. Find the curved surface area of the tin and compare it with the surface area of the ball.
+\ansin{Curved surface area of the tin:
+\[ 2\pi r\times 2r=4\pi r^2. \]
+This is equal to the surface area of the ball, $4\pi r^2$, so the two areas are equal.}
+\end{enumerate}
+
+\facilitatornote{The bases of the pieces are slightly curved. The smaller the pieces, the closer they are to cones, so the result is exact in the end. A full proof comes in later grades. The result in (f) was found by Archimedes.}
+
+\begin{definition}
+For a sphere of radius $r$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Surface area of a sphere $=4\pi r^2$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+A round paper lantern is a sphere. It uses $5544$ cm$^2$ of paper, with no overlap. Find (a) its radius, (b) the volume of air inside it. Take $\pi=\dfrac{22}{7}$.
+
+\ballfig{1.05}{$r$}
+
+\given Surface area of the lantern $=5544$ cm$^2$.
+\tofind (a) its radius, (b) the volume of air inside it.
+
+Radius of the lantern:
+\[ 4\pi r^2=5544 \;\Rightarrow\; 4\times\dfrac{22}{7}\times r^2=5544 \;\Rightarrow\; r^2=441 \;\Rightarrow\; r=21\ \text{cm}. \]
+Volume of air inside the lantern:
+\[ V=\dfrac{4}{3}\pi r^3=\dfrac{4}{3}\times\dfrac{22}{7}\times 21^3=38\,808\ \text{cm}^3. \]
+\answer (a) The radius is $21$ cm. (b) The volume of air inside it is $38\,808$ cm$^3$.
+\end{example}
+
+\ifteacher\needspace{10cm}\fi
+\begin{exercise}{2}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item A machine part uses $100$ steel balls, each of radius $0.7$ cm. All the balls are coated with oil. Find the total area coated.
+\begin{answerblock}
+\ballfig{0.7}{$0.7$ cm}
+\given Number of balls $=100$; radius of each ball $r=0.7$ cm.
+\tofind the total area coated.
+
+Surface area of one ball:
+\[ 4\pi r^2=4\times\dfrac{22}{7}\times 0.7^2=6.16\ \text{cm}^2. \]
+Total area coated for $100$ balls:
+\[ 100\times 6.16=616\ \text{cm}^2. \]
+\answer The total area coated is $616$ cm$^2$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A sphere has radius $3$ cm. Ravi finds its surface area and its volume, and says, ``Both are $36\pi$, so they are equal.'' (a) Check both of Ravi's calculations. (b) Write the radius in millimetres and find the surface area and the volume again. (c) Is Ravi right to call them equal? Explain.
+\begin{answerblock}
+\ballfig{0.8}{$3$ cm}
+\given Radius $r=3$ cm.
+\tofind (a) a check of both of Ravi's calculations, (b) the surface area and the volume with the radius in millimetres, (c) whether Ravi is right.
+
+\textbf{(a)} Surface area:
+\[ 4\pi r^2=4\pi\times 3^2=36\pi\ \text{cm}^2. \]
+Volume:
+\[ \dfrac{4}{3}\pi r^3=\dfrac{4}{3}\pi\times 3^3=36\pi\ \text{cm}^3. \]
+Both numbers are correct.
+
+\textbf{(b)} Radius $=3$ cm $=30$ mm. Surface area:
+\[ 4\pi\times 30^2=3600\pi\ \text{mm}^2. \]
+Volume:
+\[ \dfrac{4}{3}\pi\times 30^3=36\,000\pi\ \text{mm}^3. \]
+
+\textbf{(c)} No. Surface area is measured in square units and volume in cubic units, so they cannot be compared. The numbers match only because the radius was measured in centimetres; in millimetres they are different.
+\answer (a) Both of Ravi's calculations are correct. (b) The surface area is $3600\pi$ mm$^2$ and the volume is $36\,000\pi$ mm$^3$. (c) No, an area and a volume cannot be equal.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item The surface area of a sphere of radius $5$ cm is five times the curved surface area of a cone of radius $4$ cm. Find the height and the volume of the cone. Write the volume in terms of $\pi$.
+\begin{answerblock}
+\figballcone
+\given Sphere radius $=5$ cm; cone radius $=4$ cm; the surface area of the sphere is five times the curved surface area of the cone.
+\tofind the height and the volume of the cone, the volume in terms of $\pi$.
+
+Surface area of the sphere:
+\[ 4\pi\times 5^2=100\pi\ \text{cm}^2. \]
+Curved surface area of the cone:
+\[ \dfrac{100\pi}{5}=20\pi\ \text{cm}^2. \]
+Slant height of the cone:
+\[ \pi rl=20\pi \;\Rightarrow\; \pi\times 4\times l=20\pi \;\Rightarrow\; l=5\ \text{cm}. \]
+Height of the cone:
+\[ h=\sqrt{l^2-r^2}=\sqrt{5^2-4^2}=\sqrt{25-16}=\sqrt{9}=3\ \text{cm}. \]
+Volume of the cone:
+\[ V=\dfrac{1}{3}\pi r^2h=\dfrac{1}{3}\pi\times 4^2\times 3=16\pi\ \text{cm}^3. \]
+\answer The height of the cone is $3$ cm and its volume is $16\pi$ cm$^3$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item An orange is a sphere of radius $3.5$ cm. Its peel is torn into small pieces, and the pieces are laid flat with no gaps. (a) How many circles of radius $3.5$ cm can the peel cover? (b) How many circles of radius $7$ cm can it cover? Explain why the answer to (b) is not half the answer to (a).
+\begin{answerblock}
+\figpeel
+\given Radius of the orange $r=3.5$ cm.
+\tofind (a) the number of circles of radius $3.5$ cm the peel covers, (b) the number of circles of radius $7$ cm it covers.
+
+Area of the peel:
+\[ 4\pi r^2=4\pi\times 3.5^2=49\pi\ \text{cm}^2. \]
+\textbf{(a)} Area of one circle of radius $3.5$ cm:
+\[ \pi\times 3.5^2=12.25\pi\ \text{cm}^2. \]
+Number of circles:
+\[ \dfrac{49\pi}{12.25\pi}=4. \]
+
+\textbf{(b)} Area of one circle of radius $7$ cm:
+\[ \pi\times 7^2=49\pi\ \text{cm}^2. \]
+Number of circles:
+\[ \dfrac{49\pi}{49\pi}=1. \]
+So the peel covers exactly $1$ such circle. When the radius is doubled, the area of a circle becomes $4$ times, not $2$ times. So the number of circles is one fourth of $4$, which is $1$.
+\answer (a) The peel covers $4$ circles of radius $3.5$ cm. (b) It covers $1$ circle of radius $7$ cm; doubling the radius makes the area $4$ times, so the number is one fourth of $4$, not half.
+\end{answerblock}
+
+\end{exercise}
+
+\needspace{9cm}
+\section*{5. Hemispheres}
+
+A solid ball of radius $r$ is cut through its centre into two equal halves.
+
+\fighemis
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The surface area of the whole ball is $4\pi r^2$. What is the area of the curved surface of one half?
+\ansin{Curved surface area of one half:
+\[ \dfrac{1}{2}\times 4\pi r^2=2\pi r^2. \]}
+
+\item The cut makes a new flat face on each half. What is its area? Write the total surface area of one solid half.
+\ansin{The new flat face is a circle of radius $r$, so its area is $\pi r^2$. Total surface area of one solid half:
+\[ 2\pi r^2+\pi r^2=3\pi r^2. \]}
+
+\item The whole ball was painted before it was cut. After the cut, the two new flat faces are also painted. How does the total painted area compare with the surface area of the ball?
+\ansin{Total painted area:
+\[ 4\pi r^2+2\times\pi r^2=6\pi r^2. \]
+Comparing with the surface area of the ball:
+\[ \dfrac{6\pi r^2}{4\pi r^2}=\dfrac{3}{2}. \]
+So the total painted area is one and a half times the surface area of the ball.}
+
+\item Each object below is a hemisphere of radius $r$. Write the area that is covered in terms of $r$: (i) the outside of a dome is painted; (ii) a solid wooden paperweight is polished all over; (iii) a very thin steel bowl is polished inside and outside.
+\ansin{(i) Area painted (curved surface only):
+\[ 2\pi r^2. \]
+The floor of the dome is not painted.
+
+(ii) Area polished (total surface):
+\[ 2\pi r^2+\pi r^2=3\pi r^2. \]
+
+(iii) Area polished inside and outside:
+\[ 2\times 2\pi r^2=4\pi r^2. \]
+The bowl is open, so there is no flat face.}
+\end{enumerate}
+
+\begin{definition}
+For a hemisphere of radius $r$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Curved surface area $=2\pi r^2$.
+\item Total surface area of a solid hemisphere $=3\pi r^2$.
+\end{itemize}
+\end{definition}
+
+\needspace{8cm}
+\begin{example}
+A wooden bowl is a hemisphere on the inside and on the outside. The inside radius is $4$ cm and the outside radius is $5$ cm. The whole surface of the bowl is polished: inside, outside and the flat rim at the top. Find the area polished. Take $\pi=\dfrac{22}{7}$.
+
+\figbowl
+
+\given Inside radius $=4$ cm; outside radius $=5$ cm.
+\tofind the area polished.
+
+Curved surface inside:
+\[ 2\pi\times 4^2=32\pi\ \text{cm}^2. \]
+Curved surface outside:
+\[ 2\pi\times 5^2=50\pi\ \text{cm}^2. \]
+Area of the flat rim (ring):
+\[ \pi\times 5^2-\pi\times 4^2=25\pi-16\pi=9\pi\ \text{cm}^2. \]
+Total area polished:
+\[ 32\pi+50\pi+9\pi=91\pi=91\times\dfrac{22}{7}=286\ \text{cm}^2. \]
+\answer The area polished is $286$ cm$^2$.
+\end{example}
+
+\ifteacher\needspace{10cm}\fi
+\begin{exercise}{3}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item The total surface area of a solid hemisphere is $462$ cm$^2$. Find its curved surface area. Can you find it without finding the radius?
+\begin{answerblock}
+\hemifig{1.1}{$r$}
+\given Total surface area of the solid hemisphere $=462$ cm$^2$.
+\tofind its curved surface area, and whether it can be found without finding the radius.
+
+Total surface area of a solid hemisphere:
+\[ 3\pi r^2=462 \;\Rightarrow\; \pi r^2=154. \]
+Curved surface area:
+\[ 2\pi r^2=2\times 154=308\ \text{cm}^2. \]
+Yes: the curved surface is two thirds of the total, so it is found directly from the total, and the radius ($7$ cm) is not needed.
+\answer The curved surface area is $308$ cm$^2$. Yes, it can be found without the radius: the curved surface is two thirds of the total, and the radius ($7$ cm) is not needed.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item The hemispherical dome of a building is to be painted on the outside. The circumference of the base of the dome is $35.2$ m. Painting costs \rupee\,10 per $100$ cm$^2$. Find the cost of painting the dome.
+\begin{answerblock}
+\hemifig{1.4}{$r$}
+\given Circumference of the base $=35.2$ m; rate of painting $=$ \rupee\,10 per $100$ cm$^2$.
+\tofind the cost of painting the dome.
+
+Radius of the dome:
+\[ 2\pi r=35.2 \;\Rightarrow\; 2\times\dfrac{22}{7}\times r=35.2 \;\Rightarrow\; r=5.6\ \text{m}. \]
+Outer curved surface area of the dome:
+\[ 2\pi r^2=2\times\dfrac{22}{7}\times 5.6^2=197.12\ \text{m}^2. \]
+One square metre in square centimetres:
+\[ 1\ \text{m}^2=10\,000\ \text{cm}^2=100\times 100\ \text{cm}^2. \]
+So the cost per square metre is:
+\[ 100\times 10=\text{\rupee}\,1000. \]
+Cost of painting the dome:
+\[ 197.12\times 1000=\text{\rupee}\,1{,}97{,}120. \]
+\answer The cost of painting the dome is \rupee\,1,97,120.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A hemispherical bowl of radius $9$ cm is full of buttermilk. The buttermilk is poured into cylindrical cups of radius $3$ cm, each filled to a height of $6$ cm. How many cups are filled?
+\begin{answerblock}
+\figbowlcup
+\given Radius of the hemispherical bowl $=9$ cm; radius of each cup $=3$ cm; height filled in each cup $=6$ cm.
+\tofind the number of cups filled.
+
+Volume of buttermilk in the bowl:
+\[ \dfrac{2}{3}\pi\times 9^3=486\pi\ \text{cm}^3. \]
+Volume in one cup:
+\[ \pi\times 3^2\times 6=54\pi\ \text{cm}^3. \]
+Number of cups:
+\[ \dfrac{486\pi}{54\pi}=9. \]
+\answer The buttermilk fills $9$ cups.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A wooden toy is a cone fixed on the flat face of a hemisphere. Both have radius $7$ cm, and the cone is $24$ cm tall. The whole outside of the toy is painted. Arun adds the total surface area of the cone and the total surface area of the hemisphere. (a) What mistake does Arun make? (b) Find the area painted.
+\figtoy
+\begin{answerblock}
+\given Radius of the cone and the hemisphere $r=7$ cm; height of the cone $=24$ cm.
+\tofind (a) the mistake Arun makes, (b) the area painted.
+
+\textbf{(a)} The two flat circles are joined face to face inside the toy, so they are not painted. Arun counts both of them.
+
+\textbf{(b)} Slant height of the cone:
+\[ l=\sqrt{24^2+7^2}=\sqrt{576+49}=\sqrt{625}=25\ \text{cm}. \]
+Curved surface area of the cone:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 25=550\ \text{cm}^2. \]
+Curved surface area of the hemisphere:
+\[ 2\pi r^2=2\times\dfrac{22}{7}\times 7^2=308\ \text{cm}^2. \]
+Total area painted:
+\[ 550+308=858\ \text{cm}^2. \]
+\answer (a) Arun counts the two flat circles that are joined inside the toy and are not painted. (b) The area painted is $858$ cm$^2$.
+\end{answerblock}
+
+\end{exercise}
+
+\needspace{9cm}
+\section*{6. What if the radius changes?}
+
+Take three balls of radius $3$ cm, $6$ cm and $9$ cm.
+
+\figthreeballs
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Copy the table and complete it. Write each answer in terms of $\pi$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}
+\hline
+Radius & Surface area & Volume \\
+\hline
+$3$ cm & \tf{$36\pi$ cm$^2$} & \tf{$36\pi$ cm$^3$} \\
+\hline
+$6$ cm & \tf{$144\pi$ cm$^2$} & \tf{$288\pi$ cm$^3$} \\
+\hline
+$9$ cm & \tf{$324\pi$ cm$^2$} & \tf{$972\pi$ cm$^3$} \\
+\hline
+\end{tabular}
+\end{center}
+
+\item The radius changes from $3$ cm to $6$ cm, which is $2$ times. How many times does the surface area become? How many times does the volume become? Answer the same questions for the change from $3$ cm to $9$ cm.
+\ansin{Change from $3$ cm to $6$ cm, which is $2$ times. Surface area:
+\[ \dfrac{144\pi}{36\pi}=4\ \text{times}. \]
+Volume:
+\[ \dfrac{288\pi}{36\pi}=8\ \text{times}. \]
+Change from $3$ cm to $9$ cm, which is $3$ times. Surface area:
+\[ \dfrac{324\pi}{36\pi}=9\ \text{times}. \]
+Volume:
+\[ \dfrac{972\pi}{36\pi}=27\ \text{times}. \]}
+
+\item The radius of a ball becomes $k$ times. How many times do the surface area and the volume become?
+\ansin{New radius $=kr$. New surface area:
+\[ 4\pi(kr)^2=k^2\times 4\pi r^2, \]
+so it becomes $k^2$ times. New volume:
+\[ \dfrac{4}{3}\pi(kr)^3=k^3\times\dfrac{4}{3}\pi r^3, \]
+so it becomes $k^3$ times.}
+
+\item One jaggery ball has radius $6$ cm. The same amount of jaggery can make $8$ balls of radius $3$ cm. Which has the greater total surface area, the one big ball or the $8$ small balls? Which will dissolve faster in water?
+\ansin{Surface area of the big ball:
+\[ 4\pi\times 6^2=144\pi\ \text{cm}^2. \]
+Surface area of $8$ small balls:
+\[ 8\times 4\pi\times 3^2=8\times 36\pi=288\pi\ \text{cm}^2. \]
+This is twice as much, so the $8$ small balls have the greater total surface area. The small balls dissolve faster because more jaggery touches the water.}
+\end{enumerate}
+
+\begin{example}
+A blacksmith melts $27$ solid iron balls, each of radius $2$ cm, and makes one big solid ball. Find (a) the radius of the big ball, (b) the ratio of the total surface area of the $27$ small balls to the surface area of the big ball.
+
+\figmelt
+
+\given Number of small balls $=27$; radius of each small ball $=2$ cm.
+\tofind (a) the radius of the big ball, (b) the ratio of the total surface area of the $27$ small balls to the surface area of the big ball.
+
+\textbf{(a)} Volume of one small ball:
+\[ \dfrac{4}{3}\pi\times 2^3=\dfrac{32}{3}\pi\ \text{cm}^3. \]
+Volume of $27$ small balls:
+\[ 27\times\dfrac{4}{3}\pi\times 8=288\pi\ \text{cm}^3. \]
+Let the radius of the big ball be $R$ cm. Then:
+\[ \dfrac{4}{3}\pi R^3=288\pi \;\Rightarrow\; R^3=216 \;\Rightarrow\; R=6\ \text{cm}. \]
+
+\textbf{(b)} Total surface area of the $27$ small balls:
+\[ 27\times 4\pi\times 2^2=432\pi\ \text{cm}^2. \]
+Surface area of the big ball:
+\[ 4\pi\times 6^2=144\pi\ \text{cm}^2. \]
+Ratio of the surface areas:
+\[ 432\pi:144\pi=3:1. \]
+\answer (a) The radius of the big ball is $6$ cm. (b) The ratio of the total surface area of the $27$ small balls to the surface area of the big ball is $3:1$.
+\end{example}
+
+\ifteacher\needspace{10cm}\fi
+\begin{exercise}{4}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item The diameter of the Moon is about one fourth of the diameter of the Earth. Take both to be spheres. Find the ratio of the Moon's (a) surface area to the Earth's surface area, (b) volume to the Earth's volume.
+\begin{answerblock}
+\twoballs{0.35}{1.4}{Moon, radius $r$}{Earth, radius $4r$}
+\given The diameter of the Moon is about one fourth of the diameter of the Earth; the Moon's radius is $r$ and the Earth's radius is $4r$.
+\tofind the ratio of the Moon's (a) surface area to the Earth's surface area, (b) volume to the Earth's volume.
+
+\textbf{(a)} Ratio of the surface areas:
+\[ 4\pi r^2:4\pi(4r)^2=4\pi r^2:64\pi r^2=1:16. \]
+The ratio is $1:16$.
+
+\textbf{(b)} Ratio of the volumes:
+\[ \dfrac{4}{3}\pi r^3:\dfrac{4}{3}\pi(4r)^3=\dfrac{4}{3}\pi r^3:\dfrac{4}{3}\pi\times 64r^3=1:64. \]
+The ratio is $1:64$.
+\answer (a) The ratio of the Moon's surface area to the Earth's surface area is $1:16$. (b) The ratio of the Moon's volume to the Earth's volume is $1:64$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item Two solid spheres are made of the same metal. They weigh $5920$ g and $740$ g. The diameter of the smaller sphere is $5$ cm. Find the radius of the larger sphere.
+\begin{answerblock}
+\twoballs{0.5}{1.0}{740 g}{5920 g}
+\given Weights $=5920$ g and $740$ g; diameter of the smaller sphere $=5$ cm; both are made of the same metal.
+\tofind the radius of the larger sphere.
+
+Radius of the smaller sphere:
+\[ r=\dfrac{5}{2}=2.5\ \text{cm}. \]
+Since both are made of the same metal, the weights are in the same ratio as the volumes:
+\[ \dfrac{5920}{740}=8. \]
+Ratio of the volumes:
+\[ \dfrac{R^3}{r^3}=8 \;\Rightarrow\; R=2r. \]
+Radius of the larger sphere:
+\[ R=2\times 2.5=5\ \text{cm}. \]
+\answer The radius of the larger sphere is $5$ cm.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item (a) The radius of a sphere is increased by $10\%$. Show that its volume increases by $33.1\%$. (b) The radius of another sphere is increased by $x\%$. Its volume increases by $72.8\%$. Find $x$. (Use $12^3=1728$.)
+\begin{answerblock}
+\twoballs{1.0}{1.1}{radius $r$}{radius $1.1r$}
+\given The radius is increased by $10\%$ in (a); the radius is increased by $x\%$ and the volume increases by $72.8\%$ in (b).
+\par\noindent\textbf{To show and find:} (a) show that the volume increases by $33.1\%$, (b) find the value of $x$.
+
+\textbf{(a)} New radius:
+\[ r+10\%\text{ of }r=1.1r. \]
+New volume:
+\[ \dfrac{4}{3}\pi(1.1r)^3=(1.1)^3\times\dfrac{4}{3}\pi r^3=1.331\times\dfrac{4}{3}\pi r^3. \]
+So the volume becomes $1.331$ times the old volume. Increase in volume:
+\[ 1.331-1=0.331=33.1\%. \]
+
+\textbf{(b)} Let the radius become $k$ times. Then the volume becomes $k^3$ times, so:
+\[ k^3=1.728=(1.2)^3. \]
+Thus $k=1.2$, which is an increase of $20\%$ in the radius. Hence $x=20$.
+\answer (a) The volume increases by $33.1\%$. (b) The value of $x$ is $20$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A fruit seller has watermelons in two sizes. Take each one to be a sphere. A small one has diameter $20$ cm and costs \rupee\,40. A large one has diameter $30$ cm and costs \rupee\,100. Which is better value for money? Explain.
+\begin{answerblock}
+\twoballs{0.7}{1.05}{\rupee\,40}{\rupee\,100}
+\given Diameters $=20$ cm and $30$ cm; costs $=$ \rupee\,40 and \rupee\,100.
+\tofind which watermelon is better value for money.
+
+Radii of the watermelons:
+\[ r_{\text{small}}=\dfrac{20}{2}=10\ \text{cm},\qquad r_{\text{large}}=\dfrac{30}{2}=15\ \text{cm}. \]
+Volumes:
+\[ V_{\text{small}}=\dfrac{4}{3}\pi\times 10^3,\qquad V_{\text{large}}=\dfrac{4}{3}\pi\times 15^3. \]
+Ratio of the volumes:
+\[ \dfrac{V_{\text{large}}}{V_{\text{small}}}=\dfrac{15^3}{10^3}=\dfrac{3375}{1000}=\dfrac{27}{8}=3.375. \]
+At the small one's rate, the cost of the large one would be:
+\[ 3.375\times 40=\text{\rupee}\,135. \]
+It costs only \rupee\,100, so the large one is better value for money.
+\answer The large watermelon is better value for money: its volume is $3.375$ times the small one's, so at the small one's rate it would cost \rupee\,135, but it costs only \rupee\,100.
+\end{answerblock}
+
+\end{exercise}
+\end{document}

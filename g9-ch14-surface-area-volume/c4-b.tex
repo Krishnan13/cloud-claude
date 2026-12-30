@@ -1,0 +1,435 @@
+\needspace{9cm}
+\section*{4. Surface of a sphere}
+
+Think of a solid ball of radius $r$ cut into a very large number of thin pieces. Every piece has its tip at the centre of the ball and its base on the surface. Each piece is very nearly a thin cone.
+
+\figthin
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The ball has radius $r$. What is the height of each thin cone?
+\ansin{The tip is at the centre and the base is on the surface, so the height of each thin cone is the radius, $r$.}
+
+\item One thin cone has base area $B$ and height $r$. Write its volume.
+\ansin{Volume of one thin cone:
+\[ \dfrac{1}{3}\times B\times r=\dfrac{1}{3}Br. \]}
+
+\item All the bases together cover the whole surface of the ball. Call this surface area $S$. Write the volume of the ball in terms of $S$ and $r$.
+\ansin{Adding the volumes of all the thin cones:
+\[ \dfrac{1}{3}\times(\text{sum of all base areas})\times r=\dfrac{1}{3}\times S\times r=\dfrac{1}{3}Sr. \]}
+
+\item The volume of the ball is also $\dfrac{4}{3}\pi r^3$. Use this to find $S$.
+\ansin{Equating the two expressions for the volume:
+\[ \dfrac{1}{3}Sr=\dfrac{4}{3}\pi r^3 \;\Rightarrow\; S=4\pi r^2. \]}
+
+\item A flat circle of radius $r$ has area $\pi r^2$. How many such circles have the same area as the surface of the ball?
+\ansin{Number of circles:
+\[ \dfrac{4\pi r^2}{\pi r^2}=4. \]
+So four such circles have the same area as the surface of the ball.}
+
+\item A ball of radius $r$ just fits inside a tin of radius $r$ and height $2r$. Find the curved surface area of the tin and compare it with the surface area of the ball.
+\ansin{Curved surface area of the tin:
+\[ 2\pi r\times 2r=4\pi r^2. \]
+This is equal to the surface area of the ball, $4\pi r^2$, so the two areas are equal.}
+\end{enumerate}
+
+\facilitatornote{The bases of the pieces are slightly curved. The smaller the pieces, the closer they are to cones, so the result is exact in the end. A full proof comes in later grades. The result in (f) was found by Archimedes.}
+
+\begin{definition}
+For a sphere of radius $r$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Surface area of a sphere $=4\pi r^2$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+A round paper lantern is a sphere. It uses $5544$ cm$^2$ of paper, with no overlap. Find (a) its radius, (b) the volume of air inside it. Take $\pi=\dfrac{22}{7}$.
+
+\ballfig{1.05}{$r$}
+
+\given Surface area of the lantern $=5544$ cm$^2$.
+\tofind (a) its radius, (b) the volume of air inside it.
+
+Radius of the lantern:
+\[ 4\pi r^2=5544 \;\Rightarrow\; 4\times\dfrac{22}{7}\times r^2=5544 \;\Rightarrow\; r^2=441 \;\Rightarrow\; r=21\ \text{cm}. \]
+Volume of air inside the lantern:
+\[ V=\dfrac{4}{3}\pi r^3=\dfrac{4}{3}\times\dfrac{22}{7}\times 21^3=38\,808\ \text{cm}^3. \]
+\answer (a) The radius is $21$ cm. (b) The volume of air inside it is $38\,808$ cm$^3$.
+\end{example}
+
+\ifteacher\needspace{10cm}\fi
+\begin{exercise}{2}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item A machine part uses $100$ steel balls, each of radius $0.7$ cm. All the balls are coated with oil. Find the total area coated.
+\begin{answerblock}
+\ballfig{0.7}{$0.7$ cm}
+\given Number of balls $=100$; radius of each ball $r=0.7$ cm.
+\tofind the total area coated.
+
+Surface area of one ball:
+\[ 4\pi r^2=4\times\dfrac{22}{7}\times 0.7^2=6.16\ \text{cm}^2. \]
+Total area coated for $100$ balls:
+\[ 100\times 6.16=616\ \text{cm}^2. \]
+\answer The total area coated is $616$ cm$^2$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A sphere has radius $3$ cm. Ravi finds its surface area and its volume, and says, ``Both are $36\pi$, so they are equal.'' (a) Check both of Ravi's calculations. (b) Write the radius in millimetres and find the surface area and the volume again. (c) Is Ravi right to call them equal? Explain.
+\begin{answerblock}
+\ballfig{0.8}{$3$ cm}
+\given Radius $r=3$ cm.
+\tofind (a) a check of both of Ravi's calculations, (b) the surface area and the volume with the radius in millimetres, (c) whether Ravi is right.
+
+\textbf{(a)} Surface area:
+\[ 4\pi r^2=4\pi\times 3^2=36\pi\ \text{cm}^2. \]
+Volume:
+\[ \dfrac{4}{3}\pi r^3=\dfrac{4}{3}\pi\times 3^3=36\pi\ \text{cm}^3. \]
+Both numbers are correct.
+
+\textbf{(b)} Radius $=3$ cm $=30$ mm. Surface area:
+\[ 4\pi\times 30^2=3600\pi\ \text{mm}^2. \]
+Volume:
+\[ \dfrac{4}{3}\pi\times 30^3=36\,000\pi\ \text{mm}^3. \]
+
+\textbf{(c)} No. Surface area is measured in square units and volume in cubic units, so they cannot be compared. The numbers match only because the radius was measured in centimetres; in millimetres they are different.
+\answer (a) Both of Ravi's calculations are correct. (b) The surface area is $3600\pi$ mm$^2$ and the volume is $36\,000\pi$ mm$^3$. (c) No, an area and a volume cannot be equal.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item The surface area of a sphere of radius $5$ cm is five times the curved surface area of a cone of radius $4$ cm. Find the height and the volume of the cone. Write the volume in terms of $\pi$.
+\begin{answerblock}
+\figballcone
+\given Sphere radius $=5$ cm; cone radius $=4$ cm; the surface area of the sphere is five times the curved surface area of the cone.
+\tofind the height and the volume of the cone, the volume in terms of $\pi$.
+
+Surface area of the sphere:
+\[ 4\pi\times 5^2=100\pi\ \text{cm}^2. \]
+Curved surface area of the cone:
+\[ \dfrac{100\pi}{5}=20\pi\ \text{cm}^2. \]
+Slant height of the cone:
+\[ \pi rl=20\pi \;\Rightarrow\; \pi\times 4\times l=20\pi \;\Rightarrow\; l=5\ \text{cm}. \]
+Height of the cone:
+\[ h=\sqrt{l^2-r^2}=\sqrt{5^2-4^2}=\sqrt{25-16}=\sqrt{9}=3\ \text{cm}. \]
+Volume of the cone:
+\[ V=\dfrac{1}{3}\pi r^2h=\dfrac{1}{3}\pi\times 4^2\times 3=16\pi\ \text{cm}^3. \]
+\answer The height of the cone is $3$ cm and its volume is $16\pi$ cm$^3$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item An orange is a sphere of radius $3.5$ cm. Its peel is torn into small pieces, and the pieces are laid flat with no gaps. (a) How many circles of radius $3.5$ cm can the peel cover? (b) How many circles of radius $7$ cm can it cover? Explain why the answer to (b) is not half the answer to (a).
+\begin{answerblock}
+\figpeel
+\given Radius of the orange $r=3.5$ cm.
+\tofind (a) the number of circles of radius $3.5$ cm the peel covers, (b) the number of circles of radius $7$ cm it covers.
+
+Area of the peel:
+\[ 4\pi r^2=4\pi\times 3.5^2=49\pi\ \text{cm}^2. \]
+\textbf{(a)} Area of one circle of radius $3.5$ cm:
+\[ \pi\times 3.5^2=12.25\pi\ \text{cm}^2. \]
+Number of circles:
+\[ \dfrac{49\pi}{12.25\pi}=4. \]
+
+\textbf{(b)} Area of one circle of radius $7$ cm:
+\[ \pi\times 7^2=49\pi\ \text{cm}^2. \]
+Number of circles:
+\[ \dfrac{49\pi}{49\pi}=1. \]
+So the peel covers exactly $1$ such circle. When the radius is doubled, the area of a circle becomes $4$ times, not $2$ times. So the number of circles is one fourth of $4$, which is $1$.
+\answer (a) The peel covers $4$ circles of radius $3.5$ cm. (b) It covers $1$ circle of radius $7$ cm; doubling the radius makes the area $4$ times, so the number is one fourth of $4$, not half.
+\end{answerblock}
+
+\end{exercise}
+
+\needspace{9cm}
+\section*{5. Hemispheres}
+
+A solid ball of radius $r$ is cut through its centre into two equal halves.
+
+\fighemis
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The surface area of the whole ball is $4\pi r^2$. What is the area of the curved surface of one half?
+\ansin{Curved surface area of one half:
+\[ \dfrac{1}{2}\times 4\pi r^2=2\pi r^2. \]}
+
+\item The cut makes a new flat face on each half. What is its area? Write the total surface area of one solid half.
+\ansin{The new flat face is a circle of radius $r$, so its area is $\pi r^2$. Total surface area of one solid half:
+\[ 2\pi r^2+\pi r^2=3\pi r^2. \]}
+
+\item The whole ball was painted before it was cut. After the cut, the two new flat faces are also painted. How does the total painted area compare with the surface area of the ball?
+\ansin{Total painted area:
+\[ 4\pi r^2+2\times\pi r^2=6\pi r^2. \]
+Comparing with the surface area of the ball:
+\[ \dfrac{6\pi r^2}{4\pi r^2}=\dfrac{3}{2}. \]
+So the total painted area is one and a half times the surface area of the ball.}
+
+\item Each object below is a hemisphere of radius $r$. Write the area that is covered in terms of $r$: (i) the outside of a dome is painted; (ii) a solid wooden paperweight is polished all over; (iii) a very thin steel bowl is polished inside and outside.
+\ansin{(i) Area painted (curved surface only):
+\[ 2\pi r^2. \]
+The floor of the dome is not painted.
+
+(ii) Area polished (total surface):
+\[ 2\pi r^2+\pi r^2=3\pi r^2. \]
+
+(iii) Area polished inside and outside:
+\[ 2\times 2\pi r^2=4\pi r^2. \]
+The bowl is open, so there is no flat face.}
+\end{enumerate}
+
+\begin{definition}
+For a hemisphere of radius $r$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Curved surface area $=2\pi r^2$.
+\item Total surface area of a solid hemisphere $=3\pi r^2$.
+\end{itemize}
+\end{definition}
+
+\needspace{8cm}
+\begin{example}
+A wooden bowl is a hemisphere on the inside and on the outside. The inside radius is $4$ cm and the outside radius is $5$ cm. The whole surface of the bowl is polished: inside, outside and the flat rim at the top. Find the area polished. Take $\pi=\dfrac{22}{7}$.
+
+\figbowl
+
+\given Inside radius $=4$ cm; outside radius $=5$ cm.
+\tofind the area polished.
+
+Curved surface inside:
+\[ 2\pi\times 4^2=32\pi\ \text{cm}^2. \]
+Curved surface outside:
+\[ 2\pi\times 5^2=50\pi\ \text{cm}^2. \]
+Area of the flat rim (ring):
+\[ \pi\times 5^2-\pi\times 4^2=25\pi-16\pi=9\pi\ \text{cm}^2. \]
+Total area polished:
+\[ 32\pi+50\pi+9\pi=91\pi=91\times\dfrac{22}{7}=286\ \text{cm}^2. \]
+\answer The area polished is $286$ cm$^2$.
+\end{example}
+
+\ifteacher\needspace{10cm}\fi
+\begin{exercise}{3}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item The total surface area of a solid hemisphere is $462$ cm$^2$. Find its curved surface area. Can you find it without finding the radius?
+\begin{answerblock}
+\hemifig{1.1}{$r$}
+\given Total surface area of the solid hemisphere $=462$ cm$^2$.
+\tofind its curved surface area, and whether it can be found without finding the radius.
+
+Total surface area of a solid hemisphere:
+\[ 3\pi r^2=462 \;\Rightarrow\; \pi r^2=154. \]
+Curved surface area:
+\[ 2\pi r^2=2\times 154=308\ \text{cm}^2. \]
+Yes: the curved surface is two thirds of the total, so it is found directly from the total, and the radius ($7$ cm) is not needed.
+\answer The curved surface area is $308$ cm$^2$. Yes, it can be found without the radius: the curved surface is two thirds of the total, and the radius ($7$ cm) is not needed.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item The hemispherical dome of a building is to be painted on the outside. The circumference of the base of the dome is $35.2$ m. Painting costs \rupee\,10 per $100$ cm$^2$. Find the cost of painting the dome.
+\begin{answerblock}
+\hemifig{1.4}{$r$}
+\given Circumference of the base $=35.2$ m; rate of painting $=$ \rupee\,10 per $100$ cm$^2$.
+\tofind the cost of painting the dome.
+
+Radius of the dome:
+\[ 2\pi r=35.2 \;\Rightarrow\; 2\times\dfrac{22}{7}\times r=35.2 \;\Rightarrow\; r=5.6\ \text{m}. \]
+Outer curved surface area of the dome:
+\[ 2\pi r^2=2\times\dfrac{22}{7}\times 5.6^2=197.12\ \text{m}^2. \]
+One square metre in square centimetres:
+\[ 1\ \text{m}^2=10\,000\ \text{cm}^2=100\times 100\ \text{cm}^2. \]
+So the cost per square metre is:
+\[ 100\times 10=\text{\rupee}\,1000. \]
+Cost of painting the dome:
+\[ 197.12\times 1000=\text{\rupee}\,1{,}97{,}120. \]
+\answer The cost of painting the dome is \rupee\,1,97,120.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A hemispherical bowl of radius $9$ cm is full of buttermilk. The buttermilk is poured into cylindrical cups of radius $3$ cm, each filled to a height of $6$ cm. How many cups are filled?
+\begin{answerblock}
+\figbowlcup
+\given Radius of the hemispherical bowl $=9$ cm; radius of each cup $=3$ cm; height filled in each cup $=6$ cm.
+\tofind the number of cups filled.
+
+Volume of buttermilk in the bowl:
+\[ \dfrac{2}{3}\pi\times 9^3=486\pi\ \text{cm}^3. \]
+Volume in one cup:
+\[ \pi\times 3^2\times 6=54\pi\ \text{cm}^3. \]
+Number of cups:
+\[ \dfrac{486\pi}{54\pi}=9. \]
+\answer The buttermilk fills $9$ cups.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A wooden toy is a cone fixed on the flat face of a hemisphere. Both have radius $7$ cm, and the cone is $24$ cm tall. The whole outside of the toy is painted. Arun adds the total surface area of the cone and the total surface area of the hemisphere. (a) What mistake does Arun make? (b) Find the area painted.
+\figtoy
+\begin{answerblock}
+\given Radius of the cone and the hemisphere $r=7$ cm; height of the cone $=24$ cm.
+\tofind (a) the mistake Arun makes, (b) the area painted.
+
+\textbf{(a)} The two flat circles are joined face to face inside the toy, so they are not painted. Arun counts both of them.
+
+\textbf{(b)} Slant height of the cone:
+\[ l=\sqrt{24^2+7^2}=\sqrt{576+49}=\sqrt{625}=25\ \text{cm}. \]
+Curved surface area of the cone:
+\[ \pi rl=\dfrac{22}{7}\times 7\times 25=550\ \text{cm}^2. \]
+Curved surface area of the hemisphere:
+\[ 2\pi r^2=2\times\dfrac{22}{7}\times 7^2=308\ \text{cm}^2. \]
+Total area painted:
+\[ 550+308=858\ \text{cm}^2. \]
+\answer (a) Arun counts the two flat circles that are joined inside the toy and are not painted. (b) The area painted is $858$ cm$^2$.
+\end{answerblock}
+
+\end{exercise}
+
+\needspace{9cm}
+\section*{6. What if the radius changes?}
+
+Take three balls of radius $3$ cm, $6$ cm and $9$ cm.
+
+\figthreeballs
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Copy the table and complete it. Write each answer in terms of $\pi$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}
+\hline
+Radius & Surface area & Volume \\
+\hline
+$3$ cm & \tf{$36\pi$ cm$^2$} & \tf{$36\pi$ cm$^3$} \\
+\hline
+$6$ cm & \tf{$144\pi$ cm$^2$} & \tf{$288\pi$ cm$^3$} \\
+\hline
+$9$ cm & \tf{$324\pi$ cm$^2$} & \tf{$972\pi$ cm$^3$} \\
+\hline
+\end{tabular}
+\end{center}
+
+\item The radius changes from $3$ cm to $6$ cm, which is $2$ times. How many times does the surface area become? How many times does the volume become? Answer the same questions for the change from $3$ cm to $9$ cm.
+\ansin{Change from $3$ cm to $6$ cm, which is $2$ times. Surface area:
+\[ \dfrac{144\pi}{36\pi}=4\ \text{times}. \]
+Volume:
+\[ \dfrac{288\pi}{36\pi}=8\ \text{times}. \]
+Change from $3$ cm to $9$ cm, which is $3$ times. Surface area:
+\[ \dfrac{324\pi}{36\pi}=9\ \text{times}. \]
+Volume:
+\[ \dfrac{972\pi}{36\pi}=27\ \text{times}. \]}
+
+\item The radius of a ball becomes $k$ times. How many times do the surface area and the volume become?
+\ansin{New radius $=kr$. New surface area:
+\[ 4\pi(kr)^2=k^2\times 4\pi r^2, \]
+so it becomes $k^2$ times. New volume:
+\[ \dfrac{4}{3}\pi(kr)^3=k^3\times\dfrac{4}{3}\pi r^3, \]
+so it becomes $k^3$ times.}
+
+\item One jaggery ball has radius $6$ cm. The same amount of jaggery can make $8$ balls of radius $3$ cm. Which has the greater total surface area, the one big ball or the $8$ small balls? Which will dissolve faster in water?
+\ansin{Surface area of the big ball:
+\[ 4\pi\times 6^2=144\pi\ \text{cm}^2. \]
+Surface area of $8$ small balls:
+\[ 8\times 4\pi\times 3^2=8\times 36\pi=288\pi\ \text{cm}^2. \]
+This is twice as much, so the $8$ small balls have the greater total surface area. The small balls dissolve faster because more jaggery touches the water.}
+\end{enumerate}
+
+\begin{example}
+A blacksmith melts $27$ solid iron balls, each of radius $2$ cm, and makes one big solid ball. Find (a) the radius of the big ball, (b) the ratio of the total surface area of the $27$ small balls to the surface area of the big ball.
+
+\figmelt
+
+\given Number of small balls $=27$; radius of each small ball $=2$ cm.
+\tofind (a) the radius of the big ball, (b) the ratio of the total surface area of the $27$ small balls to the surface area of the big ball.
+
+\textbf{(a)} Volume of one small ball:
+\[ \dfrac{4}{3}\pi\times 2^3=\dfrac{32}{3}\pi\ \text{cm}^3. \]
+Volume of $27$ small balls:
+\[ 27\times\dfrac{4}{3}\pi\times 8=288\pi\ \text{cm}^3. \]
+Let the radius of the big ball be $R$ cm. Then:
+\[ \dfrac{4}{3}\pi R^3=288\pi \;\Rightarrow\; R^3=216 \;\Rightarrow\; R=6\ \text{cm}. \]
+
+\textbf{(b)} Total surface area of the $27$ small balls:
+\[ 27\times 4\pi\times 2^2=432\pi\ \text{cm}^2. \]
+Surface area of the big ball:
+\[ 4\pi\times 6^2=144\pi\ \text{cm}^2. \]
+Ratio of the surface areas:
+\[ 432\pi:144\pi=3:1. \]
+\answer (a) The radius of the big ball is $6$ cm. (b) The ratio of the total surface area of the $27$ small balls to the surface area of the big ball is $3:1$.
+\end{example}
+
+\ifteacher\needspace{10cm}\fi
+\begin{exercise}{4}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item The diameter of the Moon is about one fourth of the diameter of the Earth. Take both to be spheres. Find the ratio of the Moon's (a) surface area to the Earth's surface area, (b) volume to the Earth's volume.
+\begin{answerblock}
+\twoballs{0.35}{1.4}{Moon, radius $r$}{Earth, radius $4r$}
+\given The diameter of the Moon is about one fourth of the diameter of the Earth; the Moon's radius is $r$ and the Earth's radius is $4r$.
+\tofind the ratio of the Moon's (a) surface area to the Earth's surface area, (b) volume to the Earth's volume.
+
+\textbf{(a)} Ratio of the surface areas:
+\[ 4\pi r^2:4\pi(4r)^2=4\pi r^2:64\pi r^2=1:16. \]
+The ratio is $1:16$.
+
+\textbf{(b)} Ratio of the volumes:
+\[ \dfrac{4}{3}\pi r^3:\dfrac{4}{3}\pi(4r)^3=\dfrac{4}{3}\pi r^3:\dfrac{4}{3}\pi\times 64r^3=1:64. \]
+The ratio is $1:64$.
+\answer (a) The ratio of the Moon's surface area to the Earth's surface area is $1:16$. (b) The ratio of the Moon's volume to the Earth's volume is $1:64$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item Two solid spheres are made of the same metal. They weigh $5920$ g and $740$ g. The diameter of the smaller sphere is $5$ cm. Find the radius of the larger sphere.
+\begin{answerblock}
+\twoballs{0.5}{1.0}{740 g}{5920 g}
+\given Weights $=5920$ g and $740$ g; diameter of the smaller sphere $=5$ cm; both are made of the same metal.
+\tofind the radius of the larger sphere.
+
+Radius of the smaller sphere:
+\[ r=\dfrac{5}{2}=2.5\ \text{cm}. \]
+Since both are made of the same metal, the weights are in the same ratio as the volumes:
+\[ \dfrac{5920}{740}=8. \]
+Ratio of the volumes:
+\[ \dfrac{R^3}{r^3}=8 \;\Rightarrow\; R=2r. \]
+Radius of the larger sphere:
+\[ R=2\times 2.5=5\ \text{cm}. \]
+\answer The radius of the larger sphere is $5$ cm.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item (a) The radius of a sphere is increased by $10\%$. Show that its volume increases by $33.1\%$. (b) The radius of another sphere is increased by $x\%$. Its volume increases by $72.8\%$. Find $x$. (Use $12^3=1728$.)
+\begin{answerblock}
+\twoballs{1.0}{1.1}{radius $r$}{radius $1.1r$}
+\given The radius is increased by $10\%$ in (a); the radius is increased by $x\%$ and the volume increases by $72.8\%$ in (b).
+\par\noindent\textbf{To show and find:} (a) show that the volume increases by $33.1\%$, (b) find the value of $x$.
+
+\textbf{(a)} New radius:
+\[ r+10\%\text{ of }r=1.1r. \]
+New volume:
+\[ \dfrac{4}{3}\pi(1.1r)^3=(1.1)^3\times\dfrac{4}{3}\pi r^3=1.331\times\dfrac{4}{3}\pi r^3. \]
+So the volume becomes $1.331$ times the old volume. Increase in volume:
+\[ 1.331-1=0.331=33.1\%. \]
+
+\textbf{(b)} Let the radius become $k$ times. Then the volume becomes $k^3$ times, so:
+\[ k^3=1.728=(1.2)^3. \]
+Thus $k=1.2$, which is an increase of $20\%$ in the radius. Hence $x=20$.
+\answer (a) The volume increases by $33.1\%$. (b) The value of $x$ is $20$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A fruit seller has watermelons in two sizes. Take each one to be a sphere. A small one has diameter $20$ cm and costs \rupee\,40. A large one has diameter $30$ cm and costs \rupee\,100. Which is better value for money? Explain.
+\begin{answerblock}
+\twoballs{0.7}{1.05}{\rupee\,40}{\rupee\,100}
+\given Diameters $=20$ cm and $30$ cm; costs $=$ \rupee\,40 and \rupee\,100.
+\tofind which watermelon is better value for money.
+
+Radii of the watermelons:
+\[ r_{\text{small}}=\dfrac{20}{2}=10\ \text{cm},\qquad r_{\text{large}}=\dfrac{30}{2}=15\ \text{cm}. \]
+Volumes:
+\[ V_{\text{small}}=\dfrac{4}{3}\pi\times 10^3,\qquad V_{\text{large}}=\dfrac{4}{3}\pi\times 15^3. \]
+Ratio of the volumes:
+\[ \dfrac{V_{\text{large}}}{V_{\text{small}}}=\dfrac{15^3}{10^3}=\dfrac{3375}{1000}=\dfrac{27}{8}=3.375. \]
+At the small one's rate, the cost of the large one would be:
+\[ 3.375\times 40=\text{\rupee}\,135. \]
+It costs only \rupee\,100, so the large one is better value for money.
+\answer The large watermelon is better value for money: its volume is $3.375$ times the small one's, so at the small one's rate it would cost \rupee\,135, but it costs only \rupee\,100.
+\end{answerblock}
+
+\end{exercise}

@@ -1,0 +1,251 @@
+\noindent
+\begin{minipage}[b]{0.58\linewidth}
+{\LARGE\bfseries Surface Area and Volume}
+\end{minipage}%
+\begin{minipage}[b]{0.42\linewidth}
+\raggedleft{\large Class 4: Spheres and Hemispheres}\par
+\end{minipage}
+
+\vspace{3pt}
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+
+\ifteacher
+\colorbox{panel}{%
+\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\smallskip
+{\small
+\textbf{Aims:} Students compare slices of a half-ball with slices of a cylinder that has a cone scooped out, and find the volume of a hemisphere and a sphere. They use thin cones to find the surface area of a sphere. They choose the right surface of a hemisphere for a situation, and see how surface area and volume change when the radius changes.\par\smallskip
+\textbf{Before the class:} Students should know the Theorem of Pythagoras, class 2 (cylinders and their slices) and class 3 (volume of a cone).\par\smallskip
+\textbf{Materials:} A geometry box and a notebook.\par\smallskip
+\textbf{How the class works:} Each section starts with a situation. Let students try the questions before you explain. The rule then comes from their own answers.\par}
+\smallskip}}
+\else
+\noindent Try every question in a section before you read the explanation that follows it. Write all your working in your notebook.\par\smallskip
+\noindent\textcolor{black!35}{\rule{\linewidth}{0.4pt}}
+\fi
+
+\bigskip
+
+\needspace{9cm}
+\section*{1. Guess first}
+
+A ball is cut through its centre into two equal halves. One half-ball stands on its flat face. A cone and a cylinder stand beside it. All three have the same radius, and each one is as tall as its radius.
+
+\figthree
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Why is the half-ball exactly as tall as its radius?
+\ansin{Every point on the surface of a ball is at the same distance, the radius, from the centre. The top point is straight above the centre of the flat face, so its height is the radius.}
+
+\item Arrange the three solids from the least volume to the greatest. Give a reason.
+\ansin{The order is cone, half-ball, cylinder. The cone fits inside the half-ball, and the half-ball fits inside the cylinder.}
+
+\item The cone fills one third of the cylinder. What fraction of the cylinder does the half-ball fill? Write your guess and keep it.
+\ansin{Accept any fraction between one third and $1$. The answer comes in Section 2.}
+\end{enumerate}
+
+The surface of a ball is a \textbf{sphere}. Every point on it is at the same distance $r$ from the centre. Half of a sphere is a \textbf{hemisphere}.
+
+\needspace{9cm}
+\section*{2. Slice and compare}
+
+Take a half-ball of radius $10$ cm. Beside it, take a cylinder of radius $10$ cm and height $10$ cm, and scoop a cone out of it. The tip of the cone is at the centre of the bottom, and its round edge is the top rim. Now cut both solids at the same height above the table. The figure shows the cut at a height of $6$ cm.
+
+\figslice
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The half-ball has radius $10$ cm and the cut is $6$ cm above its centre. Find the radius of its round slice.
+\ansin{The radius of the slice, the height of the cut and the radius of the half-ball form a right triangle with hypotenuse $10$ cm and one side $6$ cm. Radius of the slice:
+\[ r=\sqrt{10^2-6^2}=\sqrt{64}=8\ \text{cm}. \]}
+
+\item The scooped-out cone is $10$ cm tall, and its radius at the top is $10$ cm. Why is the radius of the hole $6$ cm at a height of $6$ cm?
+\ansin{The radius grows steadily from $0$ at the tip to $10$ cm at a height of $10$ cm. So at every level the radius of the hole equals the height above the tip. At $6$ cm the radius is $6$ cm.}
+
+\item Copy the table and complete it. Write the areas in terms of $\pi$. The slice of the cut cylinder is a ring: the full circle of radius $10$ cm with the hole removed.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+Height of the cut & Radius of the half-ball's slice & Area of the half-ball's slice & Radius of the hole & Area of the ring \\
+\hline
+$0$ cm & \tf{$10$ cm} & \tf{$100\pi\ \text{cm}^2$} & \tf{$0$ cm} & \tf{$100\pi\ \text{cm}^2$} \\
+\hline
+$6$ cm & \tf{$8$ cm} & \tf{$64\pi\ \text{cm}^2$} & \tf{$6$ cm} & \tf{$100\pi-36\pi=64\pi\ \text{cm}^2$} \\
+\hline
+$8$ cm & \tf{$6$ cm} & \tf{$36\pi\ \text{cm}^2$} & \tf{$8$ cm} & \tf{$100\pi-64\pi=36\pi\ \text{cm}^2$} \\
+\hline
+$10$ cm & \tf{$0$ cm} & \tf{$0$} & \tf{$10$ cm} & \tf{$100\pi-100\pi=0$} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\item Now cut both solids at any height $y$ cm. Show that the two slices still have equal areas.
+\ansin{At a height of $y$ cm, the half-ball's slice has radius squared $100-y^2$, so its area is $\pi(100-y^2)$. The hole has radius $y$. Area of the ring:
+\[ 100\pi-\pi y^2=\pi(100-y^2). \]
+The two areas are equal.}
+
+\item The two solids have the same height, and their slices are equal at every level. What does this tell you about their volumes?
+\ansin{The volumes are equal. Think of each solid as a stack of very thin slices: every slice in one stack has a partner of the same area in the other.}
+
+\item Use a cylinder and a cone of radius $r$ and height $r$ to write the volume of a half-ball of radius $r$. What fraction of the cylinder is it? Was your guess in Section 1 close?
+\ansin{Volume of the cylinder:
+\[ \pi r^2\times r=\pi r^3. \]
+Volume of the cone:
+\[ \dfrac{1}{3}\pi r^3. \]
+Volume of the half-ball:
+\[ \pi r^3-\dfrac{1}{3}\pi r^3=\dfrac{2}{3}\pi r^3. \]
+The half-ball fills two thirds of the cylinder.}
+\end{enumerate}
+
+\facilitatornote{The textbook states the formula and leaves the proof for later grades. The step in (e), equal slices at every height give equal volumes, is accepted here without proof. It is known as Cavalieri's principle.}
+
+\needspace{9cm}
+\section*{3. Volume of a sphere}
+
+A ball of radius $r$ just fits inside a closed cylindrical tin. It touches the side all around, the top and the bottom.
+
+\figballtin
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A half-ball of radius $r$ has volume $\dfrac{2}{3}\pi r^3$. Write the volume of the whole ball.
+\ansin{Volume of the whole ball:
+\[ 2\times\dfrac{2}{3}\pi r^3=\dfrac{4}{3}\pi r^3. \]}
+
+\item The ball of radius $r$ touches the top and the bottom of the tin. Write the height and the volume of the tin.
+\ansin{The height is the diameter of the ball, $2r$. Volume of the tin:
+\[ \pi r^2\times 2r=2\pi r^3. \]}
+
+\item What fraction of the tin does the ball fill?
+\ansin{Fraction of the tin filled:
+\[ \dfrac{\frac{4}{3}\pi r^3}{2\pi r^3}=\dfrac{2}{3}. \]
+The ball fills two thirds of the tin.}
+\end{enumerate}
+
+\begin{definition}
+For a sphere of radius $r$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Volume of a sphere $=\dfrac{4}{3}\pi r^3$.
+\item Volume of a hemisphere $=\dfrac{2}{3}\pi r^3$.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+Meena puts a string once around the middle of a football. The string is $66$ cm long. Find the volume of the football. Take $\pi=\dfrac{22}{7}$.
+
+\ballfig{1.05}{$r$}
+
+\given Circumference around the middle $=66$ cm.
+\tofind the volume of the football.
+
+Radius of the football:
+\[ 2\pi r=66 \;\Rightarrow\; 2\times\dfrac{22}{7}\times r=66 \;\Rightarrow\; r=10.5\ \text{cm}. \]
+Volume of the football:
+\[ \dfrac{4}{3}\times\dfrac{22}{7}\times 10.5^3=4851\ \text{cm}^3. \]
+\answer The volume of the football is $4851$ cm$^3$.
+\end{example}
+
+\ifteacher\needspace{11.5cm}\fi
+\begin{exercise}{1}
+\item[] {\small\itshape Draw a rough diagram and mark the measurements before you solve. Take $\pi=\dfrac{22}{7}$.\par}
+\setcounter{enumi}{0}
+
+\item A solid clay ball has volume $288\pi$ cm$^3$. (a) Find the radius of the ball. (b) The clay is reshaped into a cylinder with the same radius. Find the height of the cylinder.
+\begin{answerblock}
+\figballcyl
+\given Volume of the clay ball $=288\pi$ cm$^3$.
+\tofind (a) the radius of the ball, (b) the height of the cylinder.
+
+\textbf{(a)} Volume of the ball:
+\[ \dfrac{4}{3}\pi r^3=288\pi \;\Rightarrow\; r^3=216 \;\Rightarrow\; r=6\ \text{cm}. \]
+
+\textbf{(b)} The cylinder has the same radius $r=6$ cm. Volume of the cylinder:
+\[ \pi\times 6^2\times h=288\pi \;\Rightarrow\; 36h=288 \;\Rightarrow\; h=8\ \text{cm}. \]
+\answer (a) The radius of the ball is $6$ cm. (b) The height of the cylinder is $8$ cm.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A glass globe of radius $10.5$ cm is packed in a cubical box. It just touches all six faces. (a) Find the volume of the empty space in the box. (b) Meena says, ``A bigger globe packed in the same way in a bigger cubical box leaves a smaller fraction of the box empty.'' Is Meena right? Explain.
+\begin{answerblock}
+\figballcube
+\given Radius of the globe $=10.5$ cm; the globe just touches all six faces of a cubical box.
+\tofind (a) the volume of the empty space in the box, (b) whether Meena is right.
+
+\textbf{(a)} The edge of the box is the diameter of the globe:
+\[ 2\times 10.5=21\ \text{cm}. \]
+Volume of the box:
+\[ 21^3=9261\ \text{cm}^3. \]
+Volume of the globe:
+\[ \dfrac{4}{3}\times\dfrac{22}{7}\times 10.5^3=4851\ \text{cm}^3. \]
+Volume of the empty space:
+\[ 9261-4851=4410\ \text{cm}^3. \]
+
+\textbf{(b)} For any radius $r$, the edge of the box is $2r$. Volume of the box:
+\[ (2r)^3=8r^3. \]
+Volume of the globe:
+\[ \dfrac{4}{3}\pi r^3. \]
+Fraction of the box filled:
+\[ \dfrac{\frac{4}{3}\pi r^3}{8r^3}=\dfrac{\pi}{6}=\dfrac{11}{21}. \]
+The radius cancels. Fraction of the box that is empty:
+\[ 1-\dfrac{11}{21}=\dfrac{10}{21}. \]
+The empty fraction is $\dfrac{10}{21}$ for every size. Meena is not right.
+\answer (a) The empty space in the box is $4410$ cm$^3$. (b) Meena is not right; the empty fraction is $\dfrac{10}{21}$ for every size.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A can holds three tennis balls, one above another. The balls touch the side of the can, each other, the top and the bottom. What fraction of the can is empty? Explain why you do not need to know the radius of a ball.
+\figcan
+\begin{answerblock}
+\given Three tennis balls one above another in a cylindrical can; the balls touch the side, each other, the top and the bottom.
+\tofind the fraction of the can that is empty, and why the radius of a ball is not needed.
+
+Let the radius of each ball be $r$ cm. Height of the can:
+\[ 3\times 2r=6r. \]
+Volume of the can:
+\[ \pi r^2\times 6r=6\pi r^3. \]
+Volume of the three balls:
+\[ 3\times\dfrac{4}{3}\pi r^3=4\pi r^3. \]
+Volume of the empty space:
+\[ 6\pi r^3-4\pi r^3=2\pi r^3. \]
+Fraction of the can that is empty:
+\[ \dfrac{2\pi r^3}{6\pi r^3}=\dfrac{1}{3}. \]
+The factor $\pi r^3$ cancels, so the radius is not needed.
+\answer The fraction of the can that is empty is $\dfrac{1}{3}$. The radius cancels, so it is not needed.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item A sweet maker fills a cylindrical vessel of radius $14$ cm to a depth of $18$ cm with laddoo mixture. All of it is rolled into laddoos of radius $3$ cm. How many laddoos are made?
+\begin{answerblock}
+\figladdoo
+\given Radius of the cylindrical vessel $=14$ cm; depth $=18$ cm; radius of each laddoo $=3$ cm.
+\tofind the number of laddoos made.
+
+Volume of the mixture:
+\[ \pi\times 14^2\times 18=3528\pi\ \text{cm}^3. \]
+Volume of one laddoo:
+\[ \dfrac{4}{3}\pi\times 3^3=36\pi\ \text{cm}^3. \]
+Number of laddoos:
+\[ \dfrac{3528\pi}{36\pi}=98. \]
+\answer The number of laddoos made is $98$.
+\end{answerblock}
+
+\ifteacher\needspace{7.5cm}\fi
+\item An ice cream cone has radius $3$ cm and height $10$ cm. The cone is empty, and one full ball of ice cream of radius $3$ cm sits at the top of it. The ice cream melts and runs into the cone. Take the volume of the ice cream to stay the same when it melts. (a) Will the cone overflow? (b) What is the least height a cone of radius $3$ cm must have so that it does not overflow?
+\figscoop
+\begin{answerblock}
+\given Radius of the cone $=3$ cm; height of the cone $=10$ cm; radius of the ball of ice cream $=3$ cm.
+\tofind (a) whether the cone overflows, (b) the least height a cone of radius $3$ cm must have so that it does not overflow.
+
+\textbf{(a)} Volume of the ball of ice cream:
+\[ \dfrac{4}{3}\pi\times 3^3=36\pi\ \text{cm}^3. \]
+Volume of the cone:
+\[ \dfrac{1}{3}\pi\times 3^2\times 10=30\pi\ \text{cm}^3. \]
+Since $36\pi>30\pi$, the cone overflows.
+
+\textbf{(b)} Let the least height of the cone be $h$ cm. Volume of the cone:
+\[ \dfrac{1}{3}\pi\times 3^2\times h=36\pi \;\Rightarrow\; 3h=36 \;\Rightarrow\; h=12\ \text{cm}. \]
+\answer (a) Yes, the cone overflows. (b) The least height of the cone is $12$ cm.
+\end{answerblock}
+
+\end{exercise}
